@@ -298,6 +298,9 @@ export default function SeoSajanServicesDial({ data, onOpenModal: _onOpenModal }
   // GSAP ScrollTrigger Pinned Dial setup
   useLayoutEffect(() => {
     if (isMobile) return;
+    /* On phones the first render still uses the desktop tree (isMobile is only set after mount).
+       Don't create the GSAP pin there: React would later fail to remove a pinned node and the page would crash. */
+    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse), (max-width: 820px)").matches) return;
     const triggerEl = containerRef.current;
     const pinEl = pinRef.current;
     const stripEl = dialStripRef.current;

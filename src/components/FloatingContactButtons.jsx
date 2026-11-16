@@ -373,14 +373,24 @@ const styles = `
 
   @media (max-width: 640px) {
     .bf-floating-contact-stack {
-      bottom: 20px;
-      right: 18px;
-      gap: 12px;
+      bottom: 14px;
+      right: 12px;
+      gap: 8px;
     }
 
     .bf-float-btn {
-      width: 48px;
-      height: 48px;
+      width: 42px;
+      height: 42px;
+    }
+
+    .bf-float-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .bf-float-btn.btn-rocket {
+      width: 54px;
+      height: 54px;
     }
 
     .bf-float-tooltip {

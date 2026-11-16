@@ -1,5 +1,4 @@
-import { getUrl, uploadData } from 'aws-amplify/storage';
-import { awsConfig, configureAmplify } from '../config/amplify.js';
+import { awsConfig } from '../config/awsConfig.js';
 
 /**
  * Derives the base URL for Amplify Storage / S3 / CloudFront.
@@ -98,6 +97,8 @@ export async function fetchAmplifyStorageUrl(path, options = {}) {
 
   if (awsConfig.storageBucket) {
     try {
+      const { configureAmplify } = await import('../config/amplify.js');
+      const { getUrl } = await import('aws-amplify/storage');
       configureAmplify();
       const result = await getUrl({
         path: cleanPath,
@@ -125,6 +126,8 @@ export async function fetchAmplifyStorageUrl(path, options = {}) {
  * @returns {Promise<{ key: string, path: string }>}
  */
 export async function uploadToStorage(path, data, options = {}) {
+  const { configureAmplify } = await import('../config/amplify.js');
+  const { uploadData } = await import('aws-amplify/storage');
   configureAmplify();
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { useModal } from "../context/ModalContext";
 import { useRouter } from "next/navigation";
 import {
@@ -19,10 +20,10 @@ import {
 } from "lucide-react";
 import { servicesData } from "../data/servicesData";
 import { getRouteSeo, applySeoMetadata } from "../utils/seoMetadata";
-import BrandForgeAnimatedFooter from "../components/BrandForgeAnimatedFooter";
-import SerpGeoVisualizer from "../components/SerpGeoVisualizer";
-import InteractiveWhoWeHelpSection from "../components/InteractiveWhoWeHelpSection";
-import SeoQueryArchiveDeck from "../components/SeoQueryArchiveDeck";
+const BrandForgeAnimatedFooter = dynamic(() => import("../components/BrandForgeAnimatedFooter"));
+const SerpGeoVisualizer = dynamic(() => import("../components/SerpGeoVisualizer"));
+const InteractiveWhoWeHelpSection = dynamic(() => import("../components/InteractiveWhoWeHelpSection"));
+const SeoQueryArchiveDeck = dynamic(() => import("../components/SeoQueryArchiveDeck"));
 import SeoSajanHero from "../components/SeoSajanHero";
 import SeoSajanPhilosophy from "../components/SeoSajanPhilosophy";
 import SeoSajanServicesDial from "../components/SeoSajanServicesDial";
@@ -35,9 +36,9 @@ import SeoMontarvillePillars from "../components/SeoMontarvillePillars";
 import SeoMontarvilleBlueprint from "../components/SeoMontarvilleBlueprint";
 import SeoMontarvilleWhatWeDo from "../components/SeoMontarvilleWhatWeDo";
 import SeoMontarvilleDiff from "../components/SeoMontarvilleDiff";
-import SeoMontarvilleFaq from "../components/SeoMontarvilleFaq";
-import SeoMontarvilleRelatedServices from "../components/SeoMontarvilleRelatedServices";
-import SeoMontarvilleBottomCta from "../components/SeoMontarvilleBottomCta";
+const SeoMontarvilleFaq = dynamic(() => import("../components/SeoMontarvilleFaq"));
+const SeoMontarvilleRelatedServices = dynamic(() => import("../components/SeoMontarvilleRelatedServices"));
+const SeoMontarvilleBottomCta = dynamic(() => import("../components/SeoMontarvilleBottomCta"));
 import SeoVideoIntroSection from "../components/SeoVideoIntroSection";
 
 /* ───────────────────────────────────────────────────────────────────────────

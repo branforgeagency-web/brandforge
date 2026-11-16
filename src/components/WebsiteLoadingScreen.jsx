@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { getStorageUrl } from "../utils/storageAsset";
 
 const TOTAL_BLOCKS = 20;
-const DURATION_MS = 1200; // 1.2s total loading duration
+const DURATION_MS = 700; // short loading duration
 
 export default function WebsiteLoadingScreen() {
   const [mounted, setMounted] = useState(true);
@@ -14,6 +14,15 @@ export default function WebsiteLoadingScreen() {
   const hasStartedRef = useRef(false);
 
   useEffect(() => {
+    // Show the intro only once per browser session; skip on later full reloads.
+    try {
+      if (window.sessionStorage.getItem("bf-intro-seen") === "1") {
+        setMounted(false);
+        return;
+      }
+      window.sessionStorage.setItem("bf-intro-seen", "1");
+    } catch (e) {}
+
     // 1. Lock scrolling on initial load
     if (typeof document !== "undefined") {
       document.body.classList.add("is-video-intro-active");
@@ -89,7 +98,7 @@ export default function WebsiteLoadingScreen() {
     // Safety fallback: ensure loading proceeds even if browser delays autoplay
     const fallbackTimer = setTimeout(() => {
       startProgressSequence();
-    }, 1400);
+    }, 800);
 
     return () => {
       cancelAnimationFrame(frameId);

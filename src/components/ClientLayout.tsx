@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import "@/src/config/amplify";
 import { ModalProvider, useModal } from "@/src/context/ModalContext";
 import SmoothScrollProvider from "@/src/components/SmoothScrollProvider";
 import SiteNavbar from "@/src/components/SiteNavbar";

@@ -339,6 +339,37 @@ const servicesMegaStyles = /* css */ `
     .bf-mega-grid {
       grid-template-columns: 1fr;
     }
+
+    .bf-mega-overlay {
+      padding: 84px 10px 24px;
+    }
+
+    .bf-mega-panel {
+      width: 100%;
+      margin-top: 0;
+      border-radius: 22px;
+      padding: 18px 14px;
+    }
+
+    .bf-mega-header {
+      flex-direction: column-reverse;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .bf-mega-close-btn {
+      position: static;
+      transform: none;
+      align-self: flex-end;
+    }
+
+    .bf-mega-close-btn:hover {
+      transform: none;
+    }
+
+    .bf-mega-esc-hint {
+      display: none;
+    }
   }
 
   /* CARD STRUCTURE */

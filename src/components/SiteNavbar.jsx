@@ -51,27 +51,31 @@ export default function SiteNavbar({ path: propPath, navigate: propNavigate, onO
   const pathname = usePathname();
   const path = propPath || pathname;
   const navigate = propNavigate || ((to) => router.push(to));
-  const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [servicesMegaOpen, setServicesMegaOpen] = useState(false);
 
-  const isLightLandingPage = isServicePath(path);
+  /* lock page scroll while the menu layer is open; Esc closes it */
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    try { window.__lenis?.stop(); } catch (_) {}
+    const onKey = (e) => { if (e.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      try { window.__lenis?.start(); } catch (_) {}
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
-    const onScroll = () => {
-      if (isLightLandingPage) {
-        setScrolledPastHero(false);
-        return;
-      }
-      const heroThreshold = Math.min(window.innerHeight * 0.75, 650);
-      const isPast = window.scrollY > heroThreshold;
-      setScrolledPastHero((prev) => (prev !== isPast ? isPast : prev));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [isLightLandingPage]);
+    if (!servicesMegaOpen) return;
+    try {
+      MOBILE_SERVICES.forEach((srv) => router.prefetch(serviceUrl(srv.slug)));
+    } catch (_) {}
+  }, [servicesMegaOpen, router]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -79,7 +83,7 @@ export default function SiteNavbar({ path: propPath, navigate: propNavigate, onO
     setServicesMegaOpen(false);
   }, [path]);
 
-  const go = (to) => {
+  const go = (to, keepMegaOpen = false) => {
     if (to.startsWith("/#")) {
       const targetId = to.replace("/#", "");
       const scrollToEl = () => {
@@ -104,203 +108,120 @@ export default function SiteNavbar({ path: propPath, navigate: propNavigate, onO
     }
     setMenuOpen(false);
     setMobileServicesOpen(false);
-    setServicesMegaOpen(false);
+    if (!keepMegaOpen) setServicesMegaOpen(false);
   };
 
   return (
     <>
-      <header className={`liquid-nav__root ${scrolledPastHero && !isLightLandingPage && !servicesMegaOpen ? "is-hidden" : ""}`}>
+      <header className="liquid-nav__root">
         <style>{styles}</style>
 
         <nav className="liquid-nav__bar" aria-label="Primary navigation">
-          {/* BRANDFORGE LOGO */}
-          <a
-            href="/"
-            className="liquid-nav__brand-logo"
-            onClick={(e) => {
-              if (!e.ctrlKey && !e.metaKey) {
-                e.preventDefault();
-                setServicesMegaOpen(false);
-                go("/");
-              }
+          {/* MENU BUTTON: hamburger icon + "MENU" text */}
+          <button
+            type="button"
+            className="liquid-nav__menu-btn"
+            onClick={() => {
+              setServicesMegaOpen(false);
+              setMenuOpen(true);
             }}
-            style={{ cursor: "pointer", textDecoration: "none" }}
-            aria-label="BrandForge Home"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
           >
-            <Image src={getStorageUrl("/brandforge-logo.png")} alt="BrandForge Logo" width={160} height={36} priority className="liquid-nav__logo-img" style={{ width: "auto", height: "auto" }} />
-          </a>
-
-          {/* DESKTOP NAVIGATION RAIL */}
-          <div className="liquid-nav__rail">
-            {NAVIGATION_ITEMS.map(({ label, to, icon: Icon, isServices }) => {
-              const isServicesBtn = Boolean(isServices);
-              const isActive =
-                path === to ||
-                (isServicesBtn && (isServicePath(path) || servicesMegaOpen));
-
-              return (
-                <a
-                  key={label}
-                  href={to}
-                  className={`liquid-nav__item${isActive ? " is-active" : ""}`}
-                  aria-current={isActive ? "page" : undefined}
-                  aria-expanded={isServicesBtn ? servicesMegaOpen : undefined}
-                  onClick={(e) => {
-                    if (isServicesBtn) {
-                      e.preventDefault();
-                      setServicesMegaOpen((prev) => !prev);
-                    } else {
-                      if (!e.ctrlKey && !e.metaKey) {
-                        e.preventDefault();
-                        setServicesMegaOpen(false);
-                        go(to);
-                      }
-                    }
-                  }}
-                >
-                  <Icon aria-hidden="true" size={15} />
-                  <span>{label}</span>
-                  {isServicesBtn && (
-                    <ChevronDown
-                      size={13}
-                      style={{
-                        marginLeft: "-2px",
-                        transform: servicesMegaOpen ? "rotate(180deg)" : "rotate(0deg)",
-                        transition: "transform 0.22s ease",
-                        opacity: 0.75,
-                      }}
-                    />
-                  )}
-                </a>
-              );
-            })}
-          </div>
-
-          {/* CTA ACTION & MOBILE HAMBURGER BUTTON */}
-          <div className="liquid-nav__actions">
-            <button
-              type="button"
-              className="liquid-nav__cta"
-              onClick={() => {
-                setServicesMegaOpen(false);
-                onOpenModal();
-              }}
-            >
-              <span>LET'S TALK</span>
-              <ArrowUpRight size={15} />
-            </button>
-
-            <button
-              type="button"
-              className="liquid-nav__burger"
-              onClick={() => {
-                setServicesMegaOpen(false);
-                setMenuOpen((o) => !o);
-              }}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-            >
-              {menuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
-          </div>
+            <span className="liquid-nav__menu-label">MENU</span>
+            <span className="liquid-nav__menu-icon" aria-hidden="true">
+              <Menu size={20} />
+            </span>
+          </button>
         </nav>
+      </header>
 
-        {/* MOBILE OVERLAY DRAWER */}
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.div
-              className="liquid-nav__mobile"
-              initial={{ opacity: 0, y: -12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-            >
-              {NAVIGATION_ITEMS.map(({ label, to, icon: Icon, isServices }) => (
-                <React.Fragment key={label}>
-                  <a
-                    href={to}
-                    className={`liquid-nav__mobile-link ${path === to ? "is-active" : ""}`}
-                    onClick={(e) => {
-                      if (isServices) {
-                        e.preventDefault();
-                        setMobileServicesOpen((prev) => !prev);
-                      } else {
-                        if (!e.ctrlKey && !e.metaKey) {
-                          e.preventDefault();
-                          go(to);
-                        }
-                      }
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                      <Icon size={18} className="mob-icon" />
-                      <span>{label}</span>
-                    </div>
-                    {isServices ? (
-                      <ChevronDown
-                        size={18}
-                        style={{
-                          transform: mobileServicesOpen ? "rotate(180deg)" : "rotate(0deg)",
-                          transition: "transform 0.25s ease",
-                        }}
-                      />
-                    ) : (
-                      <ArrowUpRight size={15} style={{ opacity: 0.5 }} />
-                    )}
-                  </a>
+      {/* FULL-SCREEN MENU LAYER */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            className="bf-menu-layer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            initial={{ clipPath: "circle(0% at 94% 5%)" }}
+            animate={{ clipPath: "circle(150% at 94% 5%)" }}
+            exit={{ clipPath: "circle(0% at 94% 5%)", transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
+            transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+          >
+            <div className="bf-menu-glow" aria-hidden="true" />
 
-                  {/* NESTED MOBILE SERVICES SUBMENU */}
-                  {isServices && mobileServicesOpen && (
-                    <div className="liquid-nav__mobile-sub">
-                      <button
-                        type="button"
-                        className="sub-item view-all"
-                        style={{
-                          width: "100%",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          background: "rgba(255, 24, 1, 0.12)",
-                          border: "1px solid rgba(255, 24, 1, 0.35)",
-                          borderRadius: "10px",
-                          padding: "10px 14px",
-                          color: "#FF1801",
-                          fontWeight: 700,
-                          fontSize: "0.85rem",
-                          cursor: "pointer",
-                          marginBottom: "6px",
-                          boxSizing: "border-box",
-                        }}
-                        onClick={() => {
-                          setMenuOpen(false);
-                          setServicesMegaOpen(true);
+            <div className="bf-menu-top">
+              <a
+                href="/"
+                className="liquid-nav__brand-logo"
+                onClick={(e) => {
+                  if (!e.ctrlKey && !e.metaKey) {
+                    e.preventDefault();
+                    go("/");
+                  }
+                }}
+                aria-label="BrandForge Home"
+                style={{ textDecoration: "none" }}
+              >
+                <Image src={getStorageUrl("/brandforge-logo.png")} alt="BrandForge Logo" width={160} height={36} className="liquid-nav__logo-img" style={{ width: "auto", height: "auto" }} />
+              </a>
+
+              <button
+                type="button"
+                className="liquid-nav__menu-btn"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close menu"
+              >
+                <span className="liquid-nav__menu-label">CLOSE</span>
+                <span className="liquid-nav__menu-icon" aria-hidden="true">
+                  <X size={20} />
+                </span>
+              </button>
+            </div>
+
+            <div className="bf-menu-body">
+              <ul className="bf-menu-list">
+                {NAVIGATION_ITEMS.map(({ label, to, isServices }, i) => {
+                  const isActive = path === to || (isServices && isServicePath(path));
+                  return (
+                    <motion.li
+                      key={label}
+                      className="bf-menu-li"
+                      initial={{ y: 70, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1, transition: { delay: 0.35 + i * 0.09, duration: 0.6, ease: [0.16, 1, 0.3, 1] } }}
+                      exit={{ y: 30, opacity: 0, transition: { duration: 0.2 } }}
+                    >
+                      <a
+                        href={to}
+                        className={`bf-menu-link${isActive ? " is-active" : ""}`}
+                        onClick={(e) => {
+                          if (isServices) {
+                            e.preventDefault();
+                            setMenuOpen(false);
+                            setServicesMegaOpen(true);
+                          } else if (!e.ctrlKey && !e.metaKey) {
+                            e.preventDefault();
+                            go(to);
+                          }
                         }}
                       >
-                        <span>⚡ View All 12 Services Arsenal</span>
-                        <ArrowUpRight size={14} />
-                      </button>
+                        <span className="bf-menu-num">0{i + 1}</span>
+                        <span className="bf-menu-text">{label}</span>
+                        <ArrowUpRight size={26} className="bf-menu-arrow" />
+                      </a>
 
-                      {MOBILE_SERVICES.map((srv) => (
-                        <a
-                          key={srv.slug}
-                          href={serviceUrl(srv.slug)}
-                          className={`sub-item ${path === serviceUrl(srv.slug) ? "is-active" : ""}`}
-                          onClick={(e) => {
-                            if (!e.ctrlKey && !e.metaKey) {
-                              e.preventDefault();
-                              go(serviceUrl(srv.slug));
-                            }
-                          }}
-                        >
-                          <span>{srv.label}</span>
-                          <ArrowUpRight size={13} />
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </React.Fragment>
-              ))}
+                    </motion.li>
+                  );
+                })}
+              </ul>
 
-              <div className="liquid-nav__mobile-cta-wrap">
+              <motion.div
+                className="bf-menu-side"
+                initial={{ y: 40, opacity: 0 }}
+                animate={{ y: 0, opacity: 1, transition: { delay: 0.7, duration: 0.6, ease: [0.16, 1, 0.3, 1] } }}
+                exit={{ opacity: 0, transition: { duration: 0.15 } }}
+              >
                 <button
                   type="button"
                   className="liquid-nav__mobile-cta"
@@ -312,19 +233,33 @@ export default function SiteNavbar({ path: propPath, navigate: propNavigate, onO
                   <span>LET'S TALK NOW</span>
                   <ArrowUpRight size={16} />
                 </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
+                <a className="bf-menu-phone" href="tel:+918122241364">
+                  <Phone size={16} />
+                  <span>+91 81222 41364</span>
+                </a>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* 12 SERVICES MEGA LAYOUT MODAL */}
       <ServicesMegaMenu
         isOpen={servicesMegaOpen}
-        onClose={() => setServicesMegaOpen(false)}
-        onSelectService={(targetUrl) => {
+        onClose={() => {
+          /* closing the services layer returns to the main menu layer */
           setServicesMegaOpen(false);
-          go(targetUrl);
+          setMenuOpen(true);
+        }}
+        onSelectService={(targetUrl) => {
+          if (targetUrl === path) {
+            setServicesMegaOpen(false);
+            return;
+          }
+          /* keep the services layer on screen until the new page has loaded
+             (it closes itself when the path changes), so the home screen never flashes */
+          go(targetUrl, true);
+          setTimeout(() => setServicesMegaOpen(false), 8000);
         }}
         onOpenConsultation={() => {
           setServicesMegaOpen(false);
@@ -336,54 +271,44 @@ export default function SiteNavbar({ path: propPath, navigate: propNavigate, onO
 }
 
 const styles = /* css */ `
-
-
   .liquid-nav__root {
     position: fixed;
-    top: 18px;
+    top: 16px;
     left: 0;
     right: 0;
     z-index: 130;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0 16px;
+    padding: 0 clamp(12px, 3vw, 32px);
     pointer-events: none;
     transition: transform 0.4s ease, opacity 0.3s ease;
   }
 
-  .liquid-nav__root.is-hidden,
   body.is-video-intro-active .liquid-nav__root {
     transform: translateY(-120%);
     opacity: 0;
   }
 
   .liquid-nav__bar {
-    position: relative;
-    pointer-events: auto;
     display: flex;
-    width: min(980px, calc(100vw - 32px));
-    height: 64px;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 6px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
-    background: #000000;
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    justify-content: flex-end;
+    width: 100%;
+    pointer-events: none;
   }
 
   .liquid-nav__brand-logo {
+    pointer-events: auto;
     display: flex;
     align-items: center;
-    padding-left: 8px;
+    height: 52px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .liquid-nav__logo-img {
-    height: 34px;
+    height: 30px;
     width: auto;
     object-fit: contain;
     transition: opacity 0.25s ease;
@@ -393,158 +318,195 @@ const styles = /* css */ `
     opacity: 0.88;
   }
 
-  .liquid-nav__rail {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .liquid-nav__item {
-    display: inline-flex;
-    height: 38px;
-    align-items: center;
-    gap: 7px;
-    padding: 0 16px;
-    border: 1px solid transparent;
-    border-radius: 999px;
-    outline: none;
-    text-decoration: none;
-    color: rgba(255, 255, 255, 0.75);
-    background: transparent;
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .liquid-nav__item svg {
-    color: rgba(255, 255, 255, 0.5);
-    transition: color 0.2s ease;
-  }
-
-  .liquid-nav__item:hover {
-    color: #FFFFFF;
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.15);
-  }
-
-  .liquid-nav__item:hover svg {
-    color: #FF1801;
-  }
-
-  .liquid-nav__item.is-active {
-    color: #FFFFFF;
-    background: rgba(255, 24, 1, 0.15);
-    border-color: rgba(255, 24, 1, 0.4);
-  }
-
-  .liquid-nav__item.is-active svg {
-    color: #FF1801;
-  }
-
-  .liquid-nav__actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .liquid-nav__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 20px;
-    background: #FF1801;
-    color: #FFFFFF;
-    border: none;
-    border-radius: 999px;
-    font-family: "Outfit", sans-serif;
-    font-size: 0.82rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
-  }
-
-  .liquid-nav__cta:hover {
-    background: #d8342a;
-    transform: translateY(-1px);
-  }
-
-  .liquid-nav__burger {
-    display: none;
+  .liquid-nav__menu-btn {
     pointer-events: auto;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 12px;
+    height: 52px;
+    padding: 0 8px 0 22px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: #000000;
     color: #FFFFFF;
     cursor: pointer;
-    transition: background 0.2s ease;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.25s ease, background 0.25s ease;
   }
 
-  .liquid-nav__burger:hover {
-    background: rgba(255, 24, 1, 0.25);
+  .liquid-nav__menu-btn:hover {
     border-color: #FF1801;
   }
 
-  /* MOBILE DRAWER STYLES */
-  .liquid-nav__mobile {
-    margin-top: 10px;
-    width: min(980px, calc(100vw - 32px));
-    pointer-events: auto;
-    overflow: hidden;
-    background: #000000;
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
-    border: 1.5px solid rgba(255, 24, 1, 0.35);
-    border-radius: 24px;
-    padding: 10px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-    box-sizing: border-box;
+  .liquid-nav__menu-label {
+    font-family: "JetBrains Mono", "Outfit", monospace;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
   }
 
-  .liquid-nav__mobile-link {
+  .liquid-nav__menu-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #FF1801;
+    color: #FFFFFF;
+    transition: transform 0.35s ease;
+  }
+
+  .liquid-nav__menu-btn:hover .liquid-nav__menu-icon {
+    transform: rotate(90deg);
+  }
+
+  /* FULL-SCREEN MENU LAYER */
+  .bf-menu-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #000000;
+    color: #FFFFFF;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .bf-menu-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 90% 0%, rgba(255, 24, 1, 0.28) 0%, rgba(255, 24, 1, 0) 70%),
+      radial-gradient(50% 40% at 0% 100%, rgba(255, 24, 1, 0.16) 0%, rgba(255, 24, 1, 0) 70%);
+  }
+
+  .bf-menu-top {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
-    padding: 14px 18px;
-    background: transparent;
-    border-radius: 14px;
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 0.95rem;
-    font-weight: 700;
+    padding: 16px clamp(12px, 3vw, 32px);
+  }
+
+  .bf-menu-body {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 80px);
+    align-items: start;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(24px, 6vh, 64px) clamp(20px, 4vw, 48px) 60px;
+  }
+
+  .bf-menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .bf-menu-li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .bf-menu-link {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 28px);
+    padding: clamp(14px, 2.2vh, 24px) 0;
     color: #FFFFFF;
     text-decoration: none;
     cursor: pointer;
-    transition: background 0.2s ease;
-    box-sizing: border-box;
+    transition: color 0.25s ease, padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .liquid-nav__mobile-link:hover, .liquid-nav__mobile-link.is-active {
-    background: rgba(255, 24, 1, 0.15);
+  .bf-menu-link:hover,
+  .bf-menu-link.is-active {
     color: #FF1801;
+    padding-left: 12px;
   }
 
-  .mob-icon {
+  .bf-menu-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     color: #FF1801;
+    min-width: 28px;
   }
 
-  .liquid-nav__mobile-sub {
+  .bf-menu-text {
+    flex: 1;
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(2rem, 5.2vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .bf-menu-arrow {
+    flex-shrink: 0;
+    opacity: 0.6;
+    transition: transform 0.35s ease, opacity 0.25s ease;
+  }
+
+  .bf-menu-link:hover .bf-menu-arrow {
+    opacity: 1;
+  }
+
+  .bf-menu-services {
+    overflow: hidden;
+  }
+
+  .bf-menu-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 4px 0 22px 56px;
+  }
+
+  .bf-menu-services-grid .sub-item.view-all {
+    grid-column: 1 / -1;
+    font-family: inherit;
+  }
+
+  .bf-menu-side {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 6px 12px 10px 36px;
+    gap: 18px;
+    padding-top: 12px;
+  }
+
+  .bf-menu-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: color 0.2s ease;
+  }
+
+  .bf-menu-phone:hover {
+    color: #FF1801;
+  }
+
+  .bf-menu-phone svg {
+    color: #FF1801;
   }
 
   .sub-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     padding: 10px 14px;
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.04);
@@ -555,7 +517,7 @@ const styles = /* css */ `
     font-weight: 600;
     cursor: pointer;
     text-align: left;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
   .sub-item.view-all {
@@ -571,42 +533,46 @@ const styles = /* css */ `
     border-color: rgba(255, 24, 1, 0.4);
   }
 
-  .liquid-nav__mobile-cta-wrap {
-    padding: 8px 6px 4px;
-  }
-
   .liquid-nav__mobile-cta {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     width: 100%;
-    height: 48px;
+    height: 54px;
     background: #FF1801;
     color: #FFFFFF;
     border: none;
     border-radius: 14px;
     font-family: "Outfit", sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 800;
     letter-spacing: 0.04em;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
   }
 
   .liquid-nav__mobile-cta:hover {
     background: #d8342a;
+    transform: translateY(-1px);
   }
 
-  @media (max-width: 768px) {
-    .liquid-nav__rail {
+  @media (max-width: 860px) {
+    .bf-menu-body {
+      grid-template-columns: 1fr;
+    }
+    .bf-menu-services-grid {
+      grid-template-columns: 1fr;
+      padding-left: 0;
+    }
+    .bf-menu-num {
       display: none;
     }
-    .liquid-nav__cta {
-      display: none;
-    }
-    .liquid-nav__burger {
-      display: inline-flex;
+  }
+
+  @media (max-width: 480px) {
+    .liquid-nav__menu-label {
+      font-size: 0.7rem;
     }
   }
 `;

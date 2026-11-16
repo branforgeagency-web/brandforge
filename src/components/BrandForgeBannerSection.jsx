@@ -4,8 +4,8 @@ import { getStorageUrl } from "../utils/storageAsset";
 
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { EffectComposer, RenderPass, EffectPass, BloomEffect, SMAAEffect, SMAAPreset } from "postprocessing";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { EffectComposer, RenderPass, EffectPass, SMAAEffect, SMAAPreset } from "postprocessing";
+import { motion } from "framer-motion";
 
 
 /* ───────────────────────────────────────────────────────────────────────────
@@ -783,15 +783,6 @@ class App {
     if (!gl || typeof gl.getContextAttributes !== "function" || !gl.getContextAttributes()) return;
     try {
       this.renderPass = new RenderPass(this.scene, this.camera);
-      this.bloomPass = new EffectPass(
-        this.camera,
-        new BloomEffect({
-          luminanceThreshold: 0.2,
-          luminanceSmoothing: 0,
-          resolutionScale: 1,
-        })
-      );
-
       const smaaPass = new EffectPass(
         this.camera,
         new SMAAEffect({
@@ -799,11 +790,9 @@ class App {
         })
       );
       this.renderPass.renderToScreen = false;
-      this.bloomPass.renderToScreen = false;
       smaaPass.renderToScreen = true;
 
       this.composer.addPass(this.renderPass);
-      this.composer.addPass(this.bloomPass);
       this.composer.addPass(smaaPass);
     } catch (e) {
       console.warn("Postprocessing pass setup fallback:", e);
@@ -1031,45 +1020,6 @@ export default function BrandForgeBannerSection({ _onOpenModal }) {
   const appRef = useRef(null);
   const sectionRef = useRef(null);
 
-  // Dynamic interactive mouse cursor motion values
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  // Silky smooth spring damping physics
-  const springConfig = { damping: 24, stiffness: 160, mass: 0.6 };
-  const smoothX = useSpring(mouseX, springConfig);
-  const smoothY = useSpring(mouseY, springConfig);
-
-  // 3D Tilt angles (in degrees)
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [14, -14]);
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-18, 18]);
-
-  // Subtle parallax translation
-  const translateX = useTransform(smoothX, [-0.5, 0.5], [-26, 26]);
-  const translateY = useTransform(smoothY, [-0.5, 0.5], [-18, 18]);
-
-  // Reactive shadow displacement in opposite direction of mouse
-  const shadowX = useTransform(smoothX, [-0.5, 0.5], [16, -16]);
-  const shadowY = useTransform(smoothY, [-0.5, 0.5], [24, 6]);
-  const logoFilter = useTransform(
-    [shadowX, shadowY],
-    ([sx, sy]) => `drop-shadow(${sx}px ${sy}px 26px rgba(0, 0, 0, 0.75))`
-  );
-
-  const handleMouseMove = (e) => {
-    if (!sectionRef.current) return;
-    const rect = sectionRef.current.getBoundingClientRect();
-    const normX = (e.clientX - rect.left) / rect.width - 0.5;
-    const normY = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(normX);
-    mouseY.set(normY);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-
   useEffect(() => {
     if (appRef.current) {
       appRef.current.dispose();
@@ -1137,8 +1087,6 @@ export default function BrandForgeBannerSection({ _onOpenModal }) {
     <section
       ref={sectionRef}
       className="bf-banner-root"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
     >
       <style>{styles}</style>
 
@@ -1157,29 +1105,8 @@ export default function BrandForgeBannerSection({ _onOpenModal }) {
           viewport={{ once: true }}
           transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* INTERACTIVE 3D TILT & LIGHT-TRACKING WRAPPER */}
-          <motion.div
-            className="bf-banner-logo-wrap"
-            style={{
-              rotateX,
-              rotateY,
-              x: translateX,
-              y: translateY,
-              transformStyle: "preserve-3d",
-            }}
-            whileHover={{ scale: 1.06 }}
-            whileTap={{ scale: 0.98 }}
-            animate={{
-              y: [0, -6, 0],
-            }}
-            transition={{
-              y: {
-                duration: 4.8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              },
-            }}
-          >
+          {/* STATIC LOGO WRAPPER (no tilt, parallax, float or hover motion) */}
+          <div className="bf-banner-logo-wrap">
             {/* CENTERED NEW 3D LOGO ASSET */}
             <motion.img
               src={getStorageUrl("/brandforge-logo.png")}
@@ -1190,10 +1117,10 @@ export default function BrandForgeBannerSection({ _onOpenModal }) {
               decoding="async"
               className="bf-banner-logo"
               style={{
-                filter: logoFilter,
+                filter: "drop-shadow(0px 15px 26px rgba(0, 0, 0, 0.75))",
               }}
             />
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
@@ -1319,7 +1246,6 @@ const styles = `
   .bf-banner-title span {
     display: block;
     color: #FF1801;
-    text-shadow: 0 0 30px rgba(255, 24, 1, 0.35);
   }
 
   .bf-banner-desc {

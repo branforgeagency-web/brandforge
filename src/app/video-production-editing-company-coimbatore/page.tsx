@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import ServiceLandingPage from "@/src/views/ServiceLandingPage";
 
 export const metadata: Metadata = {
-  title: "Video Production & Editing Company in Coimbatore | BrandForge",
-  description: "Looking for a video production and editing company in Coimbatore? BrandForge creates ad films, reels, corporate videos & motion graphics. Get a free quote.",
+  title: "Video Production Company in Coimbatore | BrandForge",
+  description: "Need a video production company in Coimbatore? BrandForge creates corporate films, ads, and reels that win trust and leads. Get a free video consultation.",
   alternates: {
     canonical: "https://www.brandforgeagency.in/video-production-editing-company-coimbatore",
   },
   openGraph: {
-    title: "Video Production & Editing Company in Coimbatore | BrandForge",
-    description: "Looking for a video production and editing company in Coimbatore? BrandForge creates ad films, reels, corporate videos & motion graphics. Get a free quote.",
+    title: "Video Production Company in Coimbatore | BrandForge",
+    description: "Need a video production company in Coimbatore? BrandForge creates corporate films, ads, and reels that win trust and leads. Get a free video consultation.",
     url: "https://www.brandforgeagency.in/video-production-editing-company-coimbatore",
   },
 };

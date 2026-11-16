@@ -647,9 +647,9 @@ function _renderHeroTitle(data) {
   if (data.slug === "commercial-video") {
     return (
       <>
-        Video Production & Editing Company in Coimbatore That{" "}
+        Video Production Company in Coimbatore That{" "}
         <span className="sg-tech-h1-accent">
-          Makes Videos Sell
+          Makes Videos That Sell
           <svg className="sg-tech-squiggle" viewBox="0 0 320 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M4 12C30 4 55 18 85 10C115 2 140 17 170 9C200 1 225 16 255 8C280 2 300 15 316 9" stroke="#D61400" strokeWidth="4.5" strokeLinecap="round" />
           </svg>
@@ -660,9 +660,9 @@ function _renderHeroTitle(data) {
   if (data.slug === "cro-revenue") {
     return (
       <>
-        Double Your Website Conversion Rates{" "}
+        Conversion Rate Optimization Services in Coimbatore That Turn{" "}
         <span className="sg-tech-h1-accent">
-          Without Increasing Ad Spend
+          Visitors Into Buyers
           <svg className="sg-tech-squiggle" viewBox="0 0 320 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M4 12C30 4 55 18 85 10C115 2 140 17 170 9C200 1 225 16 255 8C280 2 300 15 316 9" stroke="#D61400" strokeWidth="4.5" strokeLinecap="round" />
           </svg>
@@ -673,9 +673,9 @@ function _renderHeroTitle(data) {
   if (data.slug === "reputation-shield") {
     return (
       <>
-        Brand Reputation Management in Coimbatore That Builds{" "}
+        Brand Reputation Management Company in Coimbatore That Turns{" "}
         <span className="sg-tech-h1-accent">
-          Trust Before the First Call
+          Trust Into Customers
           <svg className="sg-tech-squiggle" viewBox="0 0 320 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M4 12C30 4 55 18 85 10C115 2 140 17 170 9C200 1 225 16 255 8C280 2 300 15 316 9" stroke="#D61400" strokeWidth="4.5" strokeLinecap="round" />
           </svg>

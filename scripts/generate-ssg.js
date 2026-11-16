@@ -143,13 +143,13 @@ const ROUTES_CONFIG = {
   "/brand-reputation-management-coimbatore": {
     serviceKey: "reputation-shield",
     title: "Brand Reputation Management in Coimbatore | BrandForge",
-    description: "Protect and grow your brand's reputation in Coimbatore. BrandForge manages Google reviews, review replies, monitoring & search reputation. Book a free audit.",
+    description: "Need a brand reputation management company in Coimbatore? BrandForge manages reviews and protects your name online. Get a free reputation audit today.",
     type: "service"
   },
   "/video-production-editing-company-coimbatore": {
     serviceKey: "commercial-video",
-    title: "Video Production & Editing Company in Coimbatore | BrandForge",
-    description: "Looking for a video production and editing company in Coimbatore? BrandForge creates ad films, reels, corporate videos & motion graphics. Get a free quote.",
+    title: "Video Production Company in Coimbatore | BrandForge",
+    description: "Need a video production company in Coimbatore? BrandForge creates corporate films, ads, and reels that win trust and leads. Get a free video consultation.",
     type: "service"
   },
   "/services/seo-geo": {
@@ -214,8 +214,8 @@ const ROUTES_CONFIG = {
   },
   "/services/cro-revenue": {
     serviceKey: "cro-revenue",
-    title: "CRO & Conversion Rate Optimization Revenue Lift – Brand Forge",
-    description: "Scientific A/B testing, friction removal, and checkout funnel optimization to maximize revenue from your existing traffic.",
+    title: "Conversion Rate Optimization Services Coimbatore | BrandForge",
+    description: "Need conversion rate optimization services in Coimbatore? BrandForge turns more of your website visitors into leads and sales. Get a free CRO audit today.",
     type: "service"
   },
   "/services/reputation-shield": {

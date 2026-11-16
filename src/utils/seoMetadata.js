@@ -100,12 +100,12 @@ export const ROUTE_SEO_MAP = {
   },
   "/brand-reputation-management-coimbatore": {
     title: "Brand Reputation Management in Coimbatore | BrandForge",
-    description: "Protect and grow your brand's reputation in Coimbatore. BrandForge manages Google reviews, review replies, monitoring & search reputation. Book a free audit.",
+    description: "Need a brand reputation management company in Coimbatore? BrandForge manages reviews and protects your name online. Get a free reputation audit today.",
     canonicalUrl: `${BASE_URL}/brand-reputation-management-coimbatore`,
   },
   "/video-production-editing-company-coimbatore": {
-    title: "Video Production & Editing Company in Coimbatore | BrandForge",
-    description: "Looking for a video production and editing company in Coimbatore? BrandForge creates ad films, reels, corporate videos & motion graphics. Get a free quote.",
+    title: "Video Production Company in Coimbatore | BrandForge",
+    description: "Need a video production company in Coimbatore? BrandForge creates corporate films, ads, and reels that win trust and leads. Get a free video consultation.",
     canonicalUrl: `${BASE_URL}/video-production-editing-company-coimbatore`,
   },
 };

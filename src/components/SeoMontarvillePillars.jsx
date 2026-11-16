@@ -54,9 +54,11 @@ export default function SeoMontarvillePillars({ data, onOpenModal }) {
                   </div>
 
                   <div className="smp-row-right">
-                    <span className="smp-deliv-count">
-                      {pillar.deliverables?.length || 4} Deliverables
-                    </span>
+                    {pillar.deliverables?.length > 0 && (
+                      <span className="smp-deliv-count">
+                        {pillar.deliverables.length} Deliverables
+                      </span>
+                    )}
                     <div className="smp-toggle-glyph">
                       {isExpanded ? <Minus size={16} /> : <Plus size={16} />}
                     </div>

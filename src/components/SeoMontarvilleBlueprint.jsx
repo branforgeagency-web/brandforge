@@ -67,9 +67,11 @@ export default function SeoMontarvilleBlueprint({ timeline = [], title, subtitle
               </>
             )}
           </h2>
-          <p className="smb-subtitle">
-            {resolvedSubtitle || "A battle-tested deployment framework engineered for measurable business impact and compounding digital ROI."}
-          </p>
+          {!(typeof timeline === "object" && !Array.isArray(timeline) && timeline?.subtitle === "") && (
+            <p className="smb-subtitle">
+              {resolvedSubtitle || "A battle-tested deployment framework engineered for measurable business impact and compounding digital ROI."}
+            </p>
+          )}
         </div>
 
         {/* Blueprint Conduit Track & Step Cards */}

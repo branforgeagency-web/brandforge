@@ -2582,15 +2582,15 @@ export const servicesData = {
   "commercial-video": {
     slug: "commercial-video",
     urlSlug: "/video-production-editing-company-coimbatore",
-    metaTitle: "Video Production & Editing Company in Coimbatore | BrandForge",
-    metaDescription: "Looking for a video production and editing company in Coimbatore? BrandForge creates ad films, reels, corporate videos & motion graphics. Get a free quote.",
+    metaTitle: "Video Production Company in Coimbatore | BrandForge",
+    metaDescription: "Need a video production company in Coimbatore? BrandForge creates corporate films, ads, and reels that win trust and leads. Get a free video consultation.",
     number: "10",
-    eyebrow: "Video Production & Editing Company in Coimbatore | BrandForge",
-    title: "Video Production & Editing Company in Coimbatore That Makes Videos Sell",
-    heroButtonText: "Get a Free Video Quote →",
+    eyebrow: "Video Production Company in Coimbatore | BrandForge",
+    title: "Video Production Company in Coimbatore That Makes Videos That Sell",
+    heroButtonText: "Get a Free Video Consultation →",
     subtitle: [
-      "Video is how people discover brands today — on Instagram Reels, YouTube, WhatsApp, and even your own website. But a video that looks nice isn't enough. It has to grab attention in the first few seconds and give people a reason to act.",
-      "BrandForge is a video production and editing company in Coimbatore that handles everything from script to final edit. We shoot ad films, reels, product videos, corporate films, and testimonials, and we edit your existing footage into content built for each platform — so your videos don't just get views, they bring in enquiries."
+      "A weak video quietly costs you customers every single day. If your videos look amateur, run too long, or don't tell viewers what to do next, the video is the problem — not your business.",
+      "BrandForge is a video production company in Coimbatore that creates scripted, professionally shot, platform-ready videos designed to convert. Our in-house video team handles everything from a 30-second reel to a full corporate film — built to hold attention, build trust, and turn views into leads."
     ],
     bannerBg: "/commercial-video-banner-illustration.png",
     icon: Video,
@@ -2601,258 +2601,319 @@ export const servicesData = {
       { value: "2–3 Weeks", label: "Typical Turnaround", desc: "From script approval to final delivery" },
     ],
     whyChooseUs: {
-      tag: "WHY VIDEO MATTERS",
-      title: "Why Your Business Needs Professional Video",
-      description: "Customers scroll past plain photos and long text. A well-made video explains your product, shows your space, and builds trust faster than anything else. For Coimbatore businesses competing online, video is often the difference between being noticed and being skipped.",
-      leadIn: "Professional video helps your business:",
+      tag: "THE REAL COST OF A WEAK VIDEO",
+      title: "Why Your Videos Aren't Bringing You Customers",
+      description: "Most business videos in Coimbatore fail for the same few reasons.",
+      leadIn: "Fixing them is where growth starts:",
       points: [
-        "Stop the scroll with a strong hook in the first 3 seconds",
-        "Explain your product or service quickly and clearly",
-        "Build trust with real faces, real places, and real customers",
-        "Get better results from Meta and YouTube ads",
-        "Keep visitors on your website longer and turn them into enquiries"
-      ]
+        "It has no hook, so viewers scroll past in the first 3 seconds",
+        "The audio and lighting look amateur, which makes your brand look small",
+        "It has no script or story — just random footage stitched together",
+        "It isn't made for the platform, so it looks wrong on Instagram, YouTube, or WhatsApp",
+        "It has no call to action, so people watch and forget"
+      ],
+      conclusion: "A good video fixes all five. That's the difference between a video that just exists and one that actually earns."
     },
-    matrixTag: "WHAT A VIDEO COMPANY ACTUALLY DOES",
-    matrixTitle: "WHAT DOES A VIDEO PRODUCTION COMPANY IN COIMBATORE DO?",
-    matrixSubtitle: "A good video production partner does far more than point a camera. Here's how a planned BrandForge production compares with a quick, unplanned shoot:",
-    matrixRows: [
-      { feature: "Planning & Script", traditional: "Shoot first, figure out the story later", brandforge: "Clear script and storyboard built around your goal" },
-      { feature: "The Hook", traditional: "Slow intros that viewers skip", brandforge: "Opening seconds designed to stop the scroll" },
-      { feature: "Shoot Quality", traditional: "Phone footage with poor light and sound", brandforge: "Professional camera, lighting, and audio setup" },
-      { feature: "Editing", traditional: "Basic cuts with generic music", brandforge: "Pacing, colour grading, motion graphics, and licensed music" },
-      { feature: "Formats", traditional: "One horizontal video squeezed into Reels", brandforge: "Separate 9:16, 1:1, and 16:9 versions for each platform" },
-      { feature: "Purpose", traditional: "Looks nice but has no call to action", brandforge: "Every video ends with a clear next step for the viewer" }
-    ],
+    whatWeDo: {
+      tag: "CRITICAL FUNDAMENTALS",
+      title: "What Makes the Best Video Production Company in Coimbatore?",
+      subtitle: "If you're comparing studios, look past the price tag. The best video production company in Coimbatore is the one that gets these fundamentals right:",
+      items: [
+        { title: "Strategy first", desc: "A clear concept and script built around your goal, not just pretty visuals", description: "A clear concept and script built around your goal, not just pretty visuals" },
+        { title: "Professional quality", desc: "Sharp cameras, proper lighting, and clean sound", description: "Sharp cameras, proper lighting, and clean sound" },
+        { title: "Platform-ready formats", desc: "Vertical, square, and widescreen cuts for every channel", description: "Vertical, square, and widescreen cuts for every channel" },
+        { title: "Conversion focus", desc: "Strong hooks, captions, and clear calls to action", description: "Strong hooks, captions, and clear calls to action" },
+        { title: "Reliable delivery", desc: "Fixed timelines and defined revision rounds", description: "Fixed timelines and defined revision rounds" }
+      ],
+      conclusion: "Ask any studio to show proof on all five before you sign. Vague answers are a red flag."
+    },
     pillarsTag: "OUR SERVICES",
-    pillarsTitle: "Our Video Production & Editing Services",
-    pillarsSubtitle: "From a single reel to a full ad campaign, we produce and edit videos for every stage of your marketing.",
+    pillarsTitle: "Video Production Services We Offer",
+    pillarsSubtitle: "We don't do one-size-fits-all. We create the right type of video for your goal.",
     pillars: [
-      { icon: Video, tag: "AD FILMS", title: "Ad Films & Commercial Videos", description: "Short, persuasive ad videos for Meta, YouTube, and OTT, designed to drive enquiries and sales.", deliverables: ["Concept & Script", "Professional Shoot", "15s / 30s / 60s Cuts", "Call-to-Action Endings"] },
-      { icon: Zap, tag: "REELS", title: "Instagram Reels & YouTube Shorts", description: "Fast, trend-aware short videos that grow your reach and keep your social media active.", deliverables: ["Monthly Reel Batches", "Hook-First Editing", "Captions & Subtitles", "Trending Audio Guidance"] },
-      { icon: PenTool, tag: "EDITING", title: "Professional Video Editing", description: "Send us your raw footage and we turn it into polished, platform-ready videos.", deliverables: ["Cutting & Pacing", "Colour Correction & Grading", "Sound Clean-Up & Music", "Subtitles in Tamil / English"] },
-      { icon: Box, tag: "PRODUCT", title: "Product & E-commerce Videos", description: "Clean product videos that show features, sizes, and use cases for your website, Amazon, and ads.", deliverables: ["Studio Product Shoots", "Feature Close-Ups", "How-To-Use Videos", "Marketplace-Ready Formats"] },
-      { icon: Globe, tag: "CORPORATE", title: "Corporate & Brand Films", description: "Company profiles, factory and facility tours, and brand story films for your website, investors, and trade shows.", deliverables: ["Brand Story Film", "Facility Walkthrough", "Founder Interviews", "Recruitment Videos"] },
-      { icon: Users, tag: "TESTIMONIALS", title: "Customer Testimonial Videos", description: "Real customers sharing real experiences — the most convincing video you can put on your website or ads.", deliverables: ["Interview Planning", "On-Location Shoot", "Short & Long Edits", "Quote Cards for Social"] },
-      { icon: Layers, tag: "MOTION", title: "Motion Graphics & Explainer Videos", description: "Animated explainers, logo animations, and 2D/3D motion graphics that make complex ideas simple.", deliverables: ["Explainer Animation", "Logo Reveal", "Animated Infographics", "Text & Title Animation"] },
-      { icon: TrendingUp, tag: "TESTING", title: "Ad Creative Variations", description: "Multiple hook and ending versions of your ad so your campaigns can test and find the best performer.", deliverables: ["Multiple Opening Hooks", "Alternate CTAs", "Aspect Ratio Versions", "Quick Iteration Edits"] }
+      { icon: Globe, tag: "CORPORATE", title: "Corporate Films", description: "Brand stories that build trust with customers, partners, and investors.", deliverables: [] },
+      { icon: Box, tag: "PRODUCT", title: "Product & Service Videos", description: "Clear demos that show buyers exactly why they should choose you.", deliverables: [] },
+      { icon: Video, tag: "AD FILMS", title: "Ad Films & Commercials", description: "High-impact promos for YouTube, social media, and digital ad campaigns.", deliverables: [] },
+      { icon: Zap, tag: "REELS", title: "Social Media Reels", description: "Short, scroll-stopping videos for Instagram, YouTube Shorts, and Facebook.", deliverables: [] },
+      { icon: Users, tag: "TESTIMONIALS", title: "Testimonial & Case Study Videos", description: "Real customer stories that prove your results.", deliverables: [] },
+      { icon: Layers, tag: "MOTION", title: "Explainer & Motion Graphics", description: "Animated videos that make complex ideas simple.", deliverables: [] },
+      { icon: TrendingUp, tag: "AERIAL", title: "Drone & Aerial Shoots", description: "Cinematic aerial footage for real estate, campuses, and factories.", deliverables: [] },
+      { icon: PenTool, tag: "EDITING", title: "Editing & Video SEO", description: "Post-production for footage you already have, plus titles, thumbnails, and descriptions that get found.", deliverables: [] }
     ],
     differentiators: {
       tag: "THE BRANDFORGE ADVANTAGE",
-      title: "Why Businesses Choose BrandForge for Video Production",
-      subtitle: "We're a digital marketing agency first, so every video is made with a clear goal — views that turn into enquiries, not just a nice-looking file.",
+      title: "Why Businesses Choose BrandForge",
+      subtitle: "As a video production company in Coimbatore that also runs branding, SEO, and ads in-house, we don't just hand over a video file and disappear. Your video is built to work with everything else that drives your growth.",
       items: [
-        { title: "Made for Marketing, Not Just Looks", description: "Scripts and edits are planned around hooks, attention, and a clear call to action.", icon: Target },
-        { title: "Shoot + Edit Under One Roof", description: "Concept, filming, editing, motion graphics, and subtitles handled by one team.", icon: Video },
-        { title: "Every Platform Covered", description: "We deliver vertical, square, and widescreen versions so one shoot works everywhere.", icon: Layers },
-        { title: "Local & Multilingual", description: "We shoot across Coimbatore and Tamil Nadu, with Tamil and English voiceovers and subtitles.", icon: Globe },
-        { title: "Connected to Your Ads", description: "Our paid media team uses your videos in live campaigns and tells us what's working.", icon: BarChart3 }
+        { title: "Script, shoot, and edit handled by one team", description: "", icon: Video },
+        { title: "Built for every platform — YouTube, Instagram, WhatsApp, and your website", description: "", icon: Layers },
+        { title: "Designed to convert viewers into leads, not just collect views", description: "", icon: Target },
+        { title: "Connected to our SEO and ads teams so your videos actually get seen", description: "", icon: BarChart3 },
+        { title: "Clear timelines and honest pricing — no surprises", description: "", icon: Globe }
       ]
     },
     timeline: {
       tag: "OUR PRODUCTION PROCESS",
-      title: "How We Produce Your Video",
-      subtitle: "A simple, transparent process so you always know what's happening and what comes next.",
+      title: "Our Video Production Process",
+      subtitle: "",
       steps: [
-        { num: "01", title: "DISCOVERY CALL", desc: "We learn about your business, audience, goal, and where the video will be used." },
-        { num: "02", title: "CONCEPT & SCRIPT", desc: "We write the script and plan the key scenes, hook, and call to action for your approval." },
-        { num: "03", title: "PRE-PRODUCTION", desc: "Locations, talent, props, shot list, and shoot schedule are fixed in advance." },
-        { num: "04", title: "SHOOT DAY", desc: "Our crew films with professional camera, lighting, and audio equipment." },
-        { num: "05", title: "EDITING & GRADING", desc: "We cut, colour grade, add music, graphics, and subtitles." },
-        { num: "06", title: "REVIEW & REVISIONS", desc: "You review the draft and we make agreed changes." },
-        { num: "07", title: "MULTI-FORMAT EXPORT", desc: "Final videos are delivered in every size you need for each platform." },
-        { num: "08", title: "LAUNCH SUPPORT", desc: "We can publish, boost, or run your videos as ads through our in-house teams." }
+        { num: "01", title: "DISCOVERY", desc: "We learn your business, goals, and audience" },
+        { num: "02", title: "CONCEPT & SCRIPT", desc: "Storyline, script, and shot list agreed before we shoot" },
+        { num: "03", title: "PRE-PRODUCTION", desc: "Locations, talent, schedule, and equipment locked in" },
+        { num: "04", title: "SHOOT", desc: "Professional crew, lighting, and sound on location or in studio" },
+        { num: "05", title: "EDIT & REVISE", desc: "Cutting, colour grading, sound, and graphics, with revision rounds" },
+        { num: "06", title: "DELIVER & SUPPORT", desc: "Final files in every format, plus help publishing them" }
       ]
     },
     whoWeHelp: {
       tag: "WHO WE WORK WITH",
-      title: "Who We Make Videos For in Coimbatore & Tamil Nadu",
-      subtitle: "We produce videos for manufacturers, retailers, restaurants, clinics, education institutes, real estate developers, D2C brands, and service businesses across Coimbatore and Tamil Nadu.",
+      title: "Who We Create Videos For",
+      subtitle: "We provide video production services for coaching institutes, clinics and hospitals, retail and e-commerce brands, real estate, manufacturers, and local service businesses across Coimbatore and Tamil Nadu. If your customers are watching online, you need videos that get noticed and get action.",
       industries: [
-        { title: "Manufacturing & Industrial", desc: "Factory tours, machine demos, and corporate films for Coimbatore's industrial businesses." },
-        { title: "Retail, Textiles & Jewellery", desc: "Collection launches, festive ads, and in-store reels that bring customers in." },
-        { title: "Restaurants & Food Brands", desc: "Mouth-watering food reels, menu videos, and behind-the-kitchen stories." },
-        { title: "Clinics & Healthcare", desc: "Doctor introductions, patient testimonials, and treatment explainers that build trust." },
-        { title: "Education & Coaching", desc: "Campus tours, faculty videos, and student success stories for admissions." },
-        { title: "Real Estate & Construction", desc: "Project walkthroughs, drone shots, and site-progress videos for buyers." }
-      ],
-      certifications: [
-        { label: "Complete process: concept, script, shoot, edit, motion graphics, and subtitles" },
-        { label: "Delivered in 9:16, 1:1, and 16:9 formats for every platform" },
-        { label: "Licensed music and royalty-free assets only" },
-        { label: "Reviewed by BalaMurali, Founder & MD, BrandForge" }
+        { title: "Coaching Institutes", desc: "" },
+        { title: "Clinics and Hospitals", desc: "" },
+        { title: "Retail and E-commerce Brands", desc: "" },
+        { title: "Real Estate", desc: "" },
+        { title: "Manufacturers", desc: "" },
+        { title: "Local Service Businesses", desc: "" }
       ]
     },
     faqs: [
-      { q: "How much does video production cost in Coimbatore?", a: "It depends on the type of video, shoot duration, locations, talent, and editing work. A batch of reels costs far less than a full ad film. After a short call, we share a clear, itemised quote." },
-      { q: "Do you only edit videos, or do you shoot as well?", a: "Both. We handle complete production — script, shoot, and edit — and we also offer editing-only services if you already have raw footage." },
-      { q: "How long does it take to produce a video?", a: "Reels and short edits can be ready within a few days. A full ad film or corporate video usually takes 2 to 3 weeks from script approval to final delivery." },
-      { q: "Do you provide Tamil voiceovers and subtitles?", a: "Yes. We offer Tamil and English voiceovers and subtitles, and can arrange other languages if your audience needs them." },
-      { q: "Can you shoot at our shop, factory, or office in Coimbatore?", a: "Yes. We shoot on location across Coimbatore and Tamil Nadu, including shops, factories, clinics, campuses, and project sites." },
-      { q: "Will I get videos in different sizes for Instagram and YouTube?", a: "Yes. Every project can be delivered in vertical 9:16 for Reels and Shorts, square 1:1 for feeds, and 16:9 widescreen for YouTube and your website." }
+      { q: "How much does video production cost in Coimbatore?", a: "It depends on the type, length, and scale of the video. A short reel costs less than a corporate film or an ad campaign with multiple shoot days. We give a clear, fixed quote after understanding your needs — no hidden charges." },
+      { q: "How long does it take to produce a video?", a: "A social media reel can be ready in a few days. A standard corporate or promo video usually takes 2 to 3 weeks from script to final cut. Larger productions take longer. We share a clear timeline before we start so you always know what to expect." },
+      { q: "Will my videos get found on Google and YouTube?", a: "We optimize every video with the right titles, descriptions, thumbnails, and captions. That gives Google and YouTube the foundation to surface your videos, though strong visibility also needs consistent publishing and time." },
+      { q: "Do you edit videos we've already shot?", a: "Yes. We edit, colour-grade, and add sound, graphics, and subtitles, then reformat your existing footage for every platform — so raw clips become videos that actually perform." },
+      { q: "Will my video work on every platform?", a: "Always. We plan every video for where it will be watched, because most viewers in Coimbatore watch on their phones. You get vertical, square, and widescreen versions that look and play perfectly on every screen." }
     ],
     bottomCta: {
-      title: "Get a Free Video Production Quote",
-      subtitle: "Tell us what you need and we'll suggest the right video format, a script idea, and a clear price.",
-      buttonText: "Request My Free Video Quote →"
+      title: "Get a Free Video Consultation Today",
+      subtitle: "We'll review your current videos (or your idea) and show you exactly what a high-converting video would look like for your business.",
+      buttonText: "Get a Free Video Consultation →"
     }
   },
 
   "cro-revenue": {
     slug: "cro-revenue",
+    metaTitle: "Conversion Rate Optimization Services Coimbatore | BrandForge",
+    metaDescription: "Need conversion rate optimization services in Coimbatore? BrandForge turns more of your website visitors into leads and sales. Get a free CRO audit today.",
     number: "11",
-    eyebrow: "INSIGHT FURNACE / CRO REVENUE LIFT",
-    title: "DOUBLE YOUR WEBSITE CONVERSION RATES WITHOUT INCREASING AD SPEND",
-    subtitle: "We run data-driven A/B testing, user session recording analysis, and checkout friction removal to squeeze maximum profit from existing traffic.",
+    eyebrow: "Conversion Rate Optimization Services in Coimbatore | BrandForge",
+    title: "Conversion Rate Optimization Services in Coimbatore That Turn Visitors Into Buyers",
+    heroButtonText: "Get a Free CRO Audit →",
+    subtitle: [
+      "Traffic that doesn't convert is money wasted. If you're paying for ads and SEO but your website still isn't bringing enquiries, the problem isn't your traffic — it's what happens after people land.",
+      "BrandForge provides conversion rate optimization services in Coimbatore that find exactly where your website loses visitors — and fix it. We combine data, visitor behaviour analysis, and A/B testing to turn more of your existing traffic into enquiries, calls, and sales — without raising your ad budget."
+    ],
     bannerBg: "/cro-revenue-banner-illustration.png",
     icon: Gauge,
     metrics: [
-      { value: "+118%", label: "Average Conversion Rate Lift", desc: "Direct increase in visitor-to-customer conversion" },
-      { value: "$28M+", label: "Client Revenue Lift Generated", desc: "Pure profit added through CRO optimization" },
-      { value: "<0.1%", label: "Checkout Friction Rate", desc: "Seamless single-click purchasing funnel" },
-      { value: "500+", label: "A/B Tests Executed", desc: "Data-proven statistical win record" },
+      { value: "Data-Backed", label: "Every Change", desc: "Every change backed by data, not opinions" },
+      { value: "A/B Tested", label: "Proven Before Roll-Out", desc: "Structured tests so every change is proven" },
+      { value: "GA4 + Heatmaps", label: "Measured Behaviour", desc: "Analytics, goals, and event tracking so every lead is measured" },
+      { value: "Mobile-First", label: "Where Visitors Browse", desc: "Fixing friction on phones, where most visitors browse" },
     ],
-    matrixTag: "CONVERSION LIFT",
-    matrixTitle: "GUESSWORK WEBDESIGN VS BRANDFORGE CRO FURNACE",
-    matrixSubtitle: "Stop guessing what your users want. Use scientific A/B testing to double conversion rates.",
-    matrixRows: [
-      { feature: "Design Changes", traditional: "Changing button colors based on opinion", brandforge: "Data-driven A/B tests backed by session heatmaps" },
-      { feature: "Checkout Flow", traditional: "5-step slow form with required account creation", brandforge: "1-click express checkout & dynamic payment options" },
-      { feature: "Mobile Usability", traditional: "Small unclickable buttons on mobile", brandforge: "Thumb-friendly mobile UI & sticky buy bars" },
-      { feature: "Value Proposition", traditional: "Vague headlines that confuse buyers", brandforge: "Clarity-first headline testing & trust badges" },
-    ],
+    whyChooseUs: {
+      tag: "WHERE YOUR LEADS LEAK",
+      title: "Why Your Website Isn't Converting",
+      description: "Most business websites in Coimbatore leak leads for the same few reasons.",
+      leadIn: "Fixing them is where growth starts:",
+      points: [
+        "The message is unclear — visitors can't tell what you offer within 5 seconds",
+        "The calls to action are weak, hidden, or missing",
+        "The forms are too long, so people give up halfway",
+        "It doesn't build trust — no reviews, proof, or results on show",
+        "Nobody is tracking visitor behaviour, so nothing gets fixed"
+      ],
+      conclusion: "A CRO audit fixes all five. That's the difference between a website that gets visits and one that gets customers."
+    },
+    whatWeDo: {
+      tag: "CRITICAL FUNDAMENTALS",
+      title: "What Makes the Best Conversion Rate Optimization Company in Coimbatore?",
+      subtitle: "If you're comparing agencies, look past the promises. The best conversion rate optimization company in Coimbatore is the one that gets these fundamentals right:",
+      items: [
+        { title: "Data before opinions", desc: "Decisions backed by analytics, heatmaps, and session recordings, not guesses", description: "Decisions backed by analytics, heatmaps, and session recordings, not guesses" },
+        { title: "Testing, not guessing", desc: "Structured A/B tests so every change is proven before it's rolled out", description: "Structured A/B tests so every change is proven before it's rolled out" },
+        { title: "User-experience focus", desc: "Fixes built around how real visitors behave on mobile and desktop", description: "Fixes built around how real visitors behave on mobile and desktop" },
+        { title: "Clear metrics", desc: "Enquiries, calls, and sales tracked, not just clicks and page views", description: "Enquiries, calls, and sales tracked, not just clicks and page views" },
+        { title: "Honest reporting", desc: "Plain-language reports showing what changed and what it earned", description: "Plain-language reports showing what changed and what it earned" }
+      ],
+      conclusion: "Ask any agency to show proof on all five before you sign. A guaranteed result before they've seen your data is a red flag."
+    },
+    pillarsTag: "OUR SERVICES",
+    pillarsTitle: "Conversion Rate Optimization Services We Offer",
+    pillarsSubtitle: "We don't do one-size-fits-all. We focus on the fixes that move your numbers.",
     pillars: [
-      { icon: Gauge, tag: "AUDIT", title: "Friction Point & Heatmap Audit", description: "Analyze user session recordings, click heatmaps, and funnel drop-off points to spot conversion blockers.", deliverables: ["Hotjar/FullStory Audit", "Funnel Drop-Off Matrix", "UX Friction Diagnosis"] },
-      { icon: Zap, tag: "A/B TESTING", title: "Statistical A/B Testing Engine", description: "Run high-velocity split tests on headlines, offer stacks, product images, and CTA buttons.", deliverables: ["VWO / Optimizely Setup", "Statistical Significance Check", "Winner Implementation"] },
-      { icon: Box, tag: "CHECKOUT UX", title: "1-Click Express Checkout Optimization", description: "Streamline checkout forms to eliminate extra fields, add Apple Pay/Shop Pay, and boost conversion.", deliverables: ["1-Click Checkout Flow", "Apple Pay / Shop Pay Setup", "Address Auto-Complete"] },
-      { icon: ShieldCheck, tag: "TRUST BADGES", title: "Social Proof & Trust Architecture", description: "Inject strategically placed customer reviews, security badges, and money-back guarantees.", deliverables: ["Dynamic Review Injection", "Security Badge Stack", "Live Social Proof Popups"] },
-      { icon: PenTool, tag: "OFFER STACK", title: "Offer Architecture & Bundle Upsells", description: "Design bundle offers, free shipping thresholds, and post-purchase upsells to increase Average Order Value (AOV).", deliverables: ["Free Shipping Meter", "In-Cart Cross-Sells", "Post-Purchase 1-Click Upsell"] },
-      { icon: TrendingUp, tag: "MOBILE CRO", title: "Mobile-First Conversion UX", description: "Optimize mobile navigation, sticky add-to-cart bars, and fast touch interactions.", deliverables: ["Sticky Buy Bar", "Mobile Thumb Zone UX", "Sub-Second Mobile Load"] },
+      { icon: Gauge, tag: "AUDIT", title: "CRO Audit", description: "A full review of your funnel, user experience, and tracking to find where you lose leads.", deliverables: [] },
+      { icon: Layers, tag: "LANDING PAGES", title: "Landing Page Optimization", description: "Higher-converting pages for ad campaigns and key offers.", deliverables: [] },
+      { icon: Zap, tag: "A/B TESTING", title: "A/B & Split Testing", description: "Controlled tests on headlines, layouts, and CTAs to find what wins.", deliverables: [] },
+      { icon: Search, tag: "HEATMAPS", title: "Heatmaps & Session Analysis", description: "See where visitors click, scroll, and drop off.", deliverables: [] },
+      { icon: Box, tag: "FORMS", title: "Form & Checkout Optimization", description: "Shorter, simpler forms and smoother checkouts that actually get finished.", deliverables: [] },
+      { icon: PenTool, tag: "CTA & COPY", title: "CTA & Copy Optimization", description: "Clearer messaging and buttons that get clicked.", deliverables: [] },
+      { icon: TrendingUp, tag: "MOBILE", title: "Mobile Conversion Optimization", description: "Fixing friction on phones, where most visitors browse.", deliverables: [] },
+      { icon: BarChart3, tag: "TRACKING", title: "Analytics & Conversion Tracking", description: "GA4, goals, and event tracking so every lead is measured.", deliverables: [] }
     ],
+    differentiators: {
+      tag: "THE BRANDFORGE ADVANTAGE",
+      title: "Why Businesses Choose BrandForge",
+      subtitle: "As a conversion rate optimization company in Coimbatore that also runs web development, SEO, and ads in-house, we don't just hand over a report and disappear. Your optimization is built to work with everything else that drives your growth.",
+      items: [
+        { title: "Every change backed by data, not opinions", description: "", icon: BarChart3 },
+        { title: "Fixes built straight into your site by our in-house web team", description: "", icon: Box },
+        { title: "Designed to turn visitors into leads, not just lift vanity metrics", description: "", icon: Target },
+        { title: "Connected to our SEO and ads teams so more of your traffic converts", description: "", icon: Layers },
+        { title: "Clear reporting and honest pricing — no surprises", description: "", icon: ShieldCheck }
+      ]
+    },
+    timeline: {
+      tag: "OUR CRO PROCESS",
+      title: "Our Conversion Rate Optimization Process",
+      subtitle: "",
+      steps: [
+        { num: "01", title: "DISCOVERY", desc: "We learn your business, goals, and audience" },
+        { num: "02", title: "AUDIT & ANALYSIS", desc: "Analytics, heatmaps, and funnel review to find where leads drop off" },
+        { num: "03", title: "HYPOTHESIS & PLAN", desc: "A prioritized list of fixes ranked by impact and effort" },
+        { num: "04", title: "TEST & IMPLEMENT", desc: "A/B tests and changes rolled out on your site" },
+        { num: "05", title: "MEASURE", desc: "Results tracked against your enquiry and sales goals" },
+        { num: "06", title: "OPTIMIZE & REPEAT", desc: "Winning changes locked in, then the next round begins" }
+      ]
+    },
+    whoWeHelp: {
+      tag: "WHO WE WORK WITH",
+      title: "Who We Optimize For",
+      subtitle: "We provide conversion rate optimization services for coaching institutes, clinics and hospitals, retail and e-commerce brands, real estate, manufacturers, and local service businesses across Coimbatore and Tamil Nadu. If your website already gets traffic but not enough enquiries, optimization is often the fastest way to grow.",
+      industries: [
+        { title: "Coaching Institutes", desc: "" },
+        { title: "Clinics and Hospitals", desc: "" },
+        { title: "Retail and E-commerce Brands", desc: "" },
+        { title: "Real Estate", desc: "" },
+        { title: "Manufacturers", desc: "" },
+        { title: "Local Service Businesses", desc: "" }
+      ]
+    },
     faqs: [
-      { q: "How much traffic do we need for CRO A/B testing?", a: "To run statistically significant A/B tests, your website should ideally have at least 15,000 to 30,000 monthly visitors." },
-      { q: "How quickly will we see an increase in conversion rate?", a: "Immediate friction fixes (like adding sticky buy bars and fixing mobile checkout breaks) show instant results within 7 days." },
-      { q: "Will A/B testing break our website or slow it down?", a: "Never. We use asynchronous lightweight testing scripts that do not slow down page load or impact site stability." },
-      { q: "What is the typical conversion rate increase you achieve?", a: "Our clients typically see a 30% to 120% relative increase in conversion rate within 90 days." },
+      { q: "How much do conversion rate optimization services cost in Coimbatore?", a: "It depends on the size of your site and the scope of work. A one-time audit costs less than ongoing monthly testing and optimization. We give a clear, fixed quote after reviewing your website and goals — no hidden charges." },
+      { q: "How long does it take to see results from CRO?", a: "Quick fixes like clearer CTAs and shorter forms can lift conversions within a few weeks. A/B tests need enough traffic to be reliable, so full results usually build over 2 to 3 months. We share a clear timeline before we start so you always know what to expect." },
+      { q: "Will CRO get me more leads without spending more on ads?", a: "Yes — CRO gets more leads from the traffic you already have. We can't promise a fixed percentage lift, but every change is tested and measured, so you only keep what works." },
+      { q: "Do I need a new website to improve conversions?", a: "Usually not. We optimize your existing site step by step — fixing the pages, forms, and calls to action that leak leads — and only recommend a redesign if the site's structure is the real problem." },
+      { q: "Does CRO work on mobile phones?", a: "Yes, and it matters most there. Most visitors in Coimbatore browse on their phones, so we test and fix mobile layouts, buttons, and forms first." }
     ],
+    bottomCta: {
+      title: "Get a Free CRO Audit Today",
+      subtitle: "We'll review your website and show you exactly where you're losing leads and how to win them back.",
+      buttonText: "Get a Free CRO Audit →"
+    }
   },
 
   "reputation-shield": {
     slug: "reputation-shield",
     urlSlug: "/brand-reputation-management-coimbatore",
     metaTitle: "Brand Reputation Management in Coimbatore | BrandForge",
-    metaDescription: "Protect and grow your brand's reputation in Coimbatore. BrandForge manages Google reviews, review replies, monitoring & search reputation. Book a free audit.",
+    metaDescription: "Need a brand reputation management company in Coimbatore? BrandForge manages reviews and protects your name online. Get a free reputation audit today.",
     number: "12",
-    eyebrow: "Brand Reputation Management in Coimbatore | Reputation Shield by BrandForge",
-    title: "Brand Reputation Management in Coimbatore That Builds Trust Before the First Call",
+    eyebrow: "Brand Reputation Management in Coimbatore | BrandForge",
+    title: "Brand Reputation Management Company in Coimbatore That Turns Trust Into Customers",
     heroButtonText: "Get a Free Reputation Audit →",
     subtitle: [
-      "Before anyone in Coimbatore visits your store, books your clinic, or calls your office, they search your name. What they find — your Google rating, recent reviews, and how you reply — often decides whether they choose you or the business next door.",
-      "Reputation Shield is the brand reputation management service by BrandForge. We help you earn more genuine reviews from happy customers, respond to every review professionally, monitor what's said about you online, and make sure the right information shows up when people search for your brand."
+      "Customers check your reviews before they ever call you. A few bad reviews, an unanswered complaint, or a thin online presence can quietly send them to a competitor — and you'll never know it happened.",
+      "BrandForge is a brand reputation management company in Coimbatore that builds, monitors, and protects what people see when they search your name. We collect genuine reviews, respond professionally, and manage your online story — so your reputation wins you customers instead of costing you them."
     ],
     bannerBg: "/reputation-shield-banner-illustration.png",
     icon: ShieldCheck,
     metrics: [
-      { value: "Google + More", label: "Review Platforms Managed", desc: "Google, Justdial, Practo, Facebook & industry sites" },
-      { value: "Every Review", label: "Answered Professionally", desc: "Consistent, on-brand replies to good and bad reviews" },
-      { value: "0", label: "Fake Reviews. Ever.", desc: "Only genuine reviews from real customers" },
-      { value: "Monthly", label: "Reputation Report", desc: "Ratings, review volume, sentiment, and mentions" },
+      { value: "Genuine Only", label: "Real Reviews", desc: "Real customers and real feedback, never fake or bought reviews" },
+      { value: "Every Review", label: "Answered Professionally", desc: "Every review answered in the right tone, positive or negative" },
+      { value: "Active Monitoring", label: "Nothing Slips Through", desc: "Alerts across Google, social media, and news" },
+      { value: "Monthly", label: "Reputation Report", desc: "Clear monthly reports on ratings, reviews, and brand sentiment" },
     ],
     whyChooseUs: {
-      tag: "WHY REPUTATION MATTERS",
-      title: "Why Online Reputation Decides Who Gets the Customer",
-      description: "Your reputation is now the first thing people see — often before your website. A 4.7-star business with fresh reviews wins over a 3.9-star business with old ones, even if the service is similar. One unanswered complaint can quietly turn away customers for months.",
-      leadIn: "Good reputation management helps you:",
+      tag: "THE REAL COST OF A WEAK REPUTATION",
+      title: "Why Your Reputation Is Losing You Customers",
+      description: "Most businesses in Coimbatore lose trust online for the same few reasons.",
+      leadIn: "Fixing them is where growth starts:",
       points: [
-        "Win more customers who compare you on Google before calling",
-        "Show up stronger in Google Maps and local search results",
-        "Turn negative reviews into proof that you care about customers",
-        "Catch complaints early, before they spread",
-        "Build a steady flow of genuine reviews from happy customers"
-      ]
+        "Bad reviews sit unanswered, which tells buyers you don't care",
+        "You have few or no recent reviews, so you look unproven next to competitors",
+        "Google shows outdated, wrong, or damaging results when people search your name",
+        "Nobody is monitoring mentions, so problems spread before you hear about them",
+        "Your profiles and listings are inconsistent, so buyers doubt which details to trust"
+      ],
+      conclusion: "A good reputation strategy fixes all five. That's the difference between a brand customers check and a brand customers choose."
     },
-    matrixTag: "WHAT REPUTATION MANAGEMENT ACTUALLY INVOLVES",
-    matrixTitle: "WHAT DOES A BRAND REPUTATION MANAGEMENT AGENCY IN COIMBATORE DO?",
-    matrixSubtitle: "Reputation isn't managed by hoping for good reviews. Here's how an ignored online presence compares with a managed one:",
-    matrixRows: [
-      { feature: "Review Collection", traditional: "Waiting for customers to review on their own", brandforge: "Simple SMS, WhatsApp & QR review requests after every sale" },
-      { feature: "Review Replies", traditional: "Reviews left unanswered for months", brandforge: "Timely, professional replies to every review" },
-      { feature: "Negative Reviews", traditional: "Arguing publicly or ignoring the complaint", brandforge: "Calm response, offline resolution, and follow-up" },
-      { feature: "Monitoring", traditional: "Finding out about problems by accident", brandforge: "Regular tracking of reviews and brand mentions" },
-      { feature: "Search Results", traditional: "Outdated or wrong information about your brand", brandforge: "Accurate listings and strong owned profiles on page one" },
-      { feature: "Fake Reviews", traditional: "Buying reviews and risking penalties", brandforge: "Genuine reviews only, following Google's policies" }
-    ],
+    whatWeDo: {
+      tag: "CRITICAL FUNDAMENTALS",
+      title: "What Makes the Best Brand Reputation Management Company in Coimbatore?",
+      subtitle: "If you're comparing agencies, look past the promises. The best brand reputation management company in Coimbatore is the one that gets these fundamentals right:",
+      items: [
+        { title: "Genuine reviews only", desc: "Real customers and real feedback, never fake or bought reviews", description: "Real customers and real feedback, never fake or bought reviews" },
+        { title: "Fast, professional responses", desc: "Every review answered in the right tone, positive or negative", description: "Every review answered in the right tone, positive or negative" },
+        { title: "Active monitoring", desc: "Alerts across Google, social media, and news so nothing slips through", description: "Alerts across Google, social media, and news so nothing slips through" },
+        { title: "Search-result control", desc: "A strong, accurate first page when people Google your name", description: "A strong, accurate first page when people Google your name" },
+        { title: "Crisis readiness", desc: "A clear plan and quick action when something goes wrong", description: "A clear plan and quick action when something goes wrong" }
+      ],
+      conclusion: "Ask any agency to show proof on all five before you sign. Anyone offering fake reviews or guaranteed deletions is a red flag."
+    },
     pillarsTag: "OUR SERVICES",
-    pillarsTitle: "Our Brand Reputation Management Services",
-    pillarsSubtitle: "Whether you want more reviews, need to handle negative feedback, or want to clean up what people see when they search for you, we cover it.",
+    pillarsTitle: "Brand Reputation Management Services We Offer",
+    pillarsSubtitle: "We don't do one-size-fits-all. We build the right reputation plan for your brand.",
     pillars: [
-      { icon: TrendingUp, tag: "REVIEWS", title: "Genuine Review Generation", description: "We set up simple systems that ask happy customers for reviews at the right moment — via SMS, WhatsApp, email, or QR code.", deliverables: ["Review Request Templates", "QR Review Cards", "WhatsApp & SMS Flows", "Staff Review-Ask Training"] },
-      { icon: PenTool, tag: "REPLIES", title: "Review Response Management", description: "We write and post professional, on-brand replies to your reviews so every customer feels heard.", deliverables: ["Reply Tone Guide", "Positive Review Replies", "Negative Review Responses", "Escalation to Your Team"] },
-      { icon: ShieldCheck, tag: "NEGATIVE", title: "Negative Review Handling", description: "A calm, clear process to respond to complaints, resolve issues offline, and report reviews that break platform rules.", deliverables: ["Response Strategy", "Resolution Follow-Up", "Policy-Violation Flagging", "Recovery Messaging"] },
-      { icon: Search, tag: "LISTINGS", title: "Google Business Profile Optimisation", description: "A complete, accurate, and active Google Business Profile that builds trust and ranks better in local search.", deliverables: ["Profile Audit & Clean-Up", "Photos & Services Update", "Regular Google Posts", "Q&A Management"] },
-      { icon: BarChart3, tag: "MONITORING", title: "Brand Mention Monitoring", description: "We keep track of reviews, social media mentions, and forum discussions about your brand so nothing catches you off guard.", deliverables: ["Review Alerts", "Social Mention Tracking", "Sentiment Summary", "Monthly Report"] },
-      { icon: Globe, tag: "SEARCH", title: "Brand Search Result Management", description: "We strengthen your website, social profiles, and directory listings so accurate, positive information shows first when people search your name.", deliverables: ["Branded Search Audit", "Owned Profile Building", "Directory Consistency", "Positive Content Publishing"] },
-      { icon: Megaphone, tag: "PR", title: "Local PR & Media Features", description: "We pitch your genuine stories, milestones, and expertise to relevant local and industry media to build credibility.", deliverables: ["Press Release Writing", "Local Media Outreach", "Founder Profile Stories", "Industry Feature Pitching"] },
-      { icon: Zap, tag: "CRISIS", title: "Crisis Response Support", description: "When something goes wrong publicly, we help you respond quickly, clearly, and honestly to limit the damage.", deliverables: ["Response Statement Drafting", "Platform Reply Plan", "Stakeholder Messaging", "Post-Crisis Review"] }
+      { icon: TrendingUp, tag: "REVIEWS", title: "Review Generation", description: "Simple systems that turn happy customers into genuine Google reviews.", deliverables: [] },
+      { icon: PenTool, tag: "REPLIES", title: "Review Response Management", description: "Replies to every review, good or bad.", deliverables: [] },
+      { icon: BarChart3, tag: "MONITORING", title: "Online Reputation Monitoring", description: "Alerts for new reviews and mentions across the web.", deliverables: [] },
+      { icon: Search, tag: "LISTINGS", title: "Google Business Profile Management", description: "Complete, active profiles for every location.", deliverables: [] },
+      { icon: ShieldCheck, tag: "NEGATIVE", title: "Negative Content Management", description: "Reporting fake reviews and pushing down harmful search results.", deliverables: [] },
+      { icon: Zap, tag: "CRISIS", title: "Crisis Management", description: "A fast, calm response when a complaint or rumour starts to spread.", deliverables: [] },
+      { icon: Megaphone, tag: "PR", title: "Brand Perception & PR Content", description: "Articles, awards, and stories that strengthen your first page.", deliverables: [] },
+      { icon: Award, tag: "REPORTING", title: "Reputation Reporting", description: "Clear monthly reports on ratings, reviews, and brand sentiment.", deliverables: [] }
     ],
     differentiators: {
-      tag: "THE REPUTATION SHIELD ADVANTAGE",
-      title: "Why Businesses Choose BrandForge for Reputation Management",
-      subtitle: "We build a strong reputation the honest way — with real customers, real responses, and consistent effort — backed by our in-house SEO, social media, and content teams.",
+      tag: "THE BRANDFORGE ADVANTAGE",
+      title: "Why Businesses Choose BrandForge",
+      subtitle: "As a brand reputation management company in Coimbatore that also runs branding, SEO, and ads in-house, we don't just reply to reviews and disappear. Your reputation is built to work with everything else that drives your growth.",
       items: [
-        { title: "Genuine Reviews Only", description: "We never buy or fake reviews. Everything follows Google's policies, so your rating is real and safe.", icon: ShieldCheck },
-        { title: "Every Review Answered", description: "Positive or negative, every customer gets a thoughtful, on-brand reply.", icon: PenTool },
-        { title: "Local Search Expertise", description: "Our SEO team knows how reviews and Google Business Profiles affect Coimbatore local rankings.", icon: Search },
-        { title: "Early Warning", description: "Regular monitoring means you hear about problems early and can respond before they grow.", icon: BarChart3 },
-        { title: "Clear Monthly Reports", description: "See your rating, review count, reply rate, and sentiment trends in one simple report.", icon: Award }
+        { title: "Built on genuine reviews and honest practices from day one", description: "", icon: ShieldCheck },
+        { title: "Local SEO and Google Business Profile expertise under one roof", description: "", icon: Search },
+        { title: "Designed to win customer trust, not just raise a star rating", description: "", icon: Target },
+        { title: "Connected to our branding, SEO, and ads teams for real results", description: "", icon: Layers },
+        { title: "Clear reporting and honest pricing — no surprises", description: "", icon: BarChart3 }
       ]
     },
     timeline: {
-      tag: "HOW WE PROTECT YOUR REPUTATION",
-      title: "How Reputation Shield Works",
-      subtitle: "A steady, month-by-month process that strengthens your reputation and protects it over time.",
+      tag: "OUR PROCESS",
+      title: "Our Brand Reputation Management Process",
+      subtitle: "",
       steps: [
-        { num: "01", title: "REPUTATION AUDIT", desc: "We review your ratings, reviews, listings, and what shows up when people search your brand." },
-        { num: "02", title: "PROFILE CLEAN-UP", desc: "We fix incorrect details and optimise your Google Business Profile and key listings." },
-        { num: "03", title: "REVIEW SYSTEM SETUP", desc: "We create review request flows, QR cards, and simple steps for your team to follow." },
-        { num: "04", title: "REPLY GUIDELINES", desc: "We agree on a reply tone and an escalation process for serious complaints." },
-        { num: "05", title: "ONGOING REPLIES", desc: "We respond to new reviews regularly and flag issues that need your attention." },
-        { num: "06", title: "MONITORING", desc: "We track reviews and brand mentions across platforms and social media." },
-        { num: "07", title: "POSITIVE CONTENT", desc: "We publish helpful content and PR that strengthens your branded search results." },
-        { num: "08", title: "MONTHLY REPORT", desc: "You get a clear report on ratings, reviews, sentiment, and next steps." }
+        { num: "01", title: "DISCOVERY", desc: "We learn your brand, goals, and audience" },
+        { num: "02", title: "REPUTATION AUDIT", desc: "A full check of your reviews, search results, and online mentions" },
+        { num: "03", title: "STRATEGY", desc: "A clear plan to fix gaps, collect reviews, and respond to feedback" },
+        { num: "04", title: "ACTION", desc: "Reviews collected, responses posted, profiles and content improved" },
+        { num: "05", title: "MONITOR", desc: "Live tracking of new reviews and mentions so nothing slips through" },
+        { num: "06", title: "REPORT & IMPROVE", desc: "Monthly updates on what changed and what's next" }
       ]
     },
     whoWeHelp: {
       tag: "WHO WE WORK WITH",
-      title: "Who We Help in Coimbatore & Tamil Nadu",
-      subtitle: "We manage reputation for clinics and hospitals, restaurants, hotels, retail stores, education institutes, real estate developers, and service businesses across Coimbatore and Tamil Nadu — any business where reviews decide who gets chosen.",
+      title: "Who We Work For",
+      subtitle: "We provide brand reputation management services for coaching institutes, clinics and hospitals, retail and e-commerce brands, real estate, manufacturers, and local service businesses across Coimbatore and Tamil Nadu. If your customers read reviews before they buy, your reputation is already working for you or against you.",
       industries: [
-        { title: "Clinics, Hospitals & Doctors", desc: "Google and Practo reviews that help patients choose you with confidence." },
-        { title: "Restaurants, Cafés & Hotels", desc: "Google, Zomato, and travel reviews that keep tables and rooms full." },
-        { title: "Retail & Showrooms", desc: "Strong Google ratings that bring more footfall to your store." },
-        { title: "Education & Coaching", desc: "Positive parent and student reviews that build trust during admissions." },
-        { title: "Real Estate & Builders", desc: "A trustworthy online presence for buyers researching big decisions." },
-        { title: "Home & Local Services", desc: "Justdial and Google reviews that make you the first call in your area." }
-      ],
-      certifications: [
-        { label: "Genuine reviews only — no fake or paid reviews" },
-        { label: "Review requests follow Google Business Profile policies" },
-        { label: "Monthly reputation report with ratings, reviews, and sentiment" },
-        { label: "Reviewed by BalaMurali, Founder & MD, BrandForge" }
+        { title: "Coaching Institutes", desc: "" },
+        { title: "Clinics and Hospitals", desc: "" },
+        { title: "Retail and E-commerce Brands", desc: "" },
+        { title: "Real Estate", desc: "" },
+        { title: "Manufacturers", desc: "" },
+        { title: "Local Service Businesses", desc: "" }
       ]
     },
     faqs: [
-      { q: "What is brand reputation management?", a: "It's the ongoing work of shaping what people see and say about your business online — mainly reviews, review replies, Google Business Profile, social mentions, and your branded search results." },
-      { q: "Can you delete negative Google reviews?", a: "No one can delete genuine reviews just because they're negative. We can report reviews that break Google's policies — such as spam, fake, or abusive reviews — and we help you respond professionally and resolve the issue, which often matters more to future customers." },
-      { q: "Do you post fake or paid reviews?", a: "Never. Fake reviews break Google's policies, can get your profile penalised, and damage trust. We only help you collect genuine reviews from real customers." },
-      { q: "How quickly will my Google rating improve?", a: "Most businesses see more reviews within the first few weeks of setting up review requests. How fast your average rating rises depends on your current number of reviews and how many happy customers you serve each month." },
-      { q: "How much does reputation management cost in Coimbatore?", a: "It depends on the number of locations, platforms, and review volume. We offer monthly plans, and share a clear quote after a free reputation audit." },
-      { q: "Does reputation management help local SEO?", a: "Yes. Review count, rating, freshness, and replies are all signals in Google's local results. A well-managed profile helps you show up more often in Google Maps searches around Coimbatore." }
+      { q: "How much does brand reputation management cost in Coimbatore?", a: "It depends on your locations, review volume, and how much work your reputation needs. We give a clear, fixed quote after understanding your needs — no hidden charges." },
+      { q: "How long does it take to improve my online reputation?", a: "Quick wins like replying to reviews and fixing profiles show within weeks. A stronger rating and cleaner search results usually take 3 to 6 months. We share a clear timeline before we start." },
+      { q: "Can you remove negative reviews?", a: "We can't delete genuine reviews, and no honest agency can. We can report fake or policy-violating reviews, respond professionally, and build more genuine positive reviews." },
+      { q: "Will you post fake reviews to boost my rating?", a: "Never. Fake reviews break platform policies and can get your listing penalised. We only grow your rating with genuine feedback." },
+      { q: "Do reviews really affect my Google ranking and sales?", a: "Yes. Review count, rating, and recency are part of how Google judges local businesses, and most buyers read reviews before choosing. A stronger reputation helps you rank higher and convert more." }
     ],
     bottomCta: {
-      title: "Get a Free Brand Reputation Audit",
-      subtitle: "We'll review your ratings, reviews, and search results, and show you the quickest ways to build more trust online.",
-      buttonText: "Claim My Free Reputation Audit →"
+      title: "Get a Free Reputation Audit Today",
+      subtitle: "We'll review your reviews, search results, and online presence and show you exactly what customers see when they look you up.",
+      buttonText: "Get a Free Reputation Audit →"
     }
   },
 

@@ -84,9 +84,7 @@ const modalStyles = `
     width: 100%;
     max-width: 480px;
     padding: clamp(24px, 5vw, 36px);
-    background: rgba(12, 14, 20, 0.92);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: #000000;
     border: 1px solid rgba(255, 24, 1, 0.35);
     box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(255, 24, 1, 0.12);
     border-radius: 20px;
@@ -98,7 +96,7 @@ const modalStyles = `
     position: absolute;
     top: 18px;
     right: 18px;
-    background: rgba(26, 30, 40, 0.8);
+    background: #000000;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -117,5 +115,21 @@ const modalStyles = `
   .bf-modal-close:hover {
     background: #FF1801;
     border-color: #FF1801;
+  }
+
+  /* pitch-black form fields inside the modal */
+  .bf-modal-card .lt-field input,
+  .bf-modal-card .lt-field select,
+  .bf-modal-card .lt-field textarea,
+  .bf-modal-card .lt-field input:focus,
+  .bf-modal-card .lt-field select:focus,
+  .bf-modal-card .lt-field textarea:focus {
+    background: #000000;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .bf-modal-card .lt-field select option {
+    background: #000000;
   }
 `;

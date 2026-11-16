@@ -74,7 +74,7 @@ const DESKTOP_PLACEMENTS = [
   { left: "0%",   top: "980px" },
 ];
 
-const BOARD_HEIGHT = 1320;
+const BOARD_HEIGHT = 1380;
 
 const ROUTE =
   "M 250 100 C 480 100, 550 300, 750 300" +
@@ -250,10 +250,15 @@ function ParticleCanvas() {
   );
 }
 
-/* ─── Process Card (Editorial Studio Aesthetic matching Service Cards) ─── */
+/* ─── Process Card (Uiverse notched-tab card style, BrandForge palette) ─── */
 function ProcessCard({ step, index, placement, isMobile }) {
   const isRed = step.accent === "red";
   const Icon = step.icon;
+  const CARD_BG = "#0b0b0d";
+
+  const topGradient = isRed
+    ? "linear-gradient(45deg, #C40F00 0%, #FF4B36 100%)"
+    : "linear-gradient(45deg, #5a0700 0%, #FF1801 100%)";
 
   const cardStyle = isMobile
     ? { position: "relative", width: "100%", marginBottom: 24 }
@@ -271,192 +276,205 @@ function ProcessCard({ step, index, placement, isMobile }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: false, amount: 0.25 }}
       transition={{ duration: 0.55, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={!isMobile ? { scale: 1.03, y: -6, zIndex: 30 } : {}}
+      whileHover={!isMobile ? { scale: 1.05, zIndex: 30 } : {}}
     >
+      {/* CARD SHELL (Uiverse notched-tab card, BrandForge palette) */}
       <div
         style={{
-          position: "relative",
-          overflow: "hidden",
           borderRadius: 20,
-          background: isRed
-            ? "linear-gradient(135deg, #FF1801 0%, #C40F00 100%)"
-            : "#000000",
-          border: "1.5px solid rgba(255, 255, 255, 0.9)",
-          padding: "22px 24px 20px",
-          boxShadow: "none",
+          background: CARD_BG,
+          padding: 5,
+          overflow: "hidden",
+          border: "1px solid rgba(255, 255, 255, 0.14)",
+          boxShadow: "0 7px 24px rgba(255, 24, 1, 0.18)",
           cursor: "default",
         }}
       >
-        <div style={{ position: "relative", zIndex: 1 }}>
-          {/* TOP BAR: ICON CAPSULE PILL + CATEGORY EYEBROW */}
+        {/* TOP SECTION: gradient panel with notched tab */}
+        <div
+          style={{
+            position: "relative",
+            height: 112,
+            borderRadius: 15,
+            display: "flex",
+            flexDirection: "column",
+            background: topGradient,
+          }}
+        >
+          {/* skewed notch tab */}
           <div
             style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              marginBottom: 16,
+              position: "relative",
+              height: 30,
+              width: 130,
+              background: CARD_BG,
+              borderBottomRightRadius: 10,
+              transform: "skew(-40deg)",
+              boxShadow: `-10px -10px 0 0 ${CARD_BG}`,
             }}
           >
             <span
+              aria-hidden="true"
               style={{
-                display: "inline-flex",
+                position: "absolute",
+                width: 15,
+                height: 15,
+                top: 0,
+                right: -15,
+                background: "rgba(255, 255, 255, 0)",
+                borderTopLeftRadius: 10,
+                boxShadow: `-5px -5px 0 2px ${CARD_BG}`,
+              }}
+            />
+          </div>
+
+          {/* left inner-corner cut-out under the tab */}
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              top: 30,
+              left: 0,
+              width: 15,
+              height: 15,
+              background: "rgba(255, 255, 255, 0)",
+              borderTopLeftRadius: 15,
+              boxShadow: `-5px -5px 0 2px ${CARD_BG}`,
+            }}
+          />
+
+          {/* icon row: step icon in the tab, eyebrow on the gradient */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              width: "100%",
+              height: 30,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
+          >
+            <div
+              style={{
+                height: "100%",
+                display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
-                width: 48,
-                height: 26,
-                borderRadius: 999,
-                background: "transparent",
-                border: isRed
-                  ? "1px solid rgba(255, 255, 255, 0.32)"
-                  : "1px solid rgba(255, 24, 1, 0.42)",
-                color: isRed ? "#FFFFFF" : "#FF1801",
+                padding: "0 0 0 15px",
+                color: "#FFFFFF",
               }}
             >
-              {Icon && <Icon size={14} strokeWidth={2.2} />}
-            </span>
-
+              {Icon && <Icon size={16} strokeWidth={2.2} />}
+            </div>
             <span
               style={{
+                padding: "0 15px",
                 fontFamily: '"JetBrains Mono", monospace',
                 fontSize: "0.68rem",
                 fontWeight: 700,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: isRed ? "rgba(255, 255, 255, 0.9)" : "#FF1801",
+                color: "#0b0b0d",
               }}
             >
               {step.eyebrow}
             </span>
           </div>
 
-          {/* UPPERCASE EDITORIAL HEADLINE */}
-          <h3
+          {/* big step number */}
+          <div
             style={{
+              position: "absolute",
+              right: 16,
+              bottom: 10,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-end",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: '"Outfit", sans-serif',
+                fontSize: "2.6rem",
+                fontWeight: 900,
+                lineHeight: 0.9,
+                letterSpacing: "-0.04em",
+                color: "#FFFFFF",
+              }}
+            >
+              {step.number}
+            </span>
+            <span
+              style={{
+                marginTop: 5,
+                fontFamily: '"JetBrains Mono", monospace',
+                fontSize: "0.62rem",
+                fontWeight: 800,
+                letterSpacing: "0.1em",
+                color: "#FFFFFF",
+              }}
+            >
+              STEP →
+            </span>
+          </div>
+        </div>
+
+        {/* BOTTOM SECTION: title, description, deliverables row */}
+        <div style={{ marginTop: 15, padding: "10px 12px 8px" }}>
+          <span
+            style={{
+              display: "block",
               fontFamily: '"Outfit", sans-serif',
-              fontSize: "clamp(1.28rem, 1.5vw, 1.5rem)",
+              fontSize: "1.1rem",
               fontWeight: 900,
-              lineHeight: 1.05,
-              letterSpacing: "-0.025em",
+              letterSpacing: "0.08em",
               textTransform: "uppercase",
+              textAlign: "center",
               color: "#FFFFFF",
-              margin: "0 0 10px",
             }}
           >
             {step.title}
-          </h3>
+          </span>
 
-          {/* CLEAN DESCRIPTION */}
           <p
             style={{
               fontFamily: '"Plus Jakarta Sans", sans-serif',
-              fontSize: "0.84rem",
+              fontSize: "0.82rem",
               fontWeight: 500,
-              lineHeight: 1.52,
-              color: isRed
-                ? "rgba(255, 255, 255, 0.9)"
-                : "rgba(255, 255, 255, 0.78)",
-              margin: "0 0 18px",
+              lineHeight: 1.5,
+              textAlign: "center",
+              color: "rgba(255, 255, 255, 0.72)",
+              margin: "10px 0 0",
             }}
           >
             {step.description}
           </p>
 
-          {/* BOTTOM ROW: DELIVERABLE PILLS + RINGED INDEX */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              gap: 12,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                gap: 6,
-              }}
-            >
-              {step.tags.map((tag) => (
+          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 18 }}>
+            {step.tags.map((tag, tIdx) => (
+              <div
+                key={tag}
+                style={{
+                  flex: "1 1 0",
+                  textAlign: "center",
+                  padding: "5px",
+                  color: "rgba(255, 255, 255, 0.85)",
+                  borderLeft: tIdx > 0 ? "1px solid rgba(255, 255, 255, 0.126)" : "none",
+                }}
+              >
                 <span
-                  key={tag}
                   style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 7,
+                    display: "block",
                     fontFamily: '"Plus Jakarta Sans", sans-serif',
-                    fontSize: "0.75rem",
-                    fontWeight: 600,
-                    color: isRed
-                      ? "rgba(255, 255, 255, 0.92)"
-                      : "rgba(255, 255, 255, 0.85)",
-                    whiteSpace: "nowrap",
+                    fontSize: "0.74rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.02em",
                   }}
                 >
-                  <span
-                    style={{
-                      width: 5,
-                      height: 5,
-                      borderRadius: "50%",
-                      background: isRed ? "#FFFFFF" : "#FF1801",
-                      flexShrink: 0,
-                    }}
-                  />
                   {tag}
                 </span>
-              ))}
-            </div>
-
-            <div
-              style={{
-                position: "relative",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-end",
-                flexShrink: 0,
-              }}
-            >
-              <span
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  right: -4,
-                  top: -8,
-                  width: 52,
-                  height: 52,
-                  borderRadius: "50%",
-                  border: isRed
-                    ? "1px solid rgba(255, 255, 255, 0.2)"
-                    : "1px solid rgba(255, 24, 1, 0.24)",
-                  pointerEvents: "none",
-                }}
-              />
-              <span
-                style={{
-                  fontFamily: '"Outfit", sans-serif',
-                  fontSize: "2.35rem",
-                  fontWeight: 900,
-                  lineHeight: 0.9,
-                  letterSpacing: "-0.04em",
-                  color: isRed ? "#FFFFFF" : "#FF1801",
-                }}
-              >
-                {step.number}
-              </span>
-              <span
-                style={{
-                  marginTop: 5,
-                  fontFamily: '"JetBrains Mono", monospace',
-                  fontSize: "0.62rem",
-                  fontWeight: 800,
-                  letterSpacing: "0.1em",
-                  color: "#FFFFFF",
-                }}
-              >
-                STEP →
-              </span>
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

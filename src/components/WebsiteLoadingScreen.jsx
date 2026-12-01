@@ -4,14 +4,14 @@ import React, { useEffect, useRef, useState } from "react";
 import { getStorageUrl } from "../utils/storageAsset";
 
 const TOTAL_BLOCKS = 20;
-const DURATION_MS = 700; // short loading duration
+const DURATION_MS = 3000; // loading duration (3s)
 
 export default function WebsiteLoadingScreen() {
   const [mounted, setMounted] = useState(true);
   const [isFading, setIsFading] = useState(false);
   const [progress, setProgress] = useState(0);
   const videoRef = useRef(null);
-  const hasStartedRef = useRef(false);
+  const finishRef = useRef(null);
 
   useEffect(() => {
     // Show the intro only once per browser session; skip on later full reloads.
@@ -20,103 +20,67 @@ export default function WebsiteLoadingScreen() {
         setMounted(false);
         return;
       }
-      window.sessionStorage.setItem("bf-intro-seen", "1");
     } catch (e) {}
 
-    // 1. Lock scrolling on initial load
-    if (typeof document !== "undefined") {
-      document.body.classList.add("is-video-intro-active");
-      document.body.style.overflow = "hidden";
-      document.documentElement.style.overflow = "hidden";
-    }
-    if (typeof window !== "undefined" && window.__lenis) {
+    // Lock scrolling while the intro is visible
+    document.body.classList.add("is-video-intro-active");
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    if (window.__lenis) {
       window.__lenis.stop();
       window.__lenis.scrollTo(0, { immediate: true });
     }
 
-    let frameId;
-
-    const startProgressSequence = () => {
-      if (hasStartedRef.current) return;
-      hasStartedRef.current = true;
-
-      const startTime = performance.now();
-
-      const tick = (now) => {
-        const elapsed = now - startTime;
-        const rawProgress = Math.min(1, elapsed / DURATION_MS);
-
-        // 0% to 100% in 5% steps (20 blocks)
-        const currentBlocks = Math.floor(rawProgress * TOTAL_BLOCKS);
-        const steppedPercent = currentBlocks * (100 / TOTAL_BLOCKS);
-
-        setProgress(steppedPercent);
-
-        if (rawProgress < 1) {
-          frameId = requestAnimationFrame(tick);
-        } else {
-          setProgress(100);
-
-          // Brief pause at 100% then initiate cinematic fade
-          setTimeout(() => {
-            setIsFading(true);
-
-            setTimeout(() => {
-              if (typeof document !== "undefined") {
-                document.body.classList.remove("is-video-intro-active");
-                document.body.style.overflow = "";
-                document.documentElement.style.overflow = "";
-              }
-              if (typeof window !== "undefined" && window.__lenis) {
-                window.__lenis.start();
-              }
-              setMounted(false);
-            }, 450);
-          }, 100);
-        }
-      };
-
-      frameId = requestAnimationFrame(tick);
-    };
-
-    // 2. Play video safely and sync timer
     const video = videoRef.current;
     if (video) {
-      const onPlaying = () => {
-        startProgressSequence();
-      };
-      video.addEventListener("playing", onPlaying, { once: true });
-
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          startProgressSequence();
-        });
-      }
+      const p = video.play();
+      if (p !== undefined) p.catch(() => {});
     }
 
-    // Safety fallback: ensure loading proceeds even if browser delays autoplay
-    const fallbackTimer = setTimeout(() => {
-      startProgressSequence();
-    }, 800);
-
-    return () => {
-      cancelAnimationFrame(frameId);
-      clearTimeout(fallbackTimer);
-      if (typeof document !== "undefined") {
+    // When the bar hits 100%: stop the video and open the website
+    let finished = false;
+    let timers = [];
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      if (videoRef.current) videoRef.current.pause();
+      setProgress(100);
+      setIsFading(true);
+      timers.push(setTimeout(() => {
         document.body.classList.remove("is-video-intro-active");
         document.body.style.overflow = "";
         document.documentElement.style.overflow = "";
+        if (window.__lenis) window.__lenis.start();
+        try { window.sessionStorage.setItem("bf-intro-seen", "1"); } catch (e) {}
+        setMounted(false);
+      }, 350));
+    };
+    finishRef.current = finish;
+
+    // The CSS bar started at first paint; wait only for what is left of it.
+    let remaining = DURATION_MS;
+    try {
+      const anim = document.querySelector(".bf-retro-percent-strip")?.getAnimations?.()[0];
+      if (anim && typeof anim.currentTime === "number") {
+        remaining = Math.max(0, DURATION_MS - anim.currentTime);
       }
-      if (typeof window !== "undefined" && window.__lenis) {
-        window.__lenis.start();
-      }
+    } catch (e) {}
+    timers.push(setTimeout(finish, remaining + 800));
+
+    return () => {
+      finished = true;
+      finishRef.current = null;
+      timers.forEach(clearTimeout);
+      document.body.classList.remove("is-video-intro-active");
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      if (window.__lenis) window.__lenis.start();
     };
   }, []);
 
   if (!mounted) return null;
 
-  const videoUrl = getStorageUrl("/websiteloading.mp4");
+  const videoUrl = "/websiteloadingchristmas.mp4";
   const filledCount = Math.round((progress / 100) * TOTAL_BLOCKS);
 
   return (
@@ -250,9 +214,41 @@ export default function WebsiteLoadingScreen() {
           transition: background-color 0.04s ease;
         }
 
-        .bf-retro-block.is-filled {
-          background: #FFFFFF;
-          box-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+        /* Pure-CSS fill: runs from first paint, so it never waits for JS hydration */
+        .bf-retro-block {
+          animation: bf-retro-fill 0.05s linear forwards;
+          animation-delay: calc(var(--i) * ${DURATION_MS / TOTAL_BLOCKS}ms);
+        }
+
+        @keyframes bf-retro-fill {
+          to {
+            background: #FFFFFF;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+          }
+        }
+
+        .bf-retro-percent {
+          display: inline-block;
+          height: 1.25em;
+          line-height: 1.25em;
+          overflow: hidden;
+          text-align: right;
+        }
+
+        .bf-retro-percent-strip {
+          display: block;
+          animation: bf-retro-count ${DURATION_MS}ms steps(20, end) forwards;
+        }
+
+        .bf-retro-percent-strip span {
+          display: block;
+          height: 1.25em;
+          line-height: 1.25em;
+        }
+
+        @keyframes bf-retro-count {
+          from { transform: translateY(0); }
+          to { transform: translateY(calc(-100% * 20 / 21)); }
         }
 
         @media (max-width: 768px) {
@@ -293,7 +289,6 @@ export default function WebsiteLoadingScreen() {
             autoPlay
             muted
             playsInline
-            loop
             preload="auto"
             className="bf-combo-video"
           >
@@ -306,14 +301,21 @@ export default function WebsiteLoadingScreen() {
         <div className="bf-retro-container">
           <div className="bf-retro-header">
             <span className="bf-retro-title">LOADING...</span>
-            <span className="bf-retro-percent">{progress}%</span>
+            <span className="bf-retro-percent">
+              <span className="bf-retro-percent-strip">
+                {Array.from({ length: TOTAL_BLOCKS + 1 }).map((_, i) => (
+                  <span key={i}>{i * (100 / TOTAL_BLOCKS)}%</span>
+                ))}
+              </span>
+            </span>
           </div>
 
           <div className="bf-retro-bar-frame">
             {Array.from({ length: TOTAL_BLOCKS }).map((_, idx) => (
               <div
                 key={idx}
-                className={`bf-retro-block ${idx < filledCount ? "is-filled" : ""}`}
+                className="bf-retro-block"
+                style={{ "--i": idx }}
               />
             ))}
           </div>

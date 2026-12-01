@@ -1015,6 +1015,89 @@ class App {
   }
 }
 
+/* Lightweight canvas snowfall for the banner (Christmas theme) */
+function BannerSnowfall() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let w = 0;
+    let h = 0;
+    let flakes = [];
+    let raf = 0;
+    let visible = true;
+
+    const build = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(130, Math.max(45, (w * h) / 12000)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.6,
+        vy: Math.random() * 0.8 + 0.35,
+        sway: Math.random() * 0.8 + 0.2,
+        phase: Math.random() * Math.PI * 2,
+        a: Math.random() * 0.5 + 0.35,
+      }));
+    };
+
+    const draw = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        if (!reduce) {
+          f.y += f.vy * (f.r > 1.8 ? 1.25 : 1);
+          f.x += Math.sin(t / 1400 + f.phase) * f.sway * 0.5;
+          if (f.y > h + 4) {
+            f.y = -4;
+            f.x = Math.random() * w;
+          }
+          if (f.x > w + 4) f.x = -4;
+          if (f.x < -4) f.x = w + 4;
+        }
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+        ctx.shadowColor = "rgba(255,255,255,0.7)";
+        ctx.shadowBlur = f.r * 2.5;
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+    };
+
+    const loop = (t) => {
+      if (visible) draw(t);
+      raf = requestAnimationFrame(loop);
+    };
+
+    build();
+    if (reduce) draw(0);
+    else raf = requestAnimationFrame(loop);
+
+    const onResize = () => build();
+    window.addEventListener("resize", onResize);
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 });
+    io.observe(canvas);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+      io.disconnect();
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="bf-banner-snow" aria-hidden="true" />;
+}
+
 export default function BrandForgeBannerSection({ _onOpenModal }) {
   const hyperspeedRef = useRef(null);
   const appRef = useRef(null);
@@ -1093,6 +1176,9 @@ export default function BrandForgeBannerSection({ _onOpenModal }) {
       {/* 3D HYPERSPEED LIGHT TRAILS CANVAS */}
       <div id="lights" ref={hyperspeedRef} />
 
+      {/* SNOWFALL */}
+      <BannerSnowfall />
+
       {/* COSMETIC DARK OVERLAY VIGNETTE */}
       <div className="bf-banner-vignette" />
 
@@ -1109,10 +1195,10 @@ export default function BrandForgeBannerSection({ _onOpenModal }) {
           <div className="bf-banner-logo-wrap">
             {/* CENTERED NEW 3D LOGO ASSET */}
             <motion.img
-              src={getStorageUrl("/brandforge-logo.png")}
-              alt="BrandForge 3D Logo"
-              width="420"
-              height="96"
+              src="/brandforge-logo-christmas.png"
+              alt="BrandForge Logo"
+              width="2400"
+              height="456"
               fetchPriority="high"
               decoding="async"
               className="bf-banner-logo"
@@ -1151,6 +1237,15 @@ const styles = `
     width: 100% !important;
     height: 100% !important;
     display: block;
+  }
+
+  .bf-banner-snow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
   }
 
   .bf-banner-vignette {

@@ -6,6 +6,7 @@ import { ModalProvider, useModal } from "@/src/context/ModalContext";
 import SmoothScrollProvider from "@/src/components/SmoothScrollProvider";
 import SiteNavbar from "@/src/components/SiteNavbar";
 import FloatingContactButtons from "@/src/components/FloatingContactButtons";
+import SnowmanMascot from "@/src/components/SnowmanMascot";
 import TransformationModal from "@/src/components/TransformationModal";
 import GlowCursor from "@/src/components/GlowCursor";
 import WebsiteLoadingScreen from "@/src/components/WebsiteLoadingScreen";
@@ -75,6 +76,9 @@ function LayoutInner({ children }: { children: React.ReactNode }) {
 
         {/* FLOATING WHATSAPP, CALL & ROCKET LAUNCHER BUTTONS (LOWER RIGHT) */}
         <FloatingContactButtons onOpenModal={openModal} />
+
+        {/* ANIMATED SNOWMAN (BOTTOM-LEFT) */}
+        <SnowmanMascot />
 
         {/* HIGH-TECH TRANSFORMATION MODAL */}
         <TransformationModal

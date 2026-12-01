@@ -14,14 +14,6 @@ export default function WebsiteLoadingScreen() {
   const finishRef = useRef(null);
 
   useEffect(() => {
-    // Show the intro only once per browser session; skip on later full reloads.
-    try {
-      if (window.sessionStorage.getItem("bf-intro-seen") === "1") {
-        setMounted(false);
-        return;
-      }
-    } catch (e) {}
-
     // Lock scrolling while the intro is visible
     document.body.classList.add("is-video-intro-active");
     document.body.style.overflow = "hidden";
@@ -51,7 +43,6 @@ export default function WebsiteLoadingScreen() {
         document.body.style.overflow = "";
         document.documentElement.style.overflow = "";
         if (window.__lenis) window.__lenis.start();
-        try { window.sessionStorage.setItem("bf-intro-seen", "1"); } catch (e) {}
         setMounted(false);
       }, 350));
     };

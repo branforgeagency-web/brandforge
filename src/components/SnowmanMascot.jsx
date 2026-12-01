@@ -2,8 +2,8 @@
 
 import React, { useRef, useCallback, useEffect } from "react";
 
-/* Animated snowman mascot (bottom-left). Click it and a burst of snow falls on it for a few seconds. */
-const BURST_MS = 3500;
+/* Animated snowman mascot (bottom-left). Click it and snow falls across the whole screen for a few seconds. */
+const BURST_MS = 5000;
 
 export default function SnowmanMascot() {
   const canvasRef = useRef(null);
@@ -31,8 +31,8 @@ export default function SnowmanMascot() {
     const spawn = () => ({
       x: Math.random() * w,
       y: -8 - Math.random() * 30,
-      r: Math.random() * 2.4 + 1,
-      vy: Math.random() * 1.6 + 1.2,
+      r: Math.random() * 2.6 + 0.8,
+      vy: Math.random() * 1.8 + 1.1,
       sway: Math.random() * 1.2 + 0.4,
       phase: Math.random() * Math.PI * 2,
     });
@@ -44,14 +44,16 @@ export default function SnowmanMascot() {
 
       // keep feeding flakes while the burst is active
       if (active) {
-        if (Math.random() < 0.45) flakesRef.current.push(spawn());
+        const rate = Math.min(1.6, w / 900);
+        if (Math.random() < rate) flakesRef.current.push(spawn());
+        if (Math.random() < rate * 0.6) flakesRef.current.push(spawn());
       }
 
       const next = [];
       for (const f of flakesRef.current) {
         f.y += f.vy;
         f.x += Math.sin(t / 300 + f.phase) * f.sway * 0.4;
-        if (f.y < h - 4) {
+        if (f.y < h + 6) {
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fillStyle = "rgba(255,255,255,0.95)";
@@ -97,21 +99,13 @@ export default function SnowmanMascot() {
           pointer-events: none;
         }
         .bf-snowman-snow {
-          position: absolute;
-          left: -40%;
-          bottom: 0;
-          width: 180%;
-          height: 260%;
+          position: fixed;
+          inset: 0;
+          width: 100vw;
+          height: 100vh;
+          height: 100dvh;
+          z-index: 99989;
           pointer-events: none;
-          /* feathered edges so the falling-snow frame has no hard cut-off */
-          -webkit-mask-image:
-            linear-gradient(to right, transparent 0%, #000 28%, #000 72%, transparent 100%),
-            linear-gradient(to bottom, transparent 0%, #000 30%, #000 80%, transparent 100%);
-          -webkit-mask-composite: source-in;
-          mask-image:
-            linear-gradient(to right, transparent 0%, #000 28%, #000 72%, transparent 100%),
-            linear-gradient(to bottom, transparent 0%, #000 30%, #000 80%, transparent 100%);
-          mask-composite: intersect;
         }
         .bf-snowman {
           position: relative;

@@ -80,7 +80,7 @@ export default function WebsiteLoadingScreen() {
 
   if (!mounted) return null;
 
-  const videoUrl = "/websiteloadingchristmas.mp4";
+  const videoUrl = "https://amplify-d16vhnu5amcbsu-ma-thoughtflowsstoragebucke-0tvgcluheq7z.s3.ap-south-1.amazonaws.com/media/clean_Animate_image_elements_a44a75d5_1080p.mp4";
   const filledCount = Math.round((progress / 100) * TOTAL_BLOCKS);
 
   return (

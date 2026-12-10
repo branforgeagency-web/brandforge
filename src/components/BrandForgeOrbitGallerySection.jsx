@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { motion } from "framer-motion";
+import { motion, animate as fmAnimate, useInView } from "framer-motion";
 import { getStorageUrl } from "../utils/storageAsset";
 
 const FILTERS = [
@@ -105,6 +105,36 @@ const GALLERY = [
   },
 ];
 
+const LINE_VARIANTS = {
+  hidden: { y: "118%", skewY: 7 },
+  show: (i) => ({
+    y: "0%",
+    skewY: 0,
+    transition: { duration: 0.9, delay: 0.25 + i * 0.16, ease: [0.16, 1, 0.3, 1] },
+  }),
+};
+
+// counts up whenever it scrolls into view
+function CountUp({ to }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { amount: 0.6 });
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!inView) {
+      setN(0);
+      return undefined;
+    }
+    const controls = fmAnimate(0, to, {
+      duration: 1.6,
+      delay: 0.5,
+      ease: "easeOut",
+      onUpdate: (v) => setN(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [inView, to]);
+  return <span ref={ref}>{String(n).padStart(2, "0")}</span>;
+}
+
 export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
   const rootRef = useRef(null);
   const stageRef = useRef(null);
@@ -191,6 +221,8 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
     const animate = () => {
       currentX += (targetX - currentX) * 0.07;
       track.style.transform = `translate3d(${currentX}px, -50%, 0)`;
+      const travel = maxTravel();
+      root.style.setProperty("--p", travel > 0 ? String(Math.min(1, Math.max(0, -currentX / travel))) : "0");
       if (Math.abs(targetX - currentX) > 0.08) {
         frame = requestAnimationFrame(animate);
       }
@@ -276,14 +308,25 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
         </motion.span>
 
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: false, amount: 0.4 }}
+          aria-label="A glimpse of creative excellence."
         >
-          A GLIMPSE OF
-          <br />
-          CREATIVE EXCELLENCE.
+          <span className="zsg-mask" aria-hidden="true">
+            <motion.span className="zsg-mask-in" custom={0} variants={LINE_VARIANTS}>A GLIMPSE OF</motion.span>
+          </span>
+          <span className="zsg-mask" aria-hidden="true">
+            <motion.span className="zsg-mask-in" custom={1} variants={LINE_VARIANTS}>CREATIVE</motion.span>
+          </span>
+          <span className="zsg-mask" aria-hidden="true">
+            <motion.span className="zsg-mask-in" custom={2} variants={LINE_VARIANTS}>EXCELLENCE.</motion.span>
+          </span>
+          <motion.i
+            className="zsg-h-bar"
+            aria-hidden="true"
+            variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.9, delay: 0.9, ease: [0.16, 1, 0.3, 1] } } }}
+          />
         </motion.h1>
 
         <motion.p
@@ -292,7 +335,7 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
           viewport={{ once: false }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          {GALLERY.length.toString().padStart(2, "0")} VISUAL WORKS LOADED
+          <CountUp to={GALLERY.length} /> VISUAL WORKS LOADED
         </motion.p>
       </motion.header>
 
@@ -301,8 +344,8 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
         ref={stageRef}
         className="zsg-stage"
         data-dragging="false"
-        initial={{ opacity: 0, y: 60, scale: 0.96 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
         viewport={{ once: false, amount: 0.1 }}
         transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
       >
@@ -313,12 +356,12 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
                 key={`${item.title}-${index}`}
                 className="zsg-card is-visible"
                 onClick={onOpenModal}
-                initial={{ opacity: 0, y: 40, scale: 0.9 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: false }}
+                initial={{ opacity: 0, y: 80, rotate: index % 2 ? 4 : -4 }}
+                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                viewport={{ once: false, amount: 0.15 }}
                 transition={{
-                  duration: 0.6,
-                  delay: 0.2 + Math.min(index, 6) * 0.05,
+                  duration: 0.85,
+                  delay: 0.15 + Math.min(index, 6) * 0.09,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 style={{
@@ -326,15 +369,32 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
                   "--delay": `${Math.min(index, 8) * 18}ms`,
                 }}
               >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  draggable={false}
-                  decoding="async"
-                  loading={index < 4 ? "eager" : "lazy"}
-                  style={{
-                    objectPosition: item.position ?? "center",
-                  }}
+                <motion.span
+                  className="zsg-imgwrap"
+                  initial={{ scale: 1.45 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: false, amount: 0.15 }}
+                  transition={{ duration: 1.3, delay: 0.3 + Math.min(index, 6) * 0.09, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    draggable={false}
+                    decoding="async"
+                    loading={index < 4 ? "eager" : "lazy"}
+                    style={{
+                      objectPosition: item.position ?? "center",
+                    }}
+                  />
+                </motion.span>
+                {/* red shutter that lifts off to uncover the card */}
+                <motion.span
+                  className="zsg-shutter"
+                  aria-hidden="true"
+                  initial={{ scaleY: 1 }}
+                  whileInView={{ scaleY: 0 }}
+                  viewport={{ once: false, amount: 0.15 }}
+                  transition={{ duration: 0.8, delay: 0.3 + Math.min(index, 6) * 0.09, ease: [0.76, 0, 0.24, 1] }}
                 />
 
                 <span className="zsg-noise" aria-hidden="true" />
@@ -695,9 +755,27 @@ const styles = `
   pointer-events: none;
 }
 
+.zsg-imgwrap { position: absolute; inset: 0; display: block; overflow: hidden; }
+.zsg-shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: #FF2B00;
+  transform-origin: 50% 0%;
+  pointer-events: none;
+}
+.zsg-mask { display: block; overflow: hidden; padding: 0.04em 0 0.1em; margin-bottom: -0.1em; }
+.zsg-mask-in { display: block; will-change: transform; transform-origin: 0 100%; }
+.zsg-h-bar { display: block; width: 120px; height: 3px; margin-top: 8px; margin-bottom: -10px; background: #FF2B00; transform-origin: 0 50%; }
+
 .zsg-card img {
-  width: 100%;
+  /* wider than the card so it can drift (parallax) as the gallery moves */
+  width: 120%;
+  max-width: none;
+  margin-left: -10%;
   height: 100%;
+  display: block;
+  translate: calc((0.5 - var(--p, 0)) * 16%) 0;
   display: block;
 
   object-fit: cover;
@@ -823,17 +901,14 @@ const styles = `
 }
 
 .zsg-line {
-  width: 54px;
+  width: 140px;
   height: 2px;
 
   background: #FF1801;
   transform-origin: left;
-
-  animation:
-    zsg-pulse
-    1.8s
-    ease-in-out
-    infinite;
+  /* fills with the gallery's scroll progress */
+  transform: scaleX(calc(0.12 + var(--p, 0) * 0.88));
+  transition: transform 0.2s linear;
 }
 
 @keyframes zsg-pulse {

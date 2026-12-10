@@ -2,7 +2,7 @@
 
 import { getStorageUrl } from "../utils/storageAsset";
 import React, { useRef, useEffect } from "react";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { motion, useScroll, useMotionValueEvent, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Compass, Layers, Sparkles, Gauge, BarChart3 } from "lucide-react";
 
 /* ─── BrandForge particle colours ─── */
@@ -250,234 +250,169 @@ function ParticleCanvas() {
   );
 }
 
-/* ─── Process Card (Uiverse notched-tab card style, BrandForge palette) ─── */
-function ProcessCard({ step, index, placement, isMobile }) {
-  const isRed = step.accent === "red";
-  const Icon = step.icon;
-  const CARD_BG = "#0b0b0d";
+const PC_CSS = `
+.pc-card {
+  position: relative;
+  background: #000000;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 26px 26px 22px;
+  overflow: hidden;
+  transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pc-card:hover { border-color: rgba(255,43,0,0.6); transform: translateY(-5px); }
 
-  const topGradient = isRed
-    ? "linear-gradient(45deg, #C40F00 0%, #FF4B36 100%)"
-    : "linear-gradient(45deg, #5a0700 0%, #FF1801 100%)";
+/* red line that sweeps along the bottom edge on hover */
+.pc-sweep {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: #FF2B00;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pc-card:hover .pc-sweep { transform: scaleX(1); }
+
+.pc-icon {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.18);
+  display: grid; place-items: center;
+  color: #fff;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.pc-card:hover .pc-icon { background: #FF2B00; border-color: #FF2B00; }
+
+/* progress segments: current stage has a light running through it */
+.pc-seg { position: relative; flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.12); overflow: hidden; }
+.pc-run {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  animation: pcRun 1.9s ease-in-out infinite;
+}
+@keyframes pcRun { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+.pc-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.18);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.pc-pill:hover { border-color: #FF2B00; color: #FF2B00; transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) { .pc-run { animation: none; } }
+`;
+
+/* ─── Process Card: simple, clean, black ─── */
+function ProcessCard({ step, index, placement, isMobile }) {
+  const Icon = step.icon;
+  const fromLeft = index % 2 === 0;
 
   const cardStyle = isMobile
     ? { position: "relative", width: "100%", marginBottom: 24 }
-    : {
-        position: "absolute",
-        width: 390,
-        ...placement,
-        zIndex: 10,
-      };
+    : { position: "absolute", width: 390, ...placement, zIndex: 10 };
+
+  const container = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.09, delayChildren: 0.2 + index * 0.05 } },
+  };
+  const item = {
+    hidden: { opacity: 0, y: 18 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } },
+  };
 
   return (
     <motion.article
       style={cardStyle}
-      initial={{ opacity: 0, y: 36 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, x: isMobile ? 0 : fromLeft ? -60 : 60, y: 30 }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: false, amount: 0.25 }}
-      transition={{ duration: 0.55, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={!isMobile ? { scale: 1.05, zIndex: 30 } : {}}
+      transition={{ duration: 0.8, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
     >
-      {/* CARD SHELL (Uiverse notched-tab card, BrandForge palette) */}
-      <div
-        style={{
-          borderRadius: 20,
-          background: CARD_BG,
-          padding: 5,
-          overflow: "hidden",
-          border: "1px solid rgba(255, 255, 255, 0.14)",
-          boxShadow: "0 7px 24px rgba(255, 24, 1, 0.18)",
-          cursor: "default",
-        }}
+      {index === 0 && <style>{PC_CSS}</style>}
+      <motion.div
+        className="pc-card"
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: false, amount: 0.3 }}
       >
-        {/* TOP SECTION: gradient panel with notched tab */}
-        <div
-          style={{
-            position: "relative",
-            height: 112,
-            borderRadius: 15,
-            display: "flex",
-            flexDirection: "column",
-            background: topGradient,
-          }}
-        >
-          {/* skewed notch tab */}
-          <div
-            style={{
-              position: "relative",
-              height: 30,
-              width: 130,
-              background: CARD_BG,
-              borderBottomRightRadius: 10,
-              transform: "skew(-40deg)",
-              boxShadow: `-10px -10px 0 0 ${CARD_BG}`,
-            }}
-          >
-            <span
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                width: 15,
-                height: 15,
-                top: 0,
-                right: -15,
-                background: "rgba(255, 255, 255, 0)",
-                borderTopLeftRadius: 10,
-                boxShadow: `-5px -5px 0 2px ${CARD_BG}`,
-              }}
-            />
-          </div>
-
-          {/* left inner-corner cut-out under the tab */}
-          <span
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              top: 30,
-              left: 0,
-              width: 15,
-              height: 15,
-              background: "rgba(255, 255, 255, 0)",
-              borderTopLeftRadius: 15,
-              boxShadow: `-5px -5px 0 2px ${CARD_BG}`,
-            }}
-          />
-
-          {/* icon row: step icon in the tab, eyebrow on the gradient */}
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              width: "100%",
-              height: 30,
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <div
-              style={{
-                height: "100%",
-                display: "flex",
-                alignItems: "center",
-                padding: "0 0 0 15px",
-                color: "#FFFFFF",
-              }}
-            >
-              {Icon && <Icon size={16} strokeWidth={2.2} />}
-            </div>
-            <span
-              style={{
-                padding: "0 15px",
-                fontFamily: '"JetBrains Mono", monospace',
-                fontSize: "0.68rem",
-                fontWeight: 700,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "#0b0b0d",
-              }}
-            >
-              {step.eyebrow}
-            </span>
-          </div>
-
-          {/* big step number */}
-          <div
-            style={{
-              position: "absolute",
-              right: 16,
-              bottom: 10,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-end",
-            }}
-          >
-            <span
-              style={{
-                fontFamily: '"Outfit", sans-serif',
-                fontSize: "2.6rem",
-                fontWeight: 900,
-                lineHeight: 0.9,
-                letterSpacing: "-0.04em",
-                color: "#FFFFFF",
-              }}
-            >
+        {/* number + icon */}
+        <motion.div variants={item} style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
+            <span style={{ fontFamily: '"Outfit", sans-serif', fontSize: "3rem", fontWeight: 900, lineHeight: 1, letterSpacing: "-0.04em", color: "#FFFFFF" }}>
               {step.number}
             </span>
-            <span
-              style={{
-                marginTop: 5,
-                fontFamily: '"JetBrains Mono", monospace',
-                fontSize: "0.62rem",
-                fontWeight: 800,
-                letterSpacing: "0.1em",
-                color: "#FFFFFF",
-              }}
-            >
-              STEP →
+            <span style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: "0.72rem", fontWeight: 700, color: "rgba(255,255,255,0.4)" }}>
+              / 05
             </span>
           </div>
-        </div>
-
-        {/* BOTTOM SECTION: title, description, deliverables row */}
-        <div style={{ marginTop: 15, padding: "10px 12px 8px" }}>
-          <span
-            style={{
-              display: "block",
-              fontFamily: '"Outfit", sans-serif',
-              fontSize: "1.1rem",
-              fontWeight: 900,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              textAlign: "center",
-              color: "#FFFFFF",
-            }}
-          >
-            {step.title}
-          </span>
-
-          <p
-            style={{
-              fontFamily: '"Plus Jakarta Sans", sans-serif',
-              fontSize: "0.82rem",
-              fontWeight: 500,
-              lineHeight: 1.5,
-              textAlign: "center",
-              color: "rgba(255, 255, 255, 0.72)",
-              margin: "10px 0 0",
-            }}
-          >
-            {step.description}
-          </p>
-
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 18 }}>
-            {step.tags.map((tag, tIdx) => (
-              <div
-                key={tag}
-                style={{
-                  flex: "1 1 0",
-                  textAlign: "center",
-                  padding: "5px",
-                  color: "rgba(255, 255, 255, 0.85)",
-                  borderLeft: tIdx > 0 ? "1px solid rgba(255, 255, 255, 0.126)" : "none",
-                }}
+          <span className="pc-icon">
+            {Icon && (
+              <motion.span
+                style={{ display: "inline-flex" }}
+                animate={{ y: [0, -3, 0] }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", delay: index * 0.4 }}
               >
-                <span
-                  style={{
-                    display: "block",
-                    fontFamily: '"Plus Jakarta Sans", sans-serif',
-                    fontSize: "0.74rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.02em",
-                  }}
-                >
-                  {tag}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+                <Icon size={19} strokeWidth={2} />
+              </motion.span>
+            )}
+          </span>
+        </motion.div>
+
+        {/* stage progress */}
+        <motion.div variants={item} style={{ display: "flex", gap: 6, margin: "20px 0 22px" }}>
+          {STEPS.map((_, pIdx) => (
+            <span key={pIdx} className="pc-seg">
+              {pIdx <= index && (
+                <motion.span
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: false, amount: 0.3 }}
+                  transition={{ duration: 0.45, delay: 0.45 + pIdx * 0.1, ease: "easeOut" }}
+                  style={{ position: "absolute", inset: 0, transformOrigin: "0 50%", background: "#FF2B00" }}
+                />
+              )}
+              {pIdx === index && <span className="pc-run" aria-hidden="true" />}
+            </span>
+          ))}
+        </motion.div>
+
+        <motion.span
+          variants={item}
+          style={{ display: "block", fontFamily: '"JetBrains Mono", monospace', fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "#FF2B00", marginBottom: 8 }}
+        >
+          {step.eyebrow}
+        </motion.span>
+
+        <motion.h3
+          variants={item}
+          style={{ margin: 0, fontFamily: '"Outfit", sans-serif', fontSize: "1.4rem", fontWeight: 800, lineHeight: 1.15, color: "#FFFFFF" }}
+        >
+          {step.title}
+        </motion.h3>
+
+        <motion.p
+          variants={item}
+          style={{ margin: "12px 0 0", fontFamily: '"Plus Jakarta Sans", sans-serif', fontSize: "0.86rem", fontWeight: 500, lineHeight: 1.6, color: "rgba(255,255,255,0.68)" }}
+        >
+          {step.description}
+        </motion.p>
+
+        <motion.div variants={item} style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 18 }}>
+          {step.tags.map((tag) => (
+            <span key={tag} className="pc-pill">{tag}</span>
+          ))}
+        </motion.div>
+
+        <span className="pc-sweep" aria-hidden="true" />
+      </motion.div>
     </motion.article>
   );
 }

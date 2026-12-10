@@ -88,8 +88,15 @@ export default function FloatingContactButtons({
             {/* IDLE SMALL THRUSTER FLAME EFFECT */}
             {!isLaunching && (
               <div className="bf-idle-rocket-flame" aria-hidden="true">
-                <span className="idle-flame-core" />
-                <span className="idle-flame-glow" />
+                <span className="fl-glow" />
+                <span className="fl-wrap">
+                  <span className="fl fl-outer" />
+                  <span className="fl fl-mid" />
+                  <span className="fl fl-core" />
+                </span>
+                <i className="fl-spark fs1" />
+                <i className="fl-spark fs2" />
+                <i className="fl-spark fs3" />
               </div>
             )}
           </motion.button>
@@ -104,8 +111,17 @@ export default function FloatingContactButtons({
                 exit={{ opacity: 0, scaleY: 0 }}
                 transition={{ duration: 0.3 }}
               >
-                <span className="flame-core" />
-                <span className="flame-outer" />
+                <div className="bf-idle-rocket-flame bf-flame-in-plume" aria-hidden="true">
+                  <span className="fl-glow" />
+                  <span className="fl-wrap">
+                    <span className="fl fl-outer" />
+                    <span className="fl fl-mid" />
+                    <span className="fl fl-core" />
+                  </span>
+                  <i className="fl-spark fs1" />
+                  <i className="fl-spark fs2" />
+                  <i className="fl-spark fs3" />
+                </div>
                 <span className="smoke-particles" />
               </motion.div>
             )}
@@ -268,75 +284,123 @@ const styles = `
     z-index: 1;
   }
 
-  .flame-core {
-    width: 12px;
-    height: 32px;
-    background: linear-gradient(180deg, #FFFFFF 0%, #FF4D3D 40%, #FF1801 100%);
-    border-radius: 999px;
-    animation: flameFlicker 0.15s ease-in-out infinite alternate;
-  }
-
-  .flame-outer {
-    position: absolute;
-    top: 4px;
-    width: 20px;
-    height: 42px;
-    background: linear-gradient(180deg, rgba(255, 24, 1, 0.9) 0%, rgba(255, 77, 77, 0.4) 70%, transparent 100%);
-    border-radius: 999px;
-    animation: flamePulse 0.2s ease-in-out infinite alternate;
-  }
-
+  /* REALISTIC FLAME: layered teardrop tongues that flicker, with a hot core, glow and sparks */
   .bf-idle-rocket-flame {
     position: absolute;
-    bottom: -6px;
+    bottom: -16px;
     left: 50%;
     transform: translateX(-50%);
-    width: 16px;
-    height: 22px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    width: 22px;
+    height: 36px;
     pointer-events: none;
     z-index: 1;
   }
 
-  .idle-flame-core {
-    width: 9px;
-    height: 18px;
-    background: linear-gradient(180deg, #FFFFFF 0%, #FF4D3D 45%, #FF1801 100%);
-    border-radius: 999px;
-    box-shadow: 0 0 10px rgba(255, 24, 1, 0.9), 0 0 6px rgba(255, 24, 1, 0.8);
-    animation: idleFlameFlicker 0.15s ease-in-out infinite alternate;
+  .bf-flame-in-plume {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
   }
 
-  .idle-flame-glow {
+  .fl-glow {
     position: absolute;
+    left: 50%;
+    top: -4px;
+    width: 30px;
+    height: 34px;
+    margin-left: -15px;
+    background: radial-gradient(ellipse at 50% 30%, rgba(255, 120, 30, 0.6) 0%, rgba(255, 60, 10, 0.28) 50%, transparent 72%);
+    filter: blur(3px);
+    animation: flGlow 0.22s ease-in-out infinite alternate;
+  }
+
+  .fl-wrap {
+    position: absolute;
+    inset: 0;
+    transform: scaleY(1.9);
+    transform-origin: 50% 0;
+    animation: flSway 0.5s ease-in-out infinite alternate;
+  }
+
+  .fl {
+    position: absolute;
+    left: 50%;
+    border-radius: 50% 0 50% 50%;
+    transform-origin: 50% 50%;
+  }
+
+  .fl-outer {
+    top: 0;
+    width: 13px;
+    height: 13px;
+    margin-left: -6.5px;
+    background: radial-gradient(circle at 35% 35%, #ff7a1a 0%, #ff3a08 55%, #c4150a 100%);
+    filter: blur(0.7px);
+    transform: rotate(135deg);
+    animation: flFlickA 0.17s ease-in-out infinite alternate;
+  }
+
+  .fl-mid {
     top: 2px;
-    width: 16px;
-    height: 24px;
-    background: radial-gradient(circle, rgba(255, 24, 1, 0.7) 0%, rgba(255, 24, 1, 0.35) 60%, transparent 100%);
+    width: 9px;
+    height: 9px;
+    margin-left: -4.5px;
+    background: radial-gradient(circle at 35% 35%, #ffd54a 0%, #ff9a1f 60%, #ff6a10 100%);
+    filter: blur(0.5px);
+    transform: rotate(135deg);
+    animation: flFlickB 0.13s ease-in-out infinite alternate;
+  }
+
+  .fl-core {
+    top: 3.5px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fff1b8 60%, #ffd45a 100%);
+    transform: rotate(135deg);
+    animation: flFlickB 0.11s ease-in-out infinite alternate-reverse;
+  }
+
+  .fl-spark {
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    width: 2px;
+    height: 2px;
     border-radius: 50%;
-    animation: idleFlameGlowPulse 0.25s ease-in-out infinite alternate;
+    background: #ffb347;
+    box-shadow: 0 0 4px #ff7a1a;
+    opacity: 0;
   }
 
-  @keyframes idleFlameFlicker {
-    0% { transform: scaleX(0.85) scaleY(0.9); opacity: 0.85; }
-    100% { transform: scaleX(1.2) scaleY(1.2); opacity: 1; }
+  .fl-spark.fs1 { margin-left: -5px; animation: flSpark 0.9s ease-out infinite; }
+  .fl-spark.fs2 { margin-left: 3px; animation: flSpark 1.1s ease-out 0.35s infinite; }
+  .fl-spark.fs3 { margin-left: -1px; animation: flSpark 0.8s ease-out 0.6s infinite; }
+
+  @keyframes flFlickA {
+    0% { transform: rotate(135deg) scale(0.9); }
+    100% { transform: rotate(140deg) scale(1.08); }
   }
 
-  @keyframes idleFlameGlowPulse {
-    0% { transform: scale(0.85); opacity: 0.6; }
-    100% { transform: scale(1.25); opacity: 0.95; }
+  @keyframes flFlickB {
+    0% { transform: rotate(135deg) scale(0.88); }
+    100% { transform: rotate(129deg) scale(1.1); }
   }
 
-  @keyframes flameFlicker {
-    0% { transform: scaleX(0.9) scaleY(0.95); opacity: 0.95; }
-    100% { transform: scaleX(1.1) scaleY(1.1); opacity: 1; }
+  @keyframes flSway {
+    0% { transform: scaleY(1.75) skewX(-5deg); }
+    100% { transform: scaleY(2.05) skewX(5deg); }
   }
 
-  @keyframes flamePulse {
-    0% { transform: scaleX(0.85); opacity: 0.7; }
-    100% { transform: scaleX(1.2); opacity: 0.95; }
+  @keyframes flGlow {
+    0% { opacity: 0.65; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1.12); }
+  }
+
+  @keyframes flSpark {
+    0% { opacity: 0.95; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(26px) scale(0.4); }
   }
 
   .bf-float-btn.btn-whatsapp {

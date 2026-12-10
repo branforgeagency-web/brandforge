@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
+import TargetCursor from "./TargetCursor";
 import { X } from "lucide-react";
 import LetsTalkForm from "./LetsTalkForm";
 
 export default function TransformationModal({ isOpen, onClose }) {
+  const cardRef = useRef(null);
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -36,7 +38,26 @@ export default function TransformationModal({ isOpen, onClose }) {
     }}>
       <style>{modalStyles}</style>
 
-      <div className="bf-modal-card">
+      <TargetCursor
+        container={cardRef}
+        targetSelector=".lt-field, .lt-submit-btn, .bf-modal-close"
+        spinDuration={2.7}
+        hoverDuration={0.2}
+        size={30}
+        cornerSize={16}
+        thickness={2.5}
+        padding={7}
+        dotSize={4}
+        cursorColor="#ffffff"
+        cursorColorOnTarget="#ffffff"
+        blendMode="difference"
+        parallaxOn
+        matchRadius
+        clickEffect
+        hideDefaultCursor
+      />
+
+      <div className="bf-modal-card" ref={cardRef}>
         {/* CLOSE BUTTON */}
         <button
           type="button"

@@ -89,6 +89,17 @@ const SHADERS = {
   ],
 };
 
+const HERO_LINES = ["FORGE DIGITAL BRANDS.", "SCALE MEDIA & ROAS.", "DIGITAL MARKETING AGENCY", "IN COIMBATORE."];
+
+// each line slides in from the left (odd) or right (even) and settles into place
+const HERO_LINE = {
+  hidden: (li) => ({ x: li % 2 === 0 ? "-110vw" : "110vw" }),
+  show: (li) => ({
+    x: 0,
+    transition: { type: "spring", stiffness: 120, damping: 16, mass: 0.9, delay: 0.05 + li * 0.2 },
+  }),
+};
+
 export default function BrandForgeFluidSection({ _onOpenModal }) {
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
@@ -476,12 +487,19 @@ export default function BrandForgeFluidSection({ _onOpenModal }) {
     >
       <style>{css}</style>
       <div className="pl-hero">
-        <h1 className="pl-hero-title">
-          <span className="pl-line pl-line-1">FORGE DIGITAL BRANDS.</span>
-          <span className="pl-line pl-line-2">SCALE MEDIA &amp; ROAS.</span>
-          <span className="pl-line pl-line-3">DIGITAL MARKETING AGENCY</span>
-          <span className="pl-line pl-line-4">IN COIMBATORE.</span>
-        </h1>
+        <motion.h1
+          className="pl-hero-title"
+          aria-label="Forge digital brands. Scale media and ROAS. Digital marketing agency in Coimbatore."
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: false, amount: 0.3 }}
+        >
+          {HERO_LINES.map((line, li) => (
+            <motion.span key={li} custom={li} variants={HERO_LINE} className={`pl-line pl-line-${li + 1}`} aria-hidden="true">
+              {line}
+            </motion.span>
+          ))}
+        </motion.h1>
       </div>
 
       <canvas className="pl-canvas" ref={canvasRef} />
@@ -534,6 +552,8 @@ const css = `
 
 .pl-hero-title {
   margin: 0;
+  overflow: hidden;
+  padding: 0.1em 14px 0.2em 0;
   display: flex;
   flex-direction: column;
   gap: clamp(4px, 1vh, 12px);
@@ -550,9 +570,17 @@ const css = `
   font-size: clamp(1.8rem, 4.3vw, 4.8rem);
   line-height: 1.0;
   letter-spacing: -0.025em;
-  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.95);
+  /* small stacked 3D depth: grey extrusion going down-right */
+  text-shadow:
+    1px 1px 0 #6a6a74, 2px 2px 0 #60606a, 3px 3px 0 #565660, 4px 4px 0 #4c4c56,
+    5px 5px 0 #42424c, 6px 6px 0 #383842, 7px 7px 0 #2e2e38,
+    8px 14px 22px rgba(0, 0, 0, 0.9);
   white-space: nowrap;
 }
+
+.pl-word { display: inline-block; white-space: nowrap; }
+.pl-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0.04em 0.12em; margin: -0.06em -0.04em -0.12em; }
+.pl-letter { display: inline-block; will-change: transform; }
 
 .pl-hero-title .pl-line-1 {
   align-self: flex-start;

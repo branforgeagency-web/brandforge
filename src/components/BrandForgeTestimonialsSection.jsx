@@ -1,7 +1,8 @@
 "use client";
 
 import { getStorageUrl } from "../utils/storageAsset";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import KexsioCanvasBackground from "./KexsioCanvasBackground";
 
 const REVIEWS = [
@@ -13,7 +14,7 @@ const REVIEWS = [
     quote:
       "BrandForge helped us translate the ThoughtSpace experience — train, work, create, grow — into a digital presence that finally feels like our space.",
     logo: getStorageUrl("/client-thoughtspace.png"),
-    cardBg: "#FF1801", // Vibrant Crimson Red Card
+    cardBg: "#FF2B00", // Vibrant Crimson Red Card
     accentColor: "#FFFFFF", // Bold White Speech Bubble Border
   },
   {
@@ -24,7 +25,7 @@ const REVIEWS = [
     quote:
       "Our brand finally looks as sharp as our print work. BrandForge gave Sonic Prints an identity that stands out and holds up across every touchpoint.",
     logo: getStorageUrl("/client-sonicprints.png"),
-    cardBg: "#FF1801", // Vibrant Crimson Red Card
+    cardBg: "#FF2B00", // Vibrant Crimson Red Card
     accentColor: "#FFFFFF", // Bold White Speech Bubble Border
   },
   {
@@ -35,7 +36,7 @@ const REVIEWS = [
     quote:
       "BrandForge helped ThoughtFlows reach more students actively searching for medical coding training, with a brand presence that matches our position as a leading academy.",
     logo: getStorageUrl("/client-thoughtflows.png"),
-    cardBg: "#FF1801", // Vibrant Crimson Red Card
+    cardBg: "#FF2B00", // Vibrant Crimson Red Card
     accentColor: "#FFFFFF", // Bold White Speech Bubble Border
   },
   {
@@ -46,79 +47,182 @@ const REVIEWS = [
     quote:
       "From strategy to launch, BrandForge just got it. They turned TalentEra into a brand that stands out in a crowded hiring market.",
     logo: getStorageUrl("/client-talentera.png"),
-    cardBg: "#FF1801", // Vibrant Crimson Red Card
+    cardBg: "#FF2B00", // Vibrant Crimson Red Card
     accentColor: "#FFFFFF", // Bold White Speech Bubble Border
   },
 ];
 
+const EASE = [0.16, 1, 0.3, 1];
+
+// headline letters drop in one by one (same feel as the About section heading)
+const DROP = {
+  hidden: { y: "-170%", rotate: -10 },
+  show: (d) => ({ y: "0%", rotate: 0, transition: { type: "spring", stiffness: 420, damping: 14, mass: 0.8, delay: d } }),
+};
+
+function DropText({ text, base = 0, step = 0.03 }) {
+  let n = 0;
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((w, wi) => (
+        <React.Fragment key={`${w}-${wi}`}>
+          <span className="bft-word" aria-hidden="true">
+            {w.split("").map((ch, ci) => (
+              <span key={ci} className="bft-mask">
+                <motion.span className="bft-letter" custom={base + n++ * step} variants={DROP}>
+                  {ch}
+                </motion.span>
+              </span>
+            ))}
+          </span>
+          {wi < words.length - 1 ? " " : null}
+        </React.Fragment>
+      ))}
+    </>
+  );
+}
+
+const CARD_VARIANTS = {
+  out: (d) => ({ opacity: 0, x: d * 110, rotate: d * 5, scale: 0.95 }),
+  in: { opacity: 1, x: 0, rotate: 0, scale: 1, transition: { type: "spring", stiffness: 150, damping: 17 } },
+  exit: (d) => ({ opacity: 0, x: -d * 110, rotate: -d * 5, scale: 0.95, transition: { duration: 0.35, ease: "easeIn" } }),
+};
+
+const WORD_VARIANTS = {
+  hidden: { opacity: 0, y: 14 },
+  show: (i) => ({ opacity: 1, y: 0, transition: { duration: 0.3, delay: 0.35 + i * 0.03, ease: EASE } }),
+};
+
+const STAR_VARIANTS = {
+  hidden: { scale: 0, rotate: -120, opacity: 0 },
+  show: (i) => ({ scale: 1, rotate: 0, opacity: 1, transition: { type: "spring", stiffness: 300, damping: 12, delay: 0.65 + i * 0.06 } }),
+};
+
 export default function BrandForgeTestimonialsSection({ onOpenModal, theme }) {
   const [active, setActive] = useState(0);
+  const [dir, setDir] = useState(1);
+  const sectionRef = useRef(null);
+  const inView = useInView(sectionRef, { amount: 0.3 });
   const isBlackTheme = theme === "black";
 
   const nextSlide = () => {
+    setDir(1);
     setActive((prev) => (prev + 1) % REVIEWS.length);
   };
 
   const prevSlide = () => {
+    setDir(-1);
     setActive((prev) => (prev - 1 + REVIEWS.length) % REVIEWS.length);
   };
 
+  const goTo = (idx) => {
+    setDir(idx >= active ? 1 : -1);
+    setActive(idx);
+  };
+
+  // auto-advance (restarts whenever the slide changes, so the progress bar stays in sync)
   useEffect(() => {
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
+      setDir(1);
       setActive((prev) => (prev + 1) % REVIEWS.length);
     }, 5500);
-    return () => clearInterval(timer);
-  }, []);
+    return () => clearTimeout(timer);
+  }, [active]);
 
   const current = REVIEWS[active];
 
   return (
-    <section className={`bf-paperclip-testimonials ${isBlackTheme ? "is-black-theme" : ""}`}>
+    <section ref={sectionRef} className={`bf-paperclip-testimonials ${isBlackTheme ? "is-black-theme" : ""}`}>
       <style>{styles}</style>
       <KexsioCanvasBackground />
       <div className="kexsio-overlay" />
 
       {/* Header */}
-      <div className="bf-test-header">
-        <div className="bf-test-eyebrow">
+      <motion.div
+        className="bf-test-header"
+        initial="hidden"
+        animate={inView ? "show" : "hidden"}
+      >
+        <motion.div
+          className="bf-test-eyebrow"
+          variants={{ hidden: { opacity: 0, y: -14, letterSpacing: "0.5em" }, show: { opacity: 1, y: 0, letterSpacing: "0.14em", transition: { duration: 0.6, ease: EASE } } }}
+        >
           <span className="bf-test-dot" /> Client Success Stories
-        </div>
-        <h2>BRANDS THAT FORGED MARKET DOMINANCE</h2>
-        <p>See why brands trust BrandForge, a digital marketing agency in Coimbatore, to grow their presence and results.</p>
-      </div>
+        </motion.div>
+        <h2 aria-label="Brands that forged market dominance">
+          <DropText text="BRANDS THAT FORGED MARKET DOMINANCE" base={0.1} step={0.02} />
+        </h2>
+        <motion.span
+          className="bft-underline"
+          variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.7, delay: 0.75, ease: EASE } } }}
+        />
+        <motion.p
+          variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.85, ease: EASE } } }}
+        >
+          See why brands trust BrandForge, a digital marketing agency in Coimbatore, to grow their presence and results.
+        </motion.p>
+      </motion.div>
 
       {/* Testimonial Card Stage */}
       <div className="bf-test-stage">
-        <div
-          className="testimonial"
-          style={{
-            "--card-bg": current.cardBg,
-            "--card-accent": current.accentColor,
-          }}
-          key={current.name}
-        >
-          <span className="open quote">“</span>
+        <AnimatePresence mode="wait" custom={dir}>
+          <motion.div
+            key={current.name}
+            custom={dir}
+            variants={CARD_VARIANTS}
+            initial="out"
+            animate={inView ? "in" : "out"}
+            exit="exit"
+            style={{ width: "100%", display: "flex", justifyContent: "center" }}
+          >
+            {/* idle float so the card keeps breathing */}
+            <motion.div
+              style={{ width: "100%", display: "flex", justifyContent: "center" }}
+              animate={{ y: [0, -7, 0], rotate: [0, 0.6, 0] }}
+              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <div
+                className="testimonial"
+                style={{
+                  "--card-bg": current.cardBg,
+                  "--card-accent": current.accentColor,
+                }}
+              >
+                <span className="open quote">“</span>
 
-          <div className="quote-text-wrapper">
-            <p>{current.quote}</p>
-          </div>
+                <div className="quote-text-wrapper">
+                  <motion.p initial="hidden" animate={inView ? "show" : "hidden"} aria-label={current.quote}>
+                    {current.quote.split(" ").map((w, i) => (
+                      <motion.span key={i} className="bft-qword" custom={i} variants={WORD_VARIANTS} aria-hidden="true">
+                        {w}
+                      </motion.span>
+                    ))}
+                  </motion.p>
+                </div>
 
-          <div className="image">
-            <div className="clip" />
-            <div className="polaroid-frame">
-              <img src={current.logo} alt={`${current.name} logo`} loading="lazy" decoding="async" />
-            </div>
-          </div>
+                <div className="image">
+                  <div className="clip" />
+                  <div className="polaroid-frame">
+                    <img src={current.logo} alt={`${current.name} logo`} loading="lazy" decoding="async" />
+                  </div>
+                </div>
 
-          <div className="source">
-            <div className="rating-stars">
-              ★★★★★ <strong>{current.rating}</strong>
-            </div>
-            <span>{current.source}</span>
-          </div>
+                <div className="source">
+                  <motion.div className="rating-stars" initial="hidden" animate={inView ? "show" : "hidden"}>
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <motion.span key={i} className="bft-star" custom={i} variants={STAR_VARIANTS}>★</motion.span>
+                    ))}{" "}
+                    <strong>{current.rating}</strong>
+                  </motion.div>
+                  <span>{current.source}</span>
+                </div>
 
-          <span className="close quote">”</span>
-        </div>
+                <span className="close quote">”</span>
+              </div>
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
 
         {/* Carousel Navigation Controls */}
         <div className="bf-test-controls">
@@ -133,9 +237,11 @@ export default function BrandForgeTestimonialsSection({ onOpenModal, theme }) {
                 type="button"
                 className={`bf-test-dot-btn ${idx === active ? "is-active" : ""}`}
                 style={{ "--dot-accent": rev.accentColor }}
-                onClick={() => setActive(idx)}
+                onClick={() => goTo(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
-              />
+              >
+                {idx === active && <i key={active} className="bft-dot-progress" />}
+              </button>
             ))}
           </div>
 
@@ -146,11 +252,16 @@ export default function BrandForgeTestimonialsSection({ onOpenModal, theme }) {
       </div>
 
       {/* Footer Call to Action */}
-      <div className="bf-test-cta">
+      <motion.div
+        className="bf-test-cta"
+        initial={{ opacity: 0, y: 28 }}
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+        transition={{ duration: 0.5, delay: 0.4, ease: EASE }}
+      >
         <button type="button" className="bf-cta-primary" onClick={onOpenModal}>
-          Start your transformation <span>→</span>
+          Start your transformation <span className="bft-cta-arrow">→</span>
         </button>
-      </div>
+      </motion.div>
     </section>
   );
 }
@@ -256,7 +367,7 @@ const styles = `
     width: 490px;
     max-width: 100%;
     min-height: 310px;
-    background: #FF1801;
+    background: #FF2B00;
     padding: 2.8em 2.4em 1.8em 2.4em;
     display: flex;
     flex-direction: column;
@@ -267,7 +378,6 @@ const styles = `
     border-radius: 16px;
     border: none;
     transition: background 0.5s ease, border-color 0.5s ease;
-    animation: cardAppear 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   @keyframes cardAppear {
@@ -309,7 +419,7 @@ const styles = `
     width: 38px;
     height: 38px;
     background: #FFFFFF;
-    color: #FF1801;
+    color: #FF2B00;
     text-align: center;
     line-height: 1.2;
     z-index: 5;
@@ -371,14 +481,14 @@ const styles = `
     margin-left: 5px;
   }
 
-  .source span {
+  .source > span {
     display: inline-block;
     font-weight: 800;
     font-size: 0.98em;
     color: #FFFFFF;
   }
 
-  .source span:before {
+  .source > span:before {
     content: "\\2014 ";
     display: inline;
     margin-right: 4px;
@@ -426,7 +536,7 @@ const styles = `
 
   /* STRICT CRIMSON RED PAPER CLIP FOR ALL CARDS */
   .clip {
-    border: 3px solid #FF1801 !important;
+    border: 3px solid #FF2B00 !important;
     border-right: none !important;
     height: 72px;
     width: 18px;
@@ -461,7 +571,7 @@ const styles = `
     right: 0;
     height: 9px;
     width: 14px;
-    border: 3px solid #FF1801 !important;
+    border: 3px solid #FF2B00 !important;
     border-bottom: none !important;
     border-top-left-radius: 22px;
     border-top-right-radius: 22px;
@@ -475,14 +585,22 @@ const styles = `
     right: 0;
     height: 38px;
     width: 14px;
-    border: 3px solid #FF1801 !important;
+    border: 3px solid #FF2B00 !important;
     border-top: none !important;
     border-bottom-left-radius: 22px;
     border-bottom-right-radius: 22px;
     z-index: 99;
   }
 
+  /* no outline / speech-tail border around the card */
+  .testimonial:before, .testimonial:after { display: none !important; }
+
   /* Carousel Controls */
+  @media (prefers-reduced-motion: reduce) {
+    .bft-cta-arrow, .bft-dot-progress { animation: none; }
+    .bft-dot-progress { transform: scaleX(1); }
+  }
+
   .bf-test-controls {
     display: flex;
     align-items: center;
@@ -528,7 +646,37 @@ const styles = `
     transition: all 0.3s;
   }
 
-  .bf-test-dot-btn.is-active {
+  .bft-word { display: inline-block; white-space: nowrap; }
+  .bft-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0.05em 0.14em; margin: -0.08em -0.05em -0.14em; }
+  .bft-letter { display: inline-block; will-change: transform; }
+  .bft-underline {
+    display: block;
+    width: min(220px, 50%);
+    height: 3px;
+    margin: 16px auto 0;
+    border-radius: 2px;
+    transform-origin: 50% 50%;
+    background: linear-gradient(90deg, transparent, #FF1801 30%, #FF1801 70%, transparent);
+  }
+  .bft-qword { display: inline-block; margin-right: 0.28em; }
+  .bft-star { display: inline-block; }
+  .bft-cta-arrow { display: inline-block; animation: bftArrow 1.4s ease-in-out infinite; }
+  @keyframes bftArrow { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+
+  /* active dot grows into a pill that fills over the auto-advance time */
+  .bf-test-dot-btn { position: relative; overflow: hidden; }
+  .bf-test-dot-btn.is-active { width: 34px; border-radius: 6px; transform: none; box-shadow: none; background: rgba(255, 255, 255, 0.2); }
+  .bft-dot-progress {
+    position: absolute;
+    inset: 0;
+    background: #FF1801;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    animation: bftDotFill 5.5s linear forwards;
+  }
+  @keyframes bftDotFill { to { transform: scaleX(1); } }
+
+  .bf-test-dot-btn.is-active--unused {
     background: var(--dot-accent, #FF1801);
     transform: scale(1.3);
     box-shadow: 0 0 10px var(--dot-accent, #FF1801);
@@ -579,7 +727,7 @@ const styles = `
   }
 
   .is-black-theme .quote {
-    background: #FF1801 !important;
+    background: #FF2B00 !important;
     color: #FFFFFF !important;
   }
 

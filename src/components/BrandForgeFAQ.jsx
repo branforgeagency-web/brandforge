@@ -272,8 +272,8 @@ function BlackParticleGlobeCanvas({ theme }) {
 
         if (P.ph[i]) {
           ctx.fillStyle = isDark
-            ? `rgba(255, 24, 1, ${a * 0.6})`
-            : `rgba(255, 77, 77, ${a * 0.25})`;
+            ? `rgba(255, 255, 255, ${a * 0.5})`
+            : `rgba(255, 255, 255, ${a * 0.4})`;
           ctx.beginPath();
           ctx.arc(x, y, s * 2.5, 0, Math.PI * 2);
           ctx.fill();
@@ -281,7 +281,7 @@ function BlackParticleGlobeCanvas({ theme }) {
 
         ctx.fillStyle = isDark
           ? `rgba(255, 255, 255, ${a * 0.75})`
-          : `rgba(20, 24, 38, ${a})`;
+          : `rgba(255, 255, 255, ${a * 0.75})`;
         ctx.beginPath();
         ctx.arc(x, y, s, 0, Math.PI * 2);
         ctx.fill();
@@ -1028,26 +1028,26 @@ function AnimatedFAQScene({ isDark, isActive, focusedIndex = null, tilt = { rx: 
       >
         <defs>
           <linearGradient id="faqLetterFace" x1="10%" y1="0%" x2="85%" y2="100%">
-            <stop offset="0%" stopColor="#FF3B24" />
-            <stop offset="48%" stopColor="#E6190B" />
-            <stop offset="100%" stopColor="#B80C00" />
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="55%" stopColor="#F4F4F6" />
+            <stop offset="100%" stopColor="#D9D9DE" />
           </linearGradient>
           <linearGradient id="faqLetterExtrude" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#9E0C00" />
-            <stop offset="100%" stopColor="#5C0500" />
+            <stop offset="0%" stopColor="#FF2B00" />
+            <stop offset="100%" stopColor="#FF2B00" />
           </linearGradient>
           <linearGradient id="faqFloorGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="rgba(255,24,1,0)" />
-            <stop offset="50%" stopColor={isDark ? "rgba(255,24,1,0.28)" : "rgba(15,23,42,0.14)"} />
-            <stop offset="100%" stopColor="rgba(255,24,1,0)" />
+            <stop offset="0%" stopColor="rgba(255,255,255,0)" />
+            <stop offset="50%" stopColor={"rgba(255,255,255,0.16)"} />
+            <stop offset="100%" stopColor="rgba(255,255,255,0)" />
           </linearGradient>
           <linearGradient id="faqSpotlightGrad" x1="50%" y1="0%" x2="50%" y2="100%">
             <stop offset="0%" stopColor={activeFocus ? "rgba(255, 59, 36, 0.22)" : "rgba(255, 255, 255, 0.08)"} />
-            <stop offset="70%" stopColor={activeFocus ? "rgba(255, 24, 1, 0.07)" : "rgba(255, 255, 255, 0.02)"} />
+            <stop offset="70%" stopColor="rgba(255, 255, 255, 0.04)" />
             <stop offset="100%" stopColor="rgba(0, 0, 0, 0)" />
           </linearGradient>
           <linearGradient id="faqFloorReflect" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FF2812" stopOpacity={isDark ? "0.24" : "0.1"} />
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.2" />
             <stop offset="100%" stopColor="#000000" stopOpacity="0" />
           </linearGradient>
         </defs>
@@ -1088,21 +1088,6 @@ function AnimatedFAQScene({ isDark, isActive, focusedIndex = null, tilt = { rx: 
           </g>
         </g>
 
-        {/* HANGING ? & ! SPEECH BUBBLES */}
-        {HANGING_BUBBLES.map((b, idx) => (
-          <SpeechBubble
-            key={idx}
-            idx={idx}
-            b={b}
-            isDark={isDark}
-            isActive={isActive}
-            isFocused={activeFocus?.bubbleIdx === idx}
-          />
-        ))}
-
-        {/* Paper plane insight relay gliding between team members */}
-        <PaperPlaneRelay />
-
         {/* ─── 3D EXTRUDED "F" ─── */}
         <g transform="translate(58, 134)">
           <path
@@ -1110,14 +1095,14 @@ function AnimatedFAQScene({ isDark, isActive, focusedIndex = null, tilt = { rx: 
             transform="translate(14, -8)"
             fill="url(#faqLetterExtrude)"
           />
-          <polygon points="10,8 24,0 132,0 118,8" fill="#C41406" />
-          <polygon points="118,8 132,0 132,38 118,46" fill="#6D0700" />
-          <polygon points="54,122 68,114 68,194 54,202" fill="#6D0700" />
+          <polygon points="10,8 24,0 132,0 118,8" fill="#FF2B00" />
+          <polygon points="118,8 132,0 132,38 118,46" fill="#FF2B00" />
+          <polygon points="54,122 68,114 68,194 54,202" fill="#FF2B00" />
           <path
             d="M 10 8 L 118 8 L 118 46 L 54 46 L 54 84 L 106 84 L 106 122 L 54 122 L 54 202 L 10 202 Z"
             fill="url(#faqLetterFace)"
-            stroke="rgba(255,255,255,0.22)"
-            strokeWidth="1"
+            stroke="#FF2B00"
+            strokeWidth="2.5" strokeLinejoin="round"
           />
         </g>
 
@@ -1129,13 +1114,13 @@ function AnimatedFAQScene({ isDark, isActive, focusedIndex = null, tilt = { rx: 
             transform="translate(14, -8)"
             fill="url(#faqLetterExtrude)"
           />
-          <polygon points="48,8 62,0 110,0 96,8" fill="#C41406" />
+          <polygon points="48,8 62,0 110,0 96,8" fill="#FF2B00" />
           <path
             d="M 48 8 L 96 8 L 146 202 L 100 202 L 90 162 L 48 162 L 38 202 L -4 202 Z M 57 124 L 83 124 L 70 64 Z"
             fillRule="evenodd"
             fill="url(#faqLetterFace)"
-            stroke="rgba(255,255,255,0.22)"
-            strokeWidth="1"
+            stroke="#FF2B00"
+            strokeWidth="2.5" strokeLinejoin="round"
           />
         </g>
 
@@ -1151,151 +1136,30 @@ function AnimatedFAQScene({ isDark, isActive, focusedIndex = null, tilt = { rx: 
             d="M 88 6 C 142 6, 174 44, 174 104 C 174 146, 157 176, 130 192 L 154 216 L 116 216 L 98 198 C 95 198.5, 91 199, 88 199 C 34 199, 2 162, 2 104 C 2 44, 34 6, 88 6 Z M 88 48 C 62 48, 48 68, 48 104 C 48 139, 62 158, 88 158 C 114 158, 128 139, 128 104 C 128 68, 114 48, 88 48 Z"
             fillRule="evenodd"
             fill="url(#faqLetterFace)"
-            stroke="rgba(255,255,255,0.22)"
-            strokeWidth="1"
+            stroke="#FF2B00"
+            strokeWidth="2.5" strokeLinejoin="round"
           />
         </g>
 
-        {/* ─── REALISTIC MINIATURE SEATED TEAM ─── */}
-        {/* Cross-legged bearded dev in maroon overshirt on top-left of F */}
-        <SeatedPerson
-          x={102}
-          y={136}
-          shirt="#E2E8F0"
-          jacket="#6B1D1D"
-          jacketShade="#4A1212"
-          pants="#2563EB"
-          pantsShade="#1E40AF"
-          skinKey="warm"
-          hair="#271A14"
-          beard={true}
-          device="laptop"
-          pose="crosslegged"
-          swingLegs={false}
-          shoeUpper="#475569"
-          delay="0s"
-        />
+        {/* floating ? ! glyphs rising around the letters + orbit ring (no walking characters) */}
+        <g className="bf-faq-orbit" aria-hidden="true">
+          <ellipse cx="280" cy="300" rx="262" ry="62" fill="none" stroke="#FFFFFF" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="3 9" />
+        </g>
+        {[
+          { x: 70, y: 330, ch: "?", d: "0s", s: 22 },
+          { x: 150, y: 360, ch: "!", d: "-1.6s", s: 18 },
+          { x: 238, y: 372, ch: "?", d: "-3.2s", s: 20 },
+          { x: 340, y: 366, ch: "!", d: "-0.8s", s: 24 },
+          { x: 430, y: 350, ch: "?", d: "-2.4s", s: 18 },
+          { x: 512, y: 328, ch: "!", d: "-4s", s: 22 },
+        ].map((g, i) => (
+          <text key={i} className="bf-faq-glyph" x={g.x} y={g.y} fontSize={g.s} fontWeight="900" fill="#FFFFFF" style={{ animationDelay: g.d }} aria-hidden="true">
+            {g.ch}
+          </text>
+        ))}
 
-        {/* Woman in olive jacket + yellow top checking phone on right corner of F */}
-        <SeatedPerson
-          x={166}
-          y={137}
-          shirt="#CA8A04"
-          jacket="#4D5D32"
-          jacketShade="#364222"
-          pants="#2563EB"
-          pantsShade="#1E3A8A"
-          skinKey="fair"
-          hair="#1F1917"
-          hairStyle="long"
-          device="phone"
-          swingLegs={true}
-          shoeUpper="#E2E8F0"
-          delay="-0.9s"
-        />
-
-        {/* Guy in sage green tee typing on laptop atop A */}
-        <SeatedPerson
-          x={256}
-          y={137}
-          shirt="#3F7E54"
-          shirtShade="#275637"
-          pants="#1E3A8A"
-          pantsShade="#0F172A"
-          skinKey="fair"
-          hair="#3A281E"
-          device="laptop"
-          swingLegs={true}
-          shoeUpper="#1E293B"
-          delay="-0.4s"
-        />
-
-        {/* Woman in beige cardigan on phone call resting against slope of A */}
-        <SeatedPerson
-          x={302}
-          y={246}
-          shirt="#D6C6B2"
-          shirtShade="#A89682"
-          pants="#2563EB"
-          pantsShade="#1D4ED8"
-          skinKey="olive"
-          hair="#18181B"
-          hairStyle="long"
-          device="call"
-          swingLegs={true}
-          shoeUpper="#F1F5F9"
-          delay="-1.3s"
-        />
-
-        {/* Woman with wavy dark hair in lilac/gray tee on left top arc of Q */}
-        <SeatedPerson
-          x={392}
-          y={139}
-          shirt="#D8D2DC"
-          shirtShade="#ABA3B2"
-          pants="#1D4ED8"
-          pantsShade="#172554"
-          skinKey="warm"
-          hair="#18181B"
-          hairStyle="wavy"
-          device="laptop"
-          swingLegs={true}
-          shoeUpper="#F8FAFC"
-          delay="-0.7s"
-        />
-
-        {/* Woman with top bun in yellow tee facing left on right top arc of Q */}
-        <SeatedPerson
-          x={444}
-          y={139}
-          shirt="#EAB308"
-          shirtShade="#B45309"
-          pants="#1E40AF"
-          pantsShade="#172554"
-          skinKey="medium"
-          hair="#271C19"
-          hairStyle="bun"
-          device="laptop"
-          flip={true}
-          swingLegs={true}
-          shoeUpper="#F8FAFC"
-          delay="-1.7s"
-        />
-
-        {/* Bearded specialist seated inside Q inner loop reading tablet */}
-        <SeatedPerson
-          x={424}
-          y={284}
-          shirt="#65A30D"
-          shirtShade="#3F6212"
-          pants="#1E3A8A"
-          pantsShade="#0F172A"
-          skinKey="olive"
-          hair="#2A1D17"
-          beard={true}
-          device="tablet"
-          flip={true}
-          swingLegs={false}
-          shoeUpper="#78350F"
-          shoeSole="#F1F5F9"
-          delay="-0.5s"
-        />
-
-        {/* Holographic micro-projections floating above active screens */}
-        <HoloProjector x={102} y={108} text="ROI ↑" accent="#38BDF8" delay="0s" />
-        <HoloProjector x={270} y={108} text="</>" accent="#4ADE80" delay="-1.3s" />
-        <HoloProjector x={410} y={248} text="24/7" accent="#FACC15" delay="-2.1s" />
-
-        {/* Live specialist callout tag synchronized with hovered or open FAQ */}
-        <ActiveSpecialistCallout focus={activeFocus} isDark={isDark} />
       </svg>
 
-      {/* ─── LOTTIE WALKING CHARACTERS ON STUDIO FLOOR ─── */}
-      <div className="bf-faq-lottie-layer">
-        {LOTTIE_WALKERS.map((walker) => (
-          <LottieWalker key={walker.id} walker={walker} isPaused={isPaused} isDark={isDark} />
-        ))}
-      </div>
     </div>
   );
 }
@@ -1320,6 +1184,22 @@ const dioramaStyles = `
     overflow: visible;
     display: block;
   }
+
+  .bf-faq-glyph {
+    font-family: 'Outfit', sans-serif;
+    opacity: 0;
+    animation: bfFaqGlyph 6.4s ease-in infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes bfFaqGlyph {
+    0% { opacity: 0; transform: translateY(0) rotate(-10deg) scale(0.7); }
+    15% { opacity: 0.9; }
+    100% { opacity: 0; transform: translateY(-150px) rotate(14deg) scale(1.15); }
+  }
+  .bf-faq-orbit ellipse { animation: bfFaqOrbit 3s linear infinite; }
+  @keyframes bfFaqOrbit { to { stroke-dashoffset: -48; } }
+  @media (prefers-reduced-motion: reduce) { .bf-faq-glyph, .bf-faq-orbit { animation: none; } }
 
   .bf-faq-lottie-layer {
     position: absolute;
@@ -1546,9 +1426,7 @@ function FAQCard({ item, index, isOpen, onToggle, onHoverChange, isMobile, theme
         style={{
           borderRadius: 22,
           background: isDark
-            ? isOpen
-              ? "rgba(22, 19, 30, 0.95)"
-              : "rgba(16, 14, 22, 0.75)"
+            ? "#000000"
             : isOpen
             ? "rgba(255, 255, 255, 0.94)"
             : "rgba(255, 255, 255, 0.65)",
@@ -1601,42 +1479,6 @@ function FAQCard({ item, index, isOpen, onToggle, onHoverChange, isMobile, theme
           }}
         >
           <div style={{ flex: 1 }}>
-            {/* Tag Badge */}
-            <span
-              style={{
-                display: "inline-block",
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "0.72rem",
-                fontWeight: 800,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: isDark
-                  ? isOpen
-                    ? "#FF1801"
-                    : "#FFFFFF"
-                  : isOpen
-                  ? "#FF4D4D"
-                  : "#9CA3AF",
-                background: isDark
-                  ? isOpen
-                    ? "rgba(255, 24, 1,0.18)"
-                    : "rgba(255,255,255,0.08)"
-                  : isOpen
-                  ? "rgba(255,77,77,0.08)"
-                  : "rgba(0,0,0,0.03)",
-                border: isDark
-                  ? isOpen
-                    ? "1px solid rgba(255, 24, 1,0.45)"
-                    : "1px solid rgba(255,255,255,0.12)"
-                  : "none",
-                padding: "3px 10px",
-                borderRadius: 999,
-                marginBottom: 10,
-                transition: "all 0.3s",
-              }}
-            >
-              {item.tag}
-            </span>
 
             <h3
               style={{

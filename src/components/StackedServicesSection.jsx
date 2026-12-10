@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { useRouter } from "next/navigation";
+import TargetCursor from "./TargetCursor";
 import { serviceUrl } from "../data/servicesData";
 import {
   Search,
@@ -892,6 +893,17 @@ export default function StackedServicesSection({ onSelectService, navigate: prop
       hoveredIdx = hits.length ? hits[0].object.userData.index : -1;
     };
 
+    // Invisible hit-box that follows the hovered 3D card so the target cursor can lock onto it
+    const hitEl = document.createElement("div");
+    hitEl.className = "cursor-target bf-svc-hit";
+    hitEl.setAttribute("data-cursor-label", "Open");
+    hitEl.setAttribute("aria-hidden", "true");
+    hitEl.style.cssText =
+      "position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;border-radius:14px;z-index:20;";
+    hostEl.appendChild(hitEl);
+    const hitBox = new THREE.Box3();
+    const hitCorner = new THREE.Vector3();
+
     hostEl.addEventListener("pointermove", onPointerMove);
     hostEl.addEventListener("pointerleave", onPointerLeave);
     hostEl.addEventListener("pointerdown", onPointerDown);
@@ -1041,6 +1053,36 @@ export default function StackedServicesSection({ onSelectService, navigate: prop
         }
       }
 
+      // Keep the target-cursor hit-box over the hovered card (screen space)
+      if (hoveredIdx >= 0) {
+        hitBox.setFromObject(cardEntries[hoveredIdx].mesh);
+        let minX = Infinity;
+        let minY = Infinity;
+        let maxX = -Infinity;
+        let maxY = -Infinity;
+        for (let i = 0; i < 8; i++) {
+          hitCorner.set(
+            i & 1 ? hitBox.max.x : hitBox.min.x,
+            i & 2 ? hitBox.max.y : hitBox.min.y,
+            i & 4 ? hitBox.max.z : hitBox.min.z
+          );
+          hitCorner.project(camera);
+          const sx = ((hitCorner.x + 1) / 2) * hostW;
+          const sy = ((1 - hitCorner.y) / 2) * hostH;
+          if (sx < minX) minX = sx;
+          if (sx > maxX) maxX = sx;
+          if (sy < minY) minY = sy;
+          if (sy > maxY) maxY = sy;
+        }
+        hitEl.style.left = `${minX}px`;
+        hitEl.style.top = `${minY}px`;
+        hitEl.style.width = `${Math.max(0, maxX - minX)}px`;
+        hitEl.style.height = `${Math.max(0, maxY - minY)}px`;
+        hitEl.style.pointerEvents = "auto";
+      } else {
+        hitEl.style.pointerEvents = "none";
+      }
+
       renderer.render(scene, camera);
     };
 
@@ -1059,6 +1101,7 @@ export default function StackedServicesSection({ onSelectService, navigate: prop
       hostEl.removeEventListener("pointerleave", onPointerLeave);
       hostEl.removeEventListener("pointerdown", onPointerDown);
       hostEl.removeEventListener("pointerup", onPointerUp);
+      hitEl.remove();
 
       cardEntries.forEach((entry) => {
         entry.mat.dispose();
@@ -1079,6 +1122,24 @@ export default function StackedServicesSection({ onSelectService, navigate: prop
     return (
       <section className="bf-services-mobile-root" ref={sectionRef}>
         <style>{mobileStyles}</style>
+        <TargetCursor
+        container={sectionRef}
+        spinDuration={2.7}
+        hoverDuration={0.2}
+        size={39}
+        cornerSize={30}
+        thickness={3}
+        padding={11}
+        dotSize={4}
+        cursorColor="#ffffff"
+        cursorColorOnTarget="#ffffff"
+        blendMode="difference"
+        parallaxOn
+        matchRadius
+        showLabel
+        clickEffect
+        hideDefaultCursor
+      />
         <div className="bf-srv-mob-header">
           <span className="bf-srv-eyebrow">WHAT WE FORGE · 12 CAPABILITIES</span>
           <h2 className="bf-srv-heading">SERVICES.</h2>
@@ -1091,7 +1152,8 @@ export default function StackedServicesSection({ onSelectService, navigate: prop
             return (
               <div
                 key={svc.slug}
-                className={`bf-srv-mob-card theme-${svc.theme}`}
+                className={`bf-srv-mob-card cursor-target theme-${svc.theme}`}
+                data-cursor-label="Open"
                 onClick={() => handleServiceOpen(svc)}
                 role="button"
                 tabIndex={0}
@@ -1134,6 +1196,24 @@ export default function StackedServicesSection({ onSelectService, navigate: prop
       style={{ height: "460vh" }}
     >
       <style>{desktopStyles}</style>
+      <TargetCursor
+        container={sectionRef}
+        spinDuration={2.7}
+        hoverDuration={0.2}
+        size={39}
+        cornerSize={30}
+        thickness={3}
+        padding={11}
+        dotSize={4}
+        cursorColor="#ffffff"
+        cursorColorOnTarget="#ffffff"
+        blendMode="difference"
+        parallaxOn
+        matchRadius
+        showLabel
+        clickEffect
+        hideDefaultCursor
+      />
 
       <div className="bf-services-3d-sticky">
         {/* SUBTLE GHOSTED KINETIC TYPOGRAPHY BACKDROP */}

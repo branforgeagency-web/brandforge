@@ -5,9 +5,66 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Renderer, Program, Mesh, Triangle, Color } from "ogl";
+import BrandBrickStack from "./BrandBrickStack";
 
 // ULTRA-SMOOTH CUBIC BEZIER EASING CURVE
 const SMOOTH_EASE = [0.16, 1, 0.3, 1];
+
+// Letter-by-letter "rise out of a mask" reveal. The nearest motion ancestor must use
+// initial="hidden" + whileInView="show" so the variants flow down to every letter.
+const RISE_VARIANTS = {
+  hidden: { y: "-115%", rotate: -8 },
+  show: (delay) => ({
+    y: "0%",
+    rotate: 0,
+    transition: { duration: 0.7, delay, ease: SMOOTH_EASE },
+  }),
+};
+
+// faster rise used for the body paragraphs and the quote
+const RISE_FAST = {
+  hidden: { y: "-115%", rotate: -8 },
+  show: (delay) => ({
+    y: "0%",
+    rotate: 0,
+    transition: { duration: 0.55, delay, ease: SMOOTH_EASE },
+  }),
+};
+
+// headline variant: each letter drops from above and settles with a small bounce
+const DROP_VARIANTS = {
+  hidden: { y: "-170%", rotate: -10 },
+  show: (delay) => ({
+    y: "0%",
+    rotate: 0,
+    transition: { type: "spring", stiffness: 420, damping: 14, mass: 0.8, delay },
+  }),
+};
+
+function RiseText({ text, base = 0, step = 0.03, variants = RISE_VARIANTS }) {
+  let n = 0;
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((word, wi) => (
+        <React.Fragment key={`${word}-${wi}`}>
+          <span className="rise-word" aria-hidden="true">
+            {word.split("").map((ch, ci) => (
+              <span key={ci} className="rise-mask">
+                <motion.span className="rise-letter" custom={base + n++ * step} variants={variants}>
+                  {ch}
+                </motion.span>
+              </span>
+            ))}
+          </span>
+          {wi < words.length - 1 ? " " : null}
+        </React.Fragment>
+      ))}
+    </>
+  );
+}
+
+const RISE_VIEW = { once: false, amount: 0.5 };
 
 // ───────────────────────────────────────────────────────────────────────────
 // BRANDFORGE CRIMSON RED THREADS WEBGL BACKGROUND COMPONENT (OGL BASED)
@@ -316,19 +373,31 @@ export default function BrandForgeAboutUsSection({ onOpenModal, navigate: propNa
         {/* LEFT COLUMN: CONCISE 2-PARAGRAPH EDITORIAL CONTENT */}
         <motion.div
           className="bf-about-left"
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 0.85, ease: SMOOTH_EASE }}
         >
-          <div className="bf-about-eyebrow">
-            <span className="eyebrow-dot" /> ABOUT BRANDFORGE
-          </div>
+          <motion.div
+            className="bf-about-eyebrow"
+            aria-label="About BrandForge"
+            initial="hidden"
+            whileInView="show"
+            viewport={RISE_VIEW}
+          >
+            <span className="eyebrow-dot" /> <RiseText text="ABOUT BRANDFORGE" base={0} step={0.035} />
+          </motion.div>
 
-          <h2 className="bf-about-heading">
-            Your Business Is Different.{" "}
+          <motion.h2
+            className="bf-about-heading"
+            aria-label="Your Business Is Different. Your Marketing Should Be Too."
+            initial="hidden"
+            whileInView="show"
+            viewport={RISE_VIEW}
+          >
+            <RiseText text="Your Business Is Different." base={0.1} step={0.032} variants={DROP_VARIANTS} />{" "}
             <span className="bf-highlight-wrap">
-              Your Marketing Should Be Too.
+              <RiseText text="Your Marketing Should Be Too." base={1.05} step={0.032} variants={DROP_VARIANTS} />
               <motion.span
                 className="bf-highlight-sweep"
                 initial={{ scaleX: 0 }}
@@ -337,18 +406,34 @@ export default function BrandForgeAboutUsSection({ onOpenModal, navigate: propNa
                 transition={{ duration: 0.8, delay: 0.3, ease: SMOOTH_EASE }}
               />
             </span>
-          </h2>
+          </motion.h2>
 
           <div className="bf-about-seo-body">
-            <p>
-              Good marketing isn't about doing everything. It's about knowing what your business actually needs — and putting the effort where it moves the needle. So we start by understanding you: your audience, your competition, and the growth you're chasing.
-            </p>
-            <p>
-              We're a digital marketing agency in Coimbatore that's worked with 20+ brands across education, healthcare, and D2C, bringing strategy, creativity, and execution together instead of handing you off between teams. Whether it's search visibility, lead generation, or brand equity, we focus on what grows the business — not what fills a report.
-            </p>
-            <blockquote className="bf-about-quote-tagline">
-              "The right strategy starts with understanding."
-            </blockquote>
+            <motion.p
+              aria-label="Good marketing isn't about doing everything — it's about knowing what your business actually needs."
+              initial="hidden"
+              whileInView="show"
+              viewport={RISE_VIEW}
+            >
+              <RiseText text="Good marketing isn't about doing everything — it's about knowing what your business actually needs." base={1.8} step={0.0024} variants={RISE_FAST} />
+            </motion.p>
+            <motion.p
+              aria-label="We're a digital marketing agency in Coimbatore, trusted by 20+ brands across education, healthcare, and D2C. Strategy, creativity, and execution — all under one team, focused on search visibility, lead generation, and growth."
+              initial="hidden"
+              whileInView="show"
+              viewport={RISE_VIEW}
+            >
+              <RiseText text="We're a digital marketing agency in Coimbatore, trusted by 20+ brands across education, healthcare, and D2C. Strategy, creativity, and execution — all under one team, focused on search visibility, lead generation, and growth." base={2.05} step={0.0024} variants={RISE_FAST} />
+            </motion.p>
+            <motion.blockquote
+              className="bf-about-quote-tagline"
+              aria-label="The right strategy starts with understanding."
+              initial="hidden"
+              whileInView="show"
+              viewport={RISE_VIEW}
+            >
+              <RiseText text={'"The right strategy starts with understanding."'} base={2.5} step={0.0024} variants={RISE_FAST} />
+            </motion.blockquote>
           </div>
 
           {/* PRIMARY CTA BUTTON DIRECTLY BELOW CONTENT */}
@@ -375,33 +460,8 @@ export default function BrandForgeAboutUsSection({ onOpenModal, navigate: propNa
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 0.9, delay: 0.15, ease: SMOOTH_EASE }}
         >
-          {/* PARALLAX FLOATING DOT MATRIX GRAPHIC */}
-          <motion.div
-            className="bf-dot-matrix-graphic"
-            style={{ x: dotMatrixX }}
-          />
-
-          {/* BACKGROUND DARK CRIMSON BLOB ACCENT */}
-          <motion.div
-            className="bf-blob-backdrop"
-            style={{ rotate: blobRotate, y: blobY }}
-          />
-
-          {/* MAIN ORGANIC FLUID BLOB IMAGE MASK */}
-          <motion.div
-            className="bf-blob-image-wrap"
-            style={{ y: blobY }}
-          >
-            <img
-
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
-              alt="BrandForge Creative Team"
-              loading="lazy"
-              decoding="async"
-              className="bf-blob-img"
-            />
-            <div className="bf-blob-overlay-glow" />
-          </motion.div>
+          {/* FALLING WORD-BRICKS: WE BUILD BRANDS FOR YOU */}
+          <BrandBrickStack />
         </motion.div>
       </div>
     </section>
@@ -470,6 +530,16 @@ const styles = `
   align-items: flex-start;
   width: 100%;
 }
+
+.rise-word { display: inline-block; white-space: nowrap; }
+.rise-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.08em 0.05em 0.14em;
+  margin: -0.08em -0.05em -0.14em;
+}
+.rise-letter { display: inline-block; will-change: transform; }
 
 .bf-about-eyebrow {
   display: inline-flex;
@@ -695,7 +765,7 @@ const styles = `
     gap: 40px;
   }
   .bf-about-right {
-    order: -1;
+    order: 1;
   }
   .bf-blob-image-wrap {
     max-width: 100%;

@@ -5,6 +5,33 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BrandForgeBannerSection from "./BrandForgeBannerSection";
 
+// split into masked letters (eyebrow) and words (paragraph) so scroll can drive them
+function Letters({ text }) {
+  return text.split(" ").map((w, wi, arr) => (
+    <React.Fragment key={wi}>
+      <span className="rr-ew">
+        {w.split("").map((c, i) => (
+          <b key={i} className="rr-ch">{c}</b>
+        ))}
+      </span>
+      {wi < arr.length - 1 ? " " : null}
+    </React.Fragment>
+  ));
+}
+
+function Words({ text }) {
+  return text.split(" ").map((w, i, arr) => (
+    <React.Fragment key={i}>
+      <em className="rr-w">
+        {w.split("").map((c, ci) => (
+          <i key={ci} className="rr-pl">{c}</i>
+        ))}
+      </em>
+      {i < arr.length - 1 ? " " : null}
+    </React.Fragment>
+  ));
+}
+
 export default function RiftStageHero({
   onOpenModal,
   panels = [
@@ -52,70 +79,75 @@ export default function RiftStageHero({
     gsap.registerPlugin(ScrollTrigger);
 
     const context = gsap.context(() => {
-      gsap.set(leftCopy, { xPercent: -18, opacity: 0 });
-      gsap.set(rightCopy, { xPercent: 18, opacity: 0 });
-
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         gsap.set(lead, { display: "none" });
         return;
       }
+
+      const chars = gsap.utils.toArray(".rr-ch", root);
+      const words = gsap.utils.toArray(".rr-w", root);
+      gsap.set(chars, { yPercent: 115, rotate: 10 });
+      gsap.set(words, { y: 34, opacity: 0 });
+      gsap.set(".rr-panel-copy", { "--line": 0 });
+      gsap.set(".rr-panel-copy p", { "--pline": 0 });
+
+      // iris: the banner closes like a camera aperture with a softly blurred (feathered) edge
+      const iris = { p: 1 };
+      const applyIris = () => {
+        const r = iris.p * (Math.hypot(stage.offsetWidth, stage.offsetHeight) / 2);
+        const feather = Math.min(70, r * 0.5);
+        const mask = `radial-gradient(circle at 50% 50%, #000 ${Math.max(0, r - feather)}px, transparent ${r + feather * 0.25}px)`;
+        lead.style.webkitMaskImage = mask;
+        lead.style.maskImage = mask;
+        lead.style.visibility = r < 1 ? "hidden" : "visible";
+      };
+      applyIris();
 
       const sequence = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: "+=180%",
+          end: "+=140%",
           scrub: 0.6,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          onRefresh: applyIris,
         },
       });
 
       sequence
-        .to(
-          lead,
-          {
-            clipPath: "inset(0% 48.5% 0% 48.5%)",
-            duration: 1,
+        .to(iris, { p: 0, duration: 1.5, ease: "power2.inOut", onUpdate: applyIris }, 0)
+        .to(lead, { scale: 1.12, duration: 1.5, ease: "power2.in" }, 0)
+        // headline letters rise out of their masks, left panel then right panel
+        .to(".rr-panel-left .rr-ch", { yPercent: 0, rotate: 0, duration: 0.5, stagger: 0.035, ease: "back.out(1.6)" }, 0.55)
+        .to(".rr-panel-right .rr-ch", { yPercent: 0, rotate: 0, duration: 0.5, stagger: 0.035, ease: "back.out(1.6)" }, 0.75)
+        .to(".rr-panel-copy", { "--line": 1, duration: 0.5, ease: "power2.out" }, 0.6)
+        // paragraph words settle in one by one
+        .to(".rr-panel-left .rr-w", { y: 0, opacity: 1, duration: 0.4, stagger: 0.04 }, 1.0)
+        .to(".rr-panel-right .rr-w", { y: 0, opacity: 1, duration: 0.4, stagger: 0.04 }, 1.2)
+        .to(".rr-panel-left p", { "--pline": 1, duration: 0.5, ease: "power2.out" }, 1.0)
+        .to(".rr-panel-right p", { "--pline": 1, duration: 0.5, ease: "power2.out" }, 1.2)
+        .to(lead, { opacity: 0, duration: 0.01 }, 1.5);
+
+      // pin releases here: the page scrolls on while the paragraph letters drop away, in step with the scroll.
+      // (only layers the reveal timeline never touches are animated, so scrolling back up stays clean)
+      gsap
+        .timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: sequence.scrollTrigger.spacer,
+            start: "bottom bottom",
+            end: "bottom 15%",
+            scrub: 0.4,
+            invalidateOnRefresh: true,
           },
-          0
-        )
-        .to(shade, { opacity: 0.88, duration: 1 }, 0)
-        .to(
-          leftCopy,
-          { xPercent: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
-          0.18
-        )
-        .to(
-          rightCopy,
-          { xPercent: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
-          0.18
-        )
-        .to(lead, { rotation: 68, duration: 0.8 }, 1)
-        .to(
-          lead,
-          {
-            scale: 0,
-            rotation: 105,
-            duration: 0.9,
-            ease: "power2.in",
-          },
-          1.8
-        )
-        .to(flash, { opacity: 1, duration: 0.18 }, 1.8)
-        /* TEXT PANELS SLIDE OUT AND VANISH */
-        .to(
-          leftCopy,
-          { xPercent: 120, opacity: 0, duration: 0.85, ease: "power2.in" },
-          2.15
-        )
-        .to(
-          rightCopy,
-          { xPercent: -120, opacity: 0, duration: 0.85, ease: "power2.in" },
-          2.15
-        );
+        })
+        .fromTo(".rr-panel-left .rr-pl", { y: 0, opacity: 1, rotate: 0 }, { y: 110, opacity: 0, rotate: (i) => ((i * 37) % 50) - 25, duration: 0.3, ease: "power2.in", immediateRender: false, stagger: 0.0025 }, 0)
+        .fromTo(".rr-panel-right .rr-pl", { y: 0, opacity: 1, rotate: 0 }, { y: 110, opacity: 0, rotate: (i) => ((i * 37) % 50) - 25, duration: 0.3, ease: "power2.in", immediateRender: false, stagger: 0.0025 }, 0.12)
+        .fromTo(".rr-panel-copy > span", { yPercent: 0, opacity: 1 }, { yPercent: -130, opacity: 0, duration: 0.45, ease: "power2.in", immediateRender: false }, 0.1)
+        .fromTo(".rr-panel-copy", { "--nx": 1, "--lx": 1, "--px": 1 }, { "--nx": 0, "--lx": 0, "--px": 0, duration: 0.4, immediateRender: false }, 0.05);
     }, root);
 
     return () => context.revert();
@@ -130,16 +162,16 @@ export default function RiftStageHero({
           {/* UNDERLAY PANELS FOR BRAND STATEMENTS */}
           <div ref={underlayRef} className="rr-underlay">
             <article className="rr-panel rr-panel-left">
-              <div ref={leftCopyRef} className="rr-panel-copy">
-                <span>{panels[0].eyebrow}</span>
-                <p>{panels[0].text}</p>
+              <div ref={leftCopyRef} className="rr-panel-copy" data-index="01">
+                <span aria-label={panels[0].eyebrow}><Letters text={panels[0].eyebrow} /></span>
+                <p>{<Words text={panels[0].text} />}</p>
               </div>
             </article>
 
             <article className="rr-panel rr-panel-right">
-              <div ref={rightCopyRef} className="rr-panel-copy">
-                <span>{panels[1].eyebrow}</span>
-                <p>{panels[1].text}</p>
+              <div ref={rightCopyRef} className="rr-panel-copy" data-index="02">
+                <span aria-label={panels[1].eyebrow}><Letters text={panels[1].eyebrow} /></span>
+                <p>{<Words text={panels[1].text} />}</p>
               </div>
             </article>
           </div>
@@ -238,7 +270,7 @@ const styles = `
 .rr-panel {
   display: flex;
   align-items: center;
-  padding: clamp(1.25rem, 3vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 3rem) clamp(2rem, 9vw, 10rem);
   overflow: hidden;
 }
 
@@ -255,8 +287,42 @@ const styles = `
   will-change: transform, opacity;
 }
 
+.rr-ew { display: inline-block; white-space: nowrap; }
+.rr-ch { display: inline-block; font-weight: inherit; will-change: transform; }
+.rr-pl { display: inline-block; font-style: normal; will-change: transform, opacity; }
+.rr-w { display: inline-block; font-style: normal; will-change: transform, opacity; }
+.rr-panel-copy > span { overflow: hidden; padding: 0.04em 0 0.12em; }
+
+.rr-panel-left { align-items: flex-start; padding-top: clamp(6rem, 24vh, 12rem); }
+.rr-panel-right { align-items: flex-end; padding-bottom: clamp(5rem, 20vh, 10rem); }
+
+/* big outlined index numeral behind each block */
+.rr-panel-copy::after {
+  content: attr(data-index);
+  opacity: var(--nx, 1);
+  position: absolute;
+  top: -0.62em;
+  left: -0.05em;
+  z-index: -1;
+  font-family: "Outfit", sans-serif;
+  font-weight: 900;
+  font-size: clamp(7rem, 15vw, 15rem);
+  line-height: 1;
+  /* matte grey numeral with a stacked 3D extrusion (same look as the grey brick sides) */
+  color: #FFFFFF;
+  text-shadow:
+    1px 1px 0 #6e6e78, 2px 2px 0 #686872, 3px 3px 0 #62626c, 4px 4px 0 #5c5c66,
+    5px 5px 0 #565660, 6px 6px 0 #50505a, 7px 7px 0 #4a4a54, 8px 8px 0 #44444e,
+    9px 9px 0 #3e3e48, 10px 10px 0 #383842, 11px 11px 0 #32323c, 12px 12px 0 #2c2c36;
+  opacity: 1;
+  pointer-events: none;
+}
+.rr-panel-right .rr-panel-copy::after { left: auto; right: -0.05em; }
+
 .rr-panel-copy::before {
   content: "";
+  transform: scaleX(calc(var(--line, 1) * var(--lx, 1)));
+  transform-origin: left center;
   display: block;
   width: clamp(2.5rem, 5vw, 5rem);
   height: 3px;
@@ -264,8 +330,23 @@ const styles = `
   background: var(--acid);
 }
 
+.rr-panel-copy p::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 24, 1, 0.7);
+  transform: scaleY(calc(var(--pline, 1) * var(--px, 1)));
+  transform-origin: top center;
+}
+.rr-panel-right .rr-panel-copy p { margin-left: auto; padding-left: 0; padding-right: 1.1rem; }
+.rr-panel-right .rr-panel-copy p::before { left: auto; right: 0; }
+
 .rr-panel-right .rr-panel-copy::before {
   margin-left: auto;
+  transform-origin: right center;
 }
 
 .rr-panel-copy span,
@@ -281,14 +362,17 @@ const styles = `
   margin-bottom: 0.85rem;
   color: var(--acid);
   font-family: "Outfit", sans-serif;
-  font-size: clamp(2.8rem, 6vw, 6.5rem);
+  font-size: clamp(2.6rem, 5.2vw, 5.6rem);
   font-weight: 900;
-  line-height: 0.85;
+  line-height: 0.88;
   letter-spacing: -0.03em;
 }
 
 .rr-panel-copy p {
-  margin: 0;
+  margin: 1.2rem 0 0;
+  max-width: 26rem;
+  position: relative;
+  padding-left: 1.1rem;
   font-size: clamp(0.9rem, 1.2vw, 1.15rem);
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.82);
@@ -458,6 +542,11 @@ const styles = `
 
   .rr-panel-copy {
     width: min(90%, 24rem);
+  }
+
+  .rr-panel-copy::after {
+    font-size: 6rem;
+    top: -0.5em;
   }
 
   .rr-finale {

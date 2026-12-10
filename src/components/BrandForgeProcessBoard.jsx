@@ -66,21 +66,30 @@ const STEPS = [
   },
 ];
 
-const DESKTOP_PLACEMENTS = [
-  { left: "0%",   top: "0px"   },
-  { right: "0%",  top: "210px" },
-  { left: "0%",   top: "490px" },
-  { right: "0%",  top: "710px" },
-  { left: "0%",   top: "980px" },
+// one mascot per step (transparent PNGs in /public/process-characters)
+const CHARACTERS = [
+  { src: "/process-characters/step1-discovery.png", alt: "Explorer with a magnifying glass for Discovery" },
+  { src: "/process-characters/step2-strategy.png", alt: "Strategist with a blueprint for Strategy" },
+  { src: "/process-characters/step3-launch.png", alt: "Marketer pointing at a launching rocket" },
+  { src: "/process-characters/step4-optimize.png", alt: "Specialist tuning campaign dials for Optimization" },
+  { src: "/process-characters/step5-analytics.png", alt: "Analyst presenting growth charts for Reporting" },
 ];
 
-const BOARD_HEIGHT = 1380;
+const DESKTOP_PLACEMENTS = [
+  { left: "0%",   top: "0px"    },
+  { right: "0%",  top: "310px"  },
+  { left: "0%",   top: "620px"  },
+  { right: "0%",  top: "930px"  },
+  { left: "0%",   top: "1240px" },
+];
+
+const BOARD_HEIGHT = 1620;
 
 const ROUTE =
-  "M 250 100 C 480 100, 550 300, 750 300" +
-  " C 920 300, 480 520, 250 600" +
-  " C 80 680, 580 870, 780 870" +
-  " C 960 870, 430 1060, 220 1120";
+  "M 250 130 C 500 130, 520 470, 750 470" +
+  " C 980 470, 480 780, 250 780" +
+  " C 20 780, 500 1090, 750 1090" +
+  " C 980 1090, 480 1400, 250 1400";
 
 /* ─── Particle Canvas ─── */
 function ParticleCanvas() {
@@ -250,168 +259,122 @@ function ParticleCanvas() {
   );
 }
 
-const PC_CSS = `
-.pc-card {
-  position: relative;
-  background: #000000;
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 18px;
-  padding: 26px 26px 22px;
-  overflow: hidden;
-  transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.pc-card:hover { border-color: rgba(255,43,0,0.6); transform: translateY(-5px); }
+const PI_CSS = `
+.pi { display: grid; grid-template-columns: clamp(100px, 12.5vw, 142px) 1fr; column-gap: 18px; align-items: center; }
 
-/* red line that sweeps along the bottom edge on hover */
-.pc-sweep {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 3px;
-  background: #FF2B00;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.pc-card:hover .pc-sweep { transform: scaleX(1); }
+.pi-stage { position: relative; display: grid; place-items: end center; height: clamp(185px, 19vw, 240px); }
+.pi-halo { position: absolute; left: 50%; bottom: 8%; width: 130%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,43,0,0.4), rgba(255,43,0,0.1) 45%, transparent 70%); filter: blur(6px); }
+.pi-ring { position: absolute; left: 50%; bottom: 14%; width: 112%; aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,0.2); animation: piSpin 26s linear infinite; }
+.pi-ring::before { content: ""; position: absolute; top: -5px; left: 50%; margin-left: -5px; width: 10px; height: 10px; border-radius: 50%; background: #FF2B00; box-shadow: 0 0 12px 3px rgba(255,43,0,0.8); }
+@keyframes piSpin { from { transform: translateX(-50%) rotate(0); } to { transform: translateX(-50%) rotate(360deg); } }
+.pi-floor { position: absolute; left: 50%; bottom: 0; width: 80%; height: 14px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.75), transparent 70%); border-bottom: 1px solid rgba(255,43,0,0.35); }
+.pi-char { position: relative; z-index: 2; height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 18px 22px rgba(0,0,0,0.6)); animation: piFloat 5s ease-in-out infinite; user-select: none; pointer-events: none; transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); }
+.pi:hover .pi-char { transform: scale(1.05) rotate(-1.5deg); }
+@keyframes piFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.pi-chip { position: absolute; z-index: 3; top: 2%; right: -6%; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #FF2B00; color: #fff; box-shadow: 0 10px 22px rgba(255,43,0,0.45); animation: piBob 3.4s ease-in-out infinite; }
+@keyframes piBob { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-7px) rotate(6deg); } }
 
-.pc-icon {
-  width: 46px; height: 46px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.18);
-  display: grid; place-items: center;
-  color: #fff;
-  transition: background 0.3s ease, border-color 0.3s ease;
-}
-.pc-card:hover .pc-icon { background: #FF2B00; border-color: #FF2B00; }
+.pi-copy { position: relative; min-width: 0; }
+.pi-bignum { position: absolute; right: -4px; top: 50%; transform: translateY(-50%); font-family: "Outfit", sans-serif; font-weight: 900; font-size: clamp(7rem, 12vw, 11rem); line-height: 0.8; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.09); pointer-events: none; user-select: none; z-index: 0; }
+.pi-copy > *:not(.pi-bignum) { position: relative; z-index: 1; }
+.pi-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #FF2B00; }
+.pi-eyebrow i { display: inline-block; width: 24px; height: 2px; background: #FF2B00; transform-origin: left; }
+.pi-title { margin: 10px 0 0; font-family: "Outfit", sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; line-height: 1.04; font-size: clamp(1.35rem, 2.1vw, 1.85rem); color: #fff; }
+.pi-title em { font-style: normal; color: transparent; -webkit-text-stroke: 1.3px #fff; }
+.pi-desc { margin: 12px 0 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.86rem; font-weight: 500; line-height: 1.62; color: rgba(255,255,255,0.7); }
+.pi-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.pi-tag { padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.88); transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease; }
+.pi-tag:hover { background: #FF2B00; border-color: #FF2B00; transform: translateY(-2px); }
+.pi-meter { display: flex; gap: 5px; margin-top: 16px; max-width: 240px; }
+.pi-meter span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.12); overflow: hidden; position: relative; }
+.pi-meter span b { position: absolute; inset: 0; background: #FF2B00; transform-origin: left; }
 
-/* progress segments: current stage has a light running through it */
-.pc-seg { position: relative; flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.12); overflow: hidden; }
-.pc-run {
-  position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
-  background: linear-gradient(90deg, transparent, #ffffff, transparent);
-  animation: pcRun 1.9s ease-in-out infinite;
+@media (max-width: 767px) {
+  .pi { grid-template-columns: 88px 1fr; column-gap: 12px; margin-bottom: 40px; }
+  .pi-stage { height: 145px; }
+  .pi-chip { width: 28px; height: 28px; top: 0; right: -4px; }
+  .pi-chip svg { width: 14px; height: 14px; }
+  .pi-bignum { font-size: 5.5rem; top: 24%; right: -6px; }
+  .pi-title { font-size: 1.2rem; margin-top: 8px; }
+  .pi-desc { font-size: 0.78rem; line-height: 1.5; margin-top: 8px; }
+  .pi-tags { gap: 6px; margin-top: 10px; }
+  .pi-tag { padding: 4px 9px; font-size: 0.64rem; }
+  .pi-eyebrow { font-size: 0.58rem; letter-spacing: 0.14em; }
+  .pi-eyebrow i { width: 14px; }
+  .pi-meter { margin-top: 12px; }
 }
-@keyframes pcRun { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
-
-.pc-pill {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.18);
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: rgba(255,255,255,0.85);
-  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
-}
-.pc-pill:hover { border-color: #FF2B00; color: #FF2B00; transform: translateY(-2px); }
-
-@media (prefers-reduced-motion: reduce) { .pc-run { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pi-char, .pi-ring, .pi-chip { animation: none; } }
 `;
 
-/* ─── Process Card: simple, clean, black ─── */
+/* ─── Process item: mascot on the left, open copy on the right (no card box), placed zig-zag ─── */
 function ProcessCard({ step, index, placement, isMobile }) {
   const Icon = step.icon;
+  const ch = CHARACTERS[index];
   const fromLeft = index % 2 === 0;
 
-  const cardStyle = isMobile
-    ? { position: "relative", width: "100%", marginBottom: 24 }
-    : { position: "absolute", width: 390, ...placement, zIndex: 10 };
+  const wrapStyle = isMobile
+    ? { position: "relative", width: "100%" }
+    : { position: "absolute", width: "min(520px, 49%)", ...placement, zIndex: 10 };
 
-  const container = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.09, delayChildren: 0.2 + index * 0.05 } },
-  };
-  const item = {
-    hidden: { opacity: 0, y: 18 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } },
-  };
+  const group = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.2 + index * 0.03 } } };
+  const up = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } };
+  const words = step.title.split(" ");
 
   return (
     <motion.article
-      style={cardStyle}
+      style={wrapStyle}
       initial={{ opacity: 0, x: isMobile ? 0 : fromLeft ? -60 : 60, y: 30 }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: false, amount: 0.25 }}
       transition={{ duration: 0.8, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
     >
-      {index === 0 && <style>{PC_CSS}</style>}
-      <motion.div
-        className="pc-card"
-        variants={container}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: false, amount: 0.3 }}
-      >
-        {/* number + icon */}
-        <motion.div variants={item} style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
-            <span style={{ fontFamily: '"Outfit", sans-serif', fontSize: "3rem", fontWeight: 900, lineHeight: 1, letterSpacing: "-0.04em", color: "#FFFFFF" }}>
-              {step.number}
-            </span>
-            <span style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: "0.72rem", fontWeight: 700, color: "rgba(255,255,255,0.4)" }}>
-              / 05
-            </span>
-          </div>
-          <span className="pc-icon">
-            {Icon && (
-              <motion.span
-                style={{ display: "inline-flex" }}
-                animate={{ y: [0, -3, 0] }}
-                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", delay: index * 0.4 }}
-              >
-                <Icon size={19} strokeWidth={2} />
-              </motion.span>
-            )}
-          </span>
+      {index === 0 && <style>{PI_CSS}</style>}
+      <motion.div className="pi" variants={group} initial="hidden" whileInView="show" viewport={{ once: false, amount: 0.3 }}>
+        <motion.div
+          className="pi-stage"
+          variants={{
+            hidden: { opacity: 0, scale: 0.88, y: 20 },
+            show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } },
+          }}
+        >
+          <span className="pi-floor" aria-hidden="true" />
+          {ch && <img className="pi-char" src={ch.src} alt={ch.alt} loading="lazy" decoding="async" draggable={false} />}
+          <span className="pi-chip" aria-hidden="true">{Icon && <Icon size={18} strokeWidth={2.2} />}</span>
         </motion.div>
 
-        {/* stage progress */}
-        <motion.div variants={item} style={{ display: "flex", gap: 6, margin: "20px 0 22px" }}>
-          {STEPS.map((_, pIdx) => (
-            <span key={pIdx} className="pc-seg">
-              {pIdx <= index && (
-                <motion.span
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: false, amount: 0.3 }}
-                  transition={{ duration: 0.45, delay: 0.45 + pIdx * 0.1, ease: "easeOut" }}
-                  style={{ position: "absolute", inset: 0, transformOrigin: "0 50%", background: "#FF2B00" }}
-                />
-              )}
-              {pIdx === index && <span className="pc-run" aria-hidden="true" />}
-            </span>
-          ))}
-        </motion.div>
+        <div className="pi-copy">
+          <span className="pi-bignum" aria-hidden="true">{step.number}</span>
 
-        <motion.span
-          variants={item}
-          style={{ display: "block", fontFamily: '"JetBrains Mono", monospace', fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "#FF2B00", marginBottom: 8 }}
-        >
-          {step.eyebrow}
-        </motion.span>
+          <motion.span variants={up} className="pi-eyebrow">
+            <motion.i variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.6, delay: 0.3 } } }} />
+            STEP {step.number} · {step.eyebrow}
+          </motion.span>
 
-        <motion.h3
-          variants={item}
-          style={{ margin: 0, fontFamily: '"Outfit", sans-serif', fontSize: "1.4rem", fontWeight: 800, lineHeight: 1.15, color: "#FFFFFF" }}
-        >
-          {step.title}
-        </motion.h3>
+          <motion.h3 variants={up} className="pi-title">
+            {words.map((w, wi) => (
+              <React.Fragment key={wi}>
+                {wi === words.length - 1 ? <em>{w}</em> : w}
+                {wi < words.length - 1 ? " " : ""}
+              </React.Fragment>
+            ))}
+          </motion.h3>
 
-        <motion.p
-          variants={item}
-          style={{ margin: "12px 0 0", fontFamily: '"Plus Jakarta Sans", sans-serif', fontSize: "0.86rem", fontWeight: 500, lineHeight: 1.6, color: "rgba(255,255,255,0.68)" }}
-        >
-          {step.description}
-        </motion.p>
+          <motion.p variants={up} className="pi-desc">{step.description}</motion.p>
 
-        <motion.div variants={item} style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 18 }}>
-          {step.tags.map((tag) => (
-            <span key={tag} className="pc-pill">{tag}</span>
-          ))}
-        </motion.div>
+          <motion.div variants={up} className="pi-tags">
+            {step.tags.map((t) => <span key={t} className="pi-tag">{t}</span>)}
+          </motion.div>
 
-        <span className="pc-sweep" aria-hidden="true" />
+          <motion.div variants={up} className="pi-meter" aria-hidden="true">
+            {STEPS.map((_, i) => (
+              <span key={i}>
+                {i <= index && (
+                  <motion.b variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.5, delay: 0.5 + i * 0.1 } } }} />
+                )}
+              </span>
+            ))}
+          </motion.div>
+        </div>
       </motion.div>
     </motion.article>
   );
@@ -458,7 +421,15 @@ export default function BrandForgeProcessBoard() {
     const scaleX = board.offsetWidth  / 1000;
     const scaleY = board.offsetHeight / BOARD_HEIGHT;
 
-    rocket.style.transform = `translate(${pt.x * scaleX - 85}px, ${pt.y * scaleY - 75}px) rotate(${angle}deg)`;
+    rocket.style.transform = `translate(${pt.x * scaleX - 85}px, ${pt.y * scaleY - 75}px) rotate(${angle}deg) scale(0.62)`;
+
+    // fade the rocket while it passes behind an item
+    const cx = pt.x * scaleX, cy = pt.y * scaleY;
+    let hidden = false;
+    board.querySelectorAll("article").forEach((el) => {
+      if (cx > el.offsetLeft - 20 && cx < el.offsetLeft + el.offsetWidth + 20 && cy > el.offsetTop - 10 && cy < el.offsetTop + el.offsetHeight + 10) hidden = true;
+    });
+    rocket.style.opacity = hidden ? "0.22" : "1";
 
     // Show flame while scrolling, hide shortly after scroll stops
     if (flameRef.current) flameRef.current.style.opacity = "1";
@@ -563,7 +534,8 @@ export default function BrandForgeProcessBoard() {
                 position: "absolute", top: 0, left: 0,
                 width: 170, height: 150,
                 zIndex: 4, pointerEvents: "none",
-                willChange: "transform",
+                willChange: "transform, opacity",
+                transition: "opacity 0.35s ease",
                 transformOrigin: "center center",
               }}
             >

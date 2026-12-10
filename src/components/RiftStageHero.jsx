@@ -139,7 +139,7 @@ export default function RiftStageHero({
           scrollTrigger: {
             trigger: sequence.scrollTrigger.spacer,
             start: "bottom bottom",
-            end: "bottom 15%",
+            end: "bottom top",
             scrub: 0.4,
             invalidateOnRefresh: true,
           },
@@ -530,7 +530,7 @@ const styles = `
   }
 
   .rr-panel-left {
-    padding-top: 12vh;
+    padding-top: 14vh;
   }
 
   .rr-panel-right {
@@ -538,6 +538,7 @@ const styles = `
     border-top: 1px solid rgba(255, 24, 1, 0.25);
     border-left: 0;
     padding-bottom: 12vh;
+    padding-right: 4.4rem; /* keep clear of the floating rocket / WhatsApp / call buttons */
   }
 
   .rr-panel-copy {

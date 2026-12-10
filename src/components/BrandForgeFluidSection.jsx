@@ -724,6 +724,15 @@ const css = `
   color: #FF1801;
 }
 
+@media (max-width: 640px) {
+  .pl-hero { padding: 1.1rem; }
+  .pl-hero-title .pl-line { font-size: 5.6vw; text-shadow: 1px 1px 0 #6a6a74, 2px 2px 0 #565660, 3px 3px 0 #42424c, 4px 4px 0 #2e2e38, 4px 8px 14px rgba(0,0,0,0.9); }
+  .pl-hero-title .pl-line-3 { margin-left: 0.5rem; }
+  .pl-hero-title .pl-line-4 { margin-right: 0.5rem; }
+  .pl-tag, .pl-hint, .pl-index { display: none; }
+  .pl-mark { top: 22px; left: 18px; }
+}
+
 @media (max-width: 1000px) {
   .pl-hero h1 {
     align-self: center !important;

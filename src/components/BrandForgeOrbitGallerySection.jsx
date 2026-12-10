@@ -987,5 +987,11 @@ const styles = `
   .zsg-footer-note {
     display: none;
   }
+
+  /* keep the small captions legible on phones */
+  .zsg-heading > span,
+  .zsg-heading > p { font-size: 10.5px; }
+  .zsg-card-copy p { font-size: 9.5px; }
+  .zsg-card-copy em { font-size: 9.5px; }
 }
 `;

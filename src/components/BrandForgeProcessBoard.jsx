@@ -275,7 +275,7 @@ const PI_CSS = `
 @keyframes piBob { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-7px) rotate(6deg); } }
 
 .pi-copy { position: relative; min-width: 0; }
-.pi-bignum { position: absolute; right: -4px; top: 50%; transform: translateY(-50%); font-family: "Outfit", sans-serif; font-weight: 900; font-size: clamp(7rem, 12vw, 11rem); line-height: 0.8; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.09); pointer-events: none; user-select: none; z-index: 0; }
+.pi-bignum { position: absolute; right: -4px; top: 50%; transform: translateY(-50%); font-family: "Outfit", sans-serif; font-weight: 900; font-size: clamp(7rem, 12vw, 11rem); line-height: 0.8; letter-spacing: -0.06em; color: rgba(150,150,162,0.14); -webkit-text-stroke: 0; pointer-events: none; user-select: none; z-index: 0; }
 .pi-copy > *:not(.pi-bignum) { position: relative; z-index: 1; }
 .pi-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #FF2B00; }
 .pi-eyebrow i { display: inline-block; width: 24px; height: 2px; background: #FF2B00; transform-origin: left; }

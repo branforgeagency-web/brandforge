@@ -1028,14 +1028,15 @@ function AnimatedFAQScene({ isDark, isActive, focusedIndex = null, tilt = { rx: 
       >
         <defs>
           <linearGradient id="faqLetterFace" x1="10%" y1="0%" x2="85%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="55%" stopColor="#F4F4F6" />
-            <stop offset="100%" stopColor="#D9D9DE" />
+            <stop offset="0%" stopColor="#FF3A1F" />
+            <stop offset="50%" stopColor="#FF1801" />
+            <stop offset="100%" stopColor="#B50F00" />
           </linearGradient>
           <linearGradient id="faqLetterExtrude" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FF2B00" />
-            <stop offset="100%" stopColor="#FF2B00" />
+            <stop offset="0%" stopColor="#8A0C00" />
+            <stop offset="100%" stopColor="#240300" />
           </linearGradient>
+
           <linearGradient id="faqFloorGlow" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="rgba(255,255,255,0)" />
             <stop offset="50%" stopColor={"rgba(255,255,255,0.16)"} />
@@ -1089,24 +1090,27 @@ function AnimatedFAQScene({ isDark, isActive, focusedIndex = null, tilt = { rx: 
         </g>
 
         {/* ─── 3D EXTRUDED "F" ─── */}
+        <g className="bf-faq-bob" style={{ animationDelay: "0.0s" }}>
         <g transform="translate(58, 134)">
           <path
             d="M 10 8 L 118 8 L 118 46 L 54 46 L 54 84 L 106 84 L 106 122 L 54 122 L 54 202 L 10 202 Z"
             transform="translate(14, -8)"
             fill="url(#faqLetterExtrude)"
           />
-          <polygon points="10,8 24,0 132,0 118,8" fill="#FF2B00" />
-          <polygon points="118,8 132,0 132,38 118,46" fill="#FF2B00" />
-          <polygon points="54,122 68,114 68,194 54,202" fill="#FF2B00" />
+          <polygon points="10,8 24,0 132,0 118,8" fill="#B80E00" />
+          <polygon points="118,8 132,0 132,38 118,46" fill="#B80E00" />
+          <polygon points="54,122 68,114 68,194 54,202" fill="#B80E00" />
           <path
             d="M 10 8 L 118 8 L 118 46 L 54 46 L 54 84 L 106 84 L 106 122 L 54 122 L 54 202 L 10 202 Z"
             fill="url(#faqLetterFace)"
-            stroke="#FF2B00"
-            strokeWidth="2.5" strokeLinejoin="round"
+            stroke="#FFFFFF"
+            strokeWidth="2" strokeLinejoin="round"
           />
+        </g>
         </g>
 
         {/* ─── 3D EXTRUDED "A" ─── */}
+        <g className="bf-faq-bob" style={{ animationDelay: "0.28s" }}>
         <g transform="translate(184, 134)">
           <path
             d="M 48 8 L 96 8 L 146 202 L 100 202 L 90 162 L 48 162 L 38 202 L -4 202 Z M 57 124 L 83 124 L 70 64 Z"
@@ -1114,17 +1118,19 @@ function AnimatedFAQScene({ isDark, isActive, focusedIndex = null, tilt = { rx: 
             transform="translate(14, -8)"
             fill="url(#faqLetterExtrude)"
           />
-          <polygon points="48,8 62,0 110,0 96,8" fill="#FF2B00" />
+          <polygon points="48,8 62,0 110,0 96,8" fill="#B80E00" />
           <path
             d="M 48 8 L 96 8 L 146 202 L 100 202 L 90 162 L 48 162 L 38 202 L -4 202 Z M 57 124 L 83 124 L 70 64 Z"
             fillRule="evenodd"
             fill="url(#faqLetterFace)"
-            stroke="#FF2B00"
-            strokeWidth="2.5" strokeLinejoin="round"
+            stroke="#FFFFFF"
+            strokeWidth="2" strokeLinejoin="round"
           />
+        </g>
         </g>
 
         {/* ─── 3D EXTRUDED "Q" ─── */}
+        <g className="bf-faq-bob" style={{ animationDelay: "0.56s" }}>
         <g transform="translate(332, 134)">
           <path
             d="M 88 6 C 142 6, 174 44, 174 104 C 174 146, 157 176, 130 192 L 154 216 L 116 216 L 98 198 C 95 198.5, 91 199, 88 199 C 34 199, 2 162, 2 104 C 2 44, 34 6, 88 6 Z M 88 48 C 62 48, 48 68, 48 104 C 48 139, 62 158, 88 158 C 114 158, 128 139, 128 104 C 128 68, 114 48, 88 48 Z"
@@ -1136,9 +1142,10 @@ function AnimatedFAQScene({ isDark, isActive, focusedIndex = null, tilt = { rx: 
             d="M 88 6 C 142 6, 174 44, 174 104 C 174 146, 157 176, 130 192 L 154 216 L 116 216 L 98 198 C 95 198.5, 91 199, 88 199 C 34 199, 2 162, 2 104 C 2 44, 34 6, 88 6 Z M 88 48 C 62 48, 48 68, 48 104 C 48 139, 62 158, 88 158 C 114 158, 128 139, 128 104 C 128 68, 114 48, 88 48 Z"
             fillRule="evenodd"
             fill="url(#faqLetterFace)"
-            stroke="#FF2B00"
-            strokeWidth="2.5" strokeLinejoin="round"
+            stroke="#FFFFFF"
+            strokeWidth="2" strokeLinejoin="round"
           />
+        </g>
         </g>
 
         {/* floating ? ! glyphs rising around the letters + orbit ring (no walking characters) */}
@@ -1198,8 +1205,13 @@ const dioramaStyles = `
     100% { opacity: 0; transform: translateY(-150px) rotate(14deg) scale(1.15); }
   }
   .bf-faq-orbit ellipse { animation: bfFaqOrbit 3s linear infinite; }
+  .bf-faq-bob { animation: bfFaqBob 3.4s ease-in-out infinite; }
+  @keyframes bfFaqBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
   @keyframes bfFaqOrbit { to { stroke-dashoffset: -48; } }
-  @media (prefers-reduced-motion: reduce) { .bf-faq-glyph, .bf-faq-orbit { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .bf-faq-glyph, .bf-faq-orbit, .bf-faq-bob { animation: none; } }
 
   .bf-faq-lottie-layer {
     position: absolute;

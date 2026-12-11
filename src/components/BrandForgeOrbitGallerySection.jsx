@@ -166,6 +166,44 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
     let dragStartX = 0;
     let dragStartTarget = 0;
 
+    let pointerX = null;
+    const countEl = root.querySelector(".zsg-count b");
+
+    /* mark the card closest to the cursor (or to the centre) as focused */
+    const updateNear = () => {
+      const bounds = root.getBoundingClientRect();
+      const mid = pointerX ?? bounds.left + bounds.width / 2;
+      const kids = track.children;
+      let best = -1;
+      let bestD = Infinity;
+      for (let i = 0; i < kids.length; i++) {
+        const r = kids[i].getBoundingClientRect();
+        const d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      for (let i = 0; i < kids.length; i++) {
+        const on = i === best ? "true" : "false";
+        if (kids[i].dataset.near !== on) kids[i].dataset.near = on;
+      }
+      if (countEl && best >= 0) countEl.textContent = String(best + 1).padStart(2, "0");
+    };
+
+    const setPointerVars = (event) => {
+      const b = root.getBoundingClientRect();
+      root.style.setProperty("--mx", event.clientX - b.left + "px");
+      root.style.setProperty("--my", event.clientY - b.top + "px");
+      root.dataset.cursor = "on";
+      root.dataset.hover = event.target.closest && event.target.closest(".zsg-card") ? "card" : "none";
+      pointerX = event.clientX;
+      updateNear();
+    };
+
+    const onPointerLeaveStage = () => {
+      pointerX = null;
+      root.dataset.cursor = "off";
+      updateNear();
+    };
+
     const maxTravel = () =>
       Math.max(0, track.scrollWidth - root.clientWidth);
 
@@ -191,6 +229,7 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
         return;
       }
       if (event.pointerType === "mouse") {
+        setPointerVars(event);
         mapPointer(event.clientX);
       }
     };
@@ -221,6 +260,7 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
     const animate = () => {
       currentX += (targetX - currentX) * 0.07;
       track.style.transform = `translate3d(${currentX}px, -50%, 0)`;
+      updateNear();
       const travel = maxTravel();
       root.style.setProperty("--p", travel > 0 ? String(Math.min(1, Math.max(0, -currentX / travel))) : "0");
       if (Math.abs(targetX - currentX) > 0.08) {
@@ -243,6 +283,7 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
     stage.addEventListener("pointerup", stopDrag);
     stage.addEventListener("pointercancel", stopDrag);
     stage.addEventListener("pointerleave", stopDrag);
+    stage.addEventListener("pointerleave", onPointerLeaveStage);
 
     animate();
 
@@ -255,6 +296,7 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
       stage.removeEventListener("pointerup", stopDrag);
       stage.removeEventListener("pointercancel", stopDrag);
       stage.removeEventListener("pointerleave", stopDrag);
+      stage.removeEventListener("pointerleave", onPointerLeaveStage);
     };
   }, []);
 
@@ -269,6 +311,24 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
       aria-label="BrandForge creative showcase gallery"
     >
       <style>{styles}</style>
+
+      {/* AMBIENT BACKGROUND: drifting glow + sliding outline word */}
+      <div className="zsg-fx" aria-hidden="true">
+        <span className="zsg-ghost-word">ARCHIVE</span>
+      </div>
+
+      {/* SPINNING BADGE */}
+      <div className="zsg-badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <path id="zsgCirc" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
+          </defs>
+          <text>
+            <textPath href="#zsgCirc" textLength="286" lengthAdjust="spacing">BRANDFORGE • CREATIVE WORKS • 2026 •</textPath>
+          </text>
+        </svg>
+        <span>↗</span>
+      </div>
 
       {/* NAV BAR ANIMATED ENTRANCE */}
       <motion.nav
@@ -298,14 +358,6 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
         viewport={{ once: false, amount: 0.2 }}
         transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
       >
-        <motion.span
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-        >
-          BRANDFORGE CREATIVE ARCHIVE · 2026
-        </motion.span>
 
         <motion.h1
           initial="hidden"
@@ -329,14 +381,6 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
           />
         </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          <CountUp to={GALLERY.length} /> VISUAL WORKS LOADED
-        </motion.p>
       </motion.header>
 
       {/* GALLERY STAGE STAGGERED SCROLL ENTRANCE */}
@@ -360,8 +404,8 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
                 whileInView={{ opacity: 1, y: 0, rotate: 0 }}
                 viewport={{ once: false, amount: 0.15 }}
                 transition={{
-                  duration: 0.85,
-                  delay: 0.15 + Math.min(index, 6) * 0.09,
+                  duration: 0.55,
+                  delay: 0.05 + Math.min(index, 6) * 0.05,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 style={{
@@ -374,7 +418,7 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
                   initial={{ scale: 1.45 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: false, amount: 0.15 }}
-                  transition={{ duration: 1.3, delay: 0.3 + Math.min(index, 6) * 0.09, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.8, delay: 0.1 + Math.min(index, 6) * 0.05, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <img
                     src={item.image}
@@ -394,7 +438,7 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
                   initial={{ scaleY: 1 }}
                   whileInView={{ scaleY: 0 }}
                   viewport={{ once: false, amount: 0.15 }}
-                  transition={{ duration: 0.8, delay: 0.3 + Math.min(index, 6) * 0.09, ease: [0.76, 0, 0.24, 1] }}
+                  transition={{ duration: 0.42, delay: 0.1 + Math.min(index, 6) * 0.05, ease: [0.76, 0, 0.24, 1] }}
                 />
 
                 <span className="zsg-noise" aria-hidden="true" />
@@ -412,18 +456,6 @@ export default function BrandForgeOrbitGallerySection({ onOpenModal }) {
         </div>
       </motion.div>
 
-      {/* FOOTER NOTE ANIMATED ENTRANCE */}
-      <motion.div
-        className="zsg-footer-note"
-        aria-hidden="true"
-        initial={{ opacity: 0, y: 15 }}
-        whileInView={{ opacity: 0.6, y: 0 }}
-        viewport={{ once: false }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-      >
-        <span>Scroll / drag with your cursor to explore works</span>
-        <span className="zsg-line" />
-      </motion.div>
     </section>
   );
 }
@@ -440,18 +472,7 @@ const styles = `
   overflow: hidden;
   isolation: isolate;
 
-  background:
-    radial-gradient(
-      circle at 14% 15%,
-      rgba(255, 24, 1, 0.15),
-      transparent 30%
-    ),
-    radial-gradient(
-      circle at 85% 78%,
-      rgba(255, 77, 77, 0.12),
-      transparent 32%
-    ),
-    #060509;
+  background: #060509;
 
   color: #FFFFFF;
   font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
@@ -760,7 +781,7 @@ const styles = `
   position: absolute;
   inset: 0;
   z-index: 7;
-  background: #FF2B00;
+  background: rgba(0, 0, 0, 0.7);
   transform-origin: 50% 0%;
   pointer-events: none;
 }
@@ -922,6 +943,105 @@ const styles = `
     transform: scaleX(1);
     opacity: 1;
   }
+}
+
+/* ===== extra creative layer ===== */
+.zsg-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.zsg-ghost-word {
+  position: absolute;
+  top: 6%;
+  left: 34%;
+  white-space: nowrap;
+  font-size: clamp(140px, 22vw, 360px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(150, 150, 162, 0.09);
+  -webkit-text-stroke: 0;
+  translate: calc(var(--p, 0) * -26vw) 0;
+}
+
+
+.zsg-badge {
+  position: absolute;
+  top: clamp(92px, 15vh, 156px);
+  right: var(--pad);
+  z-index: 5;
+  width: clamp(84px, 8vw, 116px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.zsg-badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: zsg-spin 16s linear infinite;
+}
+.zsg-badge text {
+  fill: rgba(255, 255, 255, 0.78);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  font-family: "Outfit", sans-serif;
+}
+.zsg-badge > span {
+  width: 38%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #FF1801;
+  color: #fff;
+  font-size: clamp(14px, 1.4vw, 20px);
+  font-weight: 900;
+  animation: zsg-beat 2.6s ease-in-out infinite;
+}
+@keyframes zsg-spin { to { rotate: 360deg; } }
+@keyframes zsg-beat {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.12; }
+}
+
+
+.zsg-card {
+  transition:
+    width 0.78s cubic-bezier(0.2, 0.84, 0.25, 1) var(--delay),
+    margin-right 0.78s cubic-bezier(0.2, 0.84, 0.25, 1) var(--delay),
+    opacity 0.35s ease var(--delay),
+    transform 0.65s cubic-bezier(0.2, 0.84, 0.25, 1),
+    border-color 0.35s ease,
+    box-shadow 0.5s ease,
+    translate 0.55s cubic-bezier(0.2, 0.84, 0.25, 1);
+}
+.zsg-card[data-near="true"] {
+  border-color: #FF1801;
+  translate: 0 -8px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+}
+.zsg-card[data-near="false"] img { filter: brightness(0.7) saturate(0.82); }
+
+.zsg-count {
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  letter-spacing: 0.1em;
+}
+.zsg-count b { color: #FF1801; font-weight: 900; }
+
+@media (prefers-reduced-motion: reduce) {
+  .zsg-badge svg, .zsg-badge > span { animation: none; }
+}
+@media (max-width: 760px) {
+  .zsg-badge { display: none; }
+  .zsg-ghost-word { top: 14%; left: 10%; }
 }
 
 @media (max-width: 760px) {

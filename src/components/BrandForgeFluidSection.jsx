@@ -1,7 +1,7 @@
 "use client";
 
 import { getStorageUrl } from "../utils/storageAsset";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import * as THREE from "three";
 import { motion } from "framer-motion";
@@ -89,6 +89,7 @@ const SHADERS = {
   ],
 };
 
+const IAM_LINES = [["Forge Digital", "Brands."], ["Scale Media", "& ROAS."], ["Digital", "Marketing", "Agency"], ["In", "Coimbatore."]];
 const HERO_LINES = ["FORGE DIGITAL BRANDS.", "SCALE MEDIA & ROAS.", "DIGITAL MARKETING AGENCY", "IN COIMBATORE."];
 
 // each line slides in from the left (odd) or right (even) and settles into place
@@ -103,6 +104,21 @@ const HERO_LINE = {
 export default function BrandForgeFluidSection({ _onOpenModal }) {
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
+  const [wordIdx, setWordIdx] = useState(0);
+
+  /* rotate the "We are ..." word every 4.5s while the section is on screen */
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false;
+    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, { threshold: 0.15 });
+    io.observe(root);
+    const id = setInterval(() => {
+      if (visible) setWordIdx((i) => (i + 1) % IAM_LINES.length);
+    }, 4500);
+    return () => { clearInterval(id); io.disconnect(); };
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -486,9 +502,16 @@ export default function BrandForgeFluidSection({ _onOpenModal }) {
       transition={{ duration: 1.0, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
     >
       <style>{css}</style>
+      <div className="pl-lines" aria-hidden="true">
+        {Array.from({ length: 10 }).map((_, i) => <i key={i} />)}
+      </div>
+      <span className="pl-ghost" key={"g" + wordIdx} aria-hidden="true" style={{ fontSize: "min(11vw, " + (90 / (Math.max(...IAM_LINES[wordIdx].map((l) => l.length)) * 0.95)).toFixed(2) + "vw)" }}>{IAM_LINES[wordIdx].map((l, i) => <span className="pl-gl" key={i}>{l}</span>)}</span>
+      <p className="pl-iam" aria-hidden="true">
+        We are <em>Digital Marketing Agency</em>
+      </p>
       <div className="pl-hero">
         <motion.h1
-          className="pl-hero-title"
+          className="pl-hero-title pl-sr"
           aria-label="Forge digital brands. Scale media and ROAS. Digital marketing agency in Coimbatore."
           initial="hidden"
           whileInView="show"
@@ -502,7 +525,6 @@ export default function BrandForgeFluidSection({ _onOpenModal }) {
         </motion.h1>
       </div>
 
-      <canvas className="pl-canvas" ref={canvasRef} />
 
       <div className="pl-logo-layer">
         <div className="pl-logo-wrap">
@@ -513,9 +535,6 @@ export default function BrandForgeFluidSection({ _onOpenModal }) {
       <div className="pl-chrome">
         <div className="pl-mark">BRANDFORGE® AGENCY</div>
         <div className="pl-tag">DIGITAL MARKETING · CREATIVE GROWTH</div>
-        <div className="pl-hint">
-          Move your cursor — <b>forge the fluid signal</b>
-        </div>
         <div className="pl-index">
           BRANDFORGE / <b>01</b>
         </div>
@@ -535,6 +554,104 @@ const css = `
   background: #000000;
   font-family: 'Plus Jakarta Sans', sans-serif;
   cursor: crosshair;
+}
+
+.pl-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  pointer-events: none;
+}
+.pl-lines i {
+  flex: 1;
+  display: block;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.pl-ghost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  width: 94%;
+  text-align: center;
+  line-height: 1.05;
+  text-transform: uppercase;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+
+  color: rgba(255, 255, 255, 0.26);
+  animation: plLetterSpace 4500ms ease-in-out both;
+}
+
+.pl-gl {
+  display: block;
+  white-space: nowrap;
+  animation: plPad 4500ms ease-in-out both;
+}
+
+.pl-iam {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0 1rem;
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 2.6vw, 2.3rem);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.88);
+}
+.pl-iam em {
+  display: inline-block;
+  font-family: 'Outfit', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-left: 0.35em;
+  color: #FF1801;
+  animation: plWordIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes plLetterSpace {
+  0%   { letter-spacing: 0.2em; opacity: 0; }
+  40%  { letter-spacing: 0.04em; opacity: 1; }
+  70%  { letter-spacing: 0.09em; opacity: 1; }
+  100% { letter-spacing: 0.2em; opacity: 0; }
+}
+@keyframes plPad {
+  0%   { padding-left: 0.2em; }
+  40%  { padding-left: 0.04em; }
+  70%  { padding-left: 0.09em; }
+  100% { padding-left: 0.2em; }
+}
+@keyframes plWordIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-ghost, .pl-gl, .pl-iam em { animation: none; }
+}
+
+.pl-hero .pl-hero-title.pl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .pl-hero {

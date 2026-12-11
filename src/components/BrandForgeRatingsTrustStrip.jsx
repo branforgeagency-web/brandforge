@@ -151,15 +151,6 @@ export default function BrandForgeRatingsTrustStrip() {
               transition={{ duration: 1.2, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
             />
 
-            <motion.p
-              className="bf-trust-sub"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.6 }}
-              transition={{ duration: 0.8, delay: 1.3 }}
-            >
-              <b><CountUp to={5} decimals={1} delay={1.3} /></b> average rating across <b>{CLIENT_REVIEWS.length}</b> industries
-            </motion.p>
           </div>
 
           {/* CLIENT TILES */}
@@ -385,14 +376,14 @@ const styles = `
     justify-content: center;
     gap: 14px;
     padding: 30px 16px 22px;
-    background: rgba(255,255,255,0.025);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: #000000;
+    border: 0;
     border-radius: 14px;
     overflow: hidden;
     transition: border-color 0.3s ease, background 0.3s ease;
   }
   .bf-trust-col:hover {
-    border-color: rgba(255,255,255,0.08);
+    border-color: transparent;
     background: #000000;
   }
 

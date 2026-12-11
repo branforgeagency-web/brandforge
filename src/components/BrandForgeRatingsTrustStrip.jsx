@@ -166,17 +166,6 @@ export default function BrandForgeRatingsTrustStrip() {
                   transition={{ type: "spring", stiffness: 75, damping: 18, delay: 0.25 + idx * 0.18 }}
                   whileHover={{ y: -8 }}
                 >
-                  {/* corner brackets draw themselves in */}
-                  {["tl", "tr", "bl", "br"].map((c) => (
-                    <motion.i
-                      key={c}
-                      className={`bf-corner bf-corner--${c}`}
-                      initial={{ scale: 0, opacity: 0 }}
-                      whileInView={{ scale: 1, opacity: 1 }}
-                      viewport={{ once: false, amount: 0.3 }}
-                      transition={{ duration: 0.7, delay: 0.85 + idx * 0.18, ease: "easeOut" }}
-                    />
-                  ))}
                   <span className="bf-tile-bar" aria-hidden="true" />
                   <span className="bf-tile-index">0{idx + 1}</span>
 
@@ -218,17 +207,6 @@ export default function BrandForgeRatingsTrustStrip() {
             </div>
           </div>
 
-          {/* SCROLLING SERVICE TICKER */}
-          <div className="bf-trust-ticker" aria-hidden="true">
-            <div className="bf-trust-ticker-track">
-              {[...TICKER, ...TICKER, ...TICKER].map((t, i) => (
-                <span key={i} className="bf-trust-ticker-item">
-                  {t}
-                  <i className="bf-trust-ticker-sep" />
-                </span>
-              ))}
-            </div>
-          </div>
         </motion.div>
       </div>
     </section>
@@ -251,7 +229,7 @@ const styles = `
     background: #000000;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding: clamp(44px, 5vw, 64px) clamp(24px, 5vw, 72px) 0;
+    padding: clamp(64px, 7vw, 104px) clamp(24px, 5vw, 72px) clamp(64px, 7vw, 104px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -292,7 +270,7 @@ const styles = `
   .bf-trust-header {
     position: relative;
     z-index: 3;
-    margin-bottom: 40px;
+    margin-bottom: clamp(64px, 8vw, 110px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -361,7 +339,7 @@ const styles = `
   .bf-trust-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    gap: clamp(24px, 3.5vw, 56px);
     width: 100%;
     position: relative;
     z-index: 3;
@@ -374,8 +352,8 @@ const styles = `
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    padding: 30px 16px 22px;
+    gap: 20px;
+    padding: 48px 24px 44px;
     background: #000000;
     border: 0;
     border-radius: 14px;
@@ -498,7 +476,7 @@ const styles = `
   @keyframes bfTrustTicker { to { transform: translateX(-33.333%); } }
 
   @media (max-width: 900px) {
-    .bf-trust-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .bf-trust-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
   }
   @media (max-width: 520px) {
     .bf-trust-grid { grid-template-columns: 1fr; }

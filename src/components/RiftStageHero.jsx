@@ -248,9 +248,7 @@ const styles = `
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255, 24, 1, 0.08), transparent 34%),
-    var(--ink);
+  background: var(--ink);
   color: var(--paper);
 }
 

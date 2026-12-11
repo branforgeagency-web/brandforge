@@ -279,8 +279,8 @@ const PI_CSS = `
 .pi-copy > *:not(.pi-bignum) { position: relative; z-index: 1; }
 .pi-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #FF2B00; }
 .pi-eyebrow i { display: inline-block; width: 24px; height: 2px; background: #FF2B00; transform-origin: left; }
-.pi-title { margin: 10px 0 0; font-family: "Outfit", sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; line-height: 1.04; font-size: clamp(1.35rem, 2.1vw, 1.85rem); color: #fff; }
-.pi-title em { font-style: normal; color: transparent; -webkit-text-stroke: 1.3px #fff; }
+.pi-title { margin: 10px 0 0; font-family: "Outfit", sans-serif; font-weight: 700; text-transform: none; letter-spacing: -0.015em; line-height: 1.18; font-size: clamp(1.5rem, 2.3vw, 2.05rem); color: #fff; }
+.pi-title em { font-style: normal; color: #FF2B00; }
 .pi-desc { margin: 12px 0 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.86rem; font-weight: 500; line-height: 1.62; color: rgba(255,255,255,0.7); }
 .pi-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .pi-tag { padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.88); transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease; }
@@ -361,9 +361,6 @@ function ProcessCard({ step, index, placement, isMobile }) {
 
           <motion.p variants={up} className="pi-desc">{step.description}</motion.p>
 
-          <motion.div variants={up} className="pi-tags">
-            {step.tags.map((t) => <span key={t} className="pi-tag">{t}</span>)}
-          </motion.div>
 
           <motion.div variants={up} className="pi-meter" aria-hidden="true">
             {STEPS.map((_, i) => (

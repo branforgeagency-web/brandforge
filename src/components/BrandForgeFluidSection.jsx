@@ -105,6 +105,8 @@ export default function BrandForgeFluidSection({ _onOpenModal }) {
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
   const [wordIdx, setWordIdx] = useState(0);
+  const [cycle, setCycle] = useState(0);
+  const [fast, setFast] = useState(true);
 
   /* rotate the "We are ..." word every 4.5s while the section is on screen */
   useEffect(() => {
@@ -112,11 +114,23 @@ export default function BrandForgeFluidSection({ _onOpenModal }) {
     if (!root) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let visible = false;
-    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, { threshold: 0.15 });
+    let id = null;
+    const start = () => {
+      clearInterval(id);
+      id = setInterval(() => { setFast(false); setWordIdx((i) => (i + 1) % IAM_LINES.length); }, 4500);
+    };
+    const io = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !visible) {
+        /* restart the animation + timer the moment the section appears */
+        setFast(true);
+        setCycle((c) => c + 1);
+        start();
+      } else if (!en.isIntersecting) {
+        clearInterval(id);
+      }
+      visible = en.isIntersecting;
+    }, { threshold: 0.05, rootMargin: "0px 0px 20% 0px" });
     io.observe(root);
-    const id = setInterval(() => {
-      if (visible) setWordIdx((i) => (i + 1) % IAM_LINES.length);
-    }, 4500);
     return () => { clearInterval(id); io.disconnect(); };
   }, []);
 
@@ -496,16 +510,16 @@ export default function BrandForgeFluidSection({ _onOpenModal }) {
     <motion.div
       className="pl-root"
       ref={rootRef}
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.15 }}
-      transition={{ duration: 1.0, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: false, amount: 0.05, margin: "0px 0px 25% 0px" }}
+      transition={{ duration: 0.45, delay: 0, ease: [0.16, 1, 0.3, 1] }}
     >
       <style>{css}</style>
       <div className="pl-lines" aria-hidden="true">
         {Array.from({ length: 10 }).map((_, i) => <i key={i} />)}
       </div>
-      <span className="pl-ghost" key={"g" + wordIdx} aria-hidden="true" style={{ fontSize: "min(11vw, " + (90 / (Math.max(...IAM_LINES[wordIdx].map((l) => l.length)) * 0.95)).toFixed(2) + "vw)" }}>{IAM_LINES[wordIdx].map((l, i) => <span className="pl-gl" key={i}>{l}</span>)}</span>
+      <span className={"pl-ghost" + (fast ? " pl-fast" : "")} key={"g" + wordIdx + "-" + cycle} aria-hidden="true" style={{ fontSize: "min(11vw, " + (90 / (Math.max(...IAM_LINES[wordIdx].map((l) => l.length)) * 0.95)).toFixed(2) + "vw)" }}>{IAM_LINES[wordIdx].map((l, i) => <span className="pl-gl" key={i}>{l}</span>)}</span>
       <p className="pl-iam" aria-hidden="true">
         We are <em>Digital Marketing Agency</em>
       </p>
@@ -628,6 +642,13 @@ const css = `
   70%  { letter-spacing: 0.09em; opacity: 1; }
   100% { letter-spacing: 0.2em; opacity: 0; }
 }
+@keyframes plLetterSpaceFast {
+  0%   { letter-spacing: 0.2em; opacity: 0.6; }
+  35%  { letter-spacing: 0.04em; opacity: 1; }
+  70%  { letter-spacing: 0.09em; opacity: 1; }
+  100% { letter-spacing: 0.2em; opacity: 0; }
+}
+.pl-ghost.pl-fast { animation-name: plLetterSpaceFast; }
 @keyframes plPad {
   0%   { padding-left: 0.2em; }
   40%  { padding-left: 0.04em; }

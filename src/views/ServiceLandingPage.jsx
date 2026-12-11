@@ -725,8 +725,9 @@ export default function ServiceLandingPage({ slug = "seo-geo", onOpenModal: prop
   const isWebFoundry = data.slug === "web-foundry" || slug === "web-foundry" || slug === "website-development-company-coimbatore" || slug === "web-development-company-coimbatore";
   const isViralSocial = data.slug === "viral-social" || slug === "viral-social" || slug === "social-media-marketing-company-coimbatore" || slug === "social-media-agency-coimbatore";
   const isInfluencer = data.slug === "influencer-network" || slug === "influencer-network" || slug === "influencer-marketing-coimbatore";
-  const hasIntroVideo = isSeoGeo || isPaidMedia || isWebFoundry || isViralSocial || isInfluencer;
-  const isIntroVideoLocal = isInfluencer;
+  const isCommercialVideo = data.slug === "commercial-video" || slug === "commercial-video" || slug === "video-production-editing-company-coimbatore";
+  const hasIntroVideo = isSeoGeo || isPaidMedia || isWebFoundry || isViralSocial || isInfluencer || isCommercialVideo;
+  const isIntroVideoLocal = isInfluencer || isCommercialVideo;
   const introVideoSrc = isPaidMedia
     ? "/paidmediabannervideo.mp4"
     : isWebFoundry
@@ -735,6 +736,8 @@ export default function ServiceLandingPage({ slug = "seo-geo", onOpenModal: prop
     ? "/socialmediabannervideo.mp4"
     : isInfluencer
     ? "/influencerbannervideo.mp4"
+    : isCommercialVideo
+    ? "/video-production.mp4"
     : "/seobannerrightvideo.mp4";
   const [introPhase, setIntroPhase] = useState("playing");
   const storyHeading = SERVICE_STORY_HEADINGS[data.slug] || {

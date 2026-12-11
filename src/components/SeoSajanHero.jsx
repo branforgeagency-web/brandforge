@@ -301,9 +301,16 @@ export default function SeoSajanHero({ data, slug, onOpenModal, isActive = true 
     data?.slug === "inbox-edge" ||
     data?.slug === "email-marketing-company-coimbatore" ||
     data?.slug === "email-marketing-agency-coimbatore";
+  const isContentMarketing =
+    currentSlug === "content-smithy" ||
+    currentSlug === "content-marketing-agency-coimbatore" ||
+    currentSlug === "content-marketing-company-coimbatore" ||
+    data?.slug === "content-smithy" ||
+    data?.slug === "content-marketing-agency-coimbatore" ||
+    data?.slug === "content-marketing-company-coimbatore";
 
-  const hasRightVideo = isSeo || isPaidMedia || isWebFoundry || isViralSocial || isInfluencer || isCommercialVideo || isEmailMarketing;
-  const isBannerVideoLocal = isInfluencer || isCommercialVideo || isEmailMarketing;
+  const hasRightVideo = isSeo || isPaidMedia || isWebFoundry || isViralSocial || isInfluencer || isCommercialVideo || isEmailMarketing || isContentMarketing;
+  const isBannerVideoLocal = isInfluencer || isCommercialVideo || isEmailMarketing || isContentMarketing;
   const bannerVideoSrc = isPaidMedia
     ? "/paidmediabannervideo.mp4"
     : isWebFoundry
@@ -316,6 +323,8 @@ export default function SeoSajanHero({ data, slug, onOpenModal, isActive = true 
     ? "/video-production.mp4"
     : isEmailMarketing
     ? "/email-marketing.mp4"
+    : isContentMarketing
+    ? "/content-marketing.mp4"
     : "/seobannerrightvideo.mp4";
 
   useEffect(() => {

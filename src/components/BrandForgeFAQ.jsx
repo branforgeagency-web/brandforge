@@ -1760,22 +1760,16 @@ export default function BrandForgeFAQ({ theme }) {
                 overflow: "hidden",
               }}
             >
-              {/* FAQ illustration */}
-              <img
-                src="/faq-question.png"
-                alt="Illustration of a person asking questions beside a large red question mark"
-                className="bf-faq-illus"
-                width="717"
-                height="698"
-                loading="lazy"
-                decoding="async"
-                draggable={false}
+              {/* Interactive Particle Globe behind diorama */}
+              <BlackParticleGlobeCanvas theme={theme} />
+
+              {/* Animated 3D Red FAQ Letters with Walking & Seated Team */}
+              <AnimatedFAQScene
+                isDark={isDark}
+                isActive={openIndex !== null}
+                focusedIndex={focusedIndex}
+                tilt={stageTilt}
               />
-              <style>{`
-                .bf-faq-illus { width: 100%; max-width: 520px; height: auto; display: block; animation: bfFaqIllusFloat 5s ease-in-out infinite; user-select: none; }
-                @keyframes bfFaqIllusFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-                @media (prefers-reduced-motion: reduce) { .bf-faq-illus { animation: none; } }
-              `}</style>
             </div>
           </motion.div>
 

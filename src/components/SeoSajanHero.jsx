@@ -294,9 +294,16 @@ export default function SeoSajanHero({ data, slug, onOpenModal, isActive = true 
     currentSlug === "video-production-editing-company-coimbatore" ||
     data?.slug === "commercial-video" ||
     data?.slug === "video-production-editing-company-coimbatore";
+  const isEmailMarketing =
+    currentSlug === "inbox-edge" ||
+    currentSlug === "email-marketing-company-coimbatore" ||
+    currentSlug === "email-marketing-agency-coimbatore" ||
+    data?.slug === "inbox-edge" ||
+    data?.slug === "email-marketing-company-coimbatore" ||
+    data?.slug === "email-marketing-agency-coimbatore";
 
-  const hasRightVideo = isSeo || isPaidMedia || isWebFoundry || isViralSocial || isInfluencer || isCommercialVideo;
-  const isBannerVideoLocal = isInfluencer || isCommercialVideo;
+  const hasRightVideo = isSeo || isPaidMedia || isWebFoundry || isViralSocial || isInfluencer || isCommercialVideo || isEmailMarketing;
+  const isBannerVideoLocal = isInfluencer || isCommercialVideo || isEmailMarketing;
   const bannerVideoSrc = isPaidMedia
     ? "/paidmediabannervideo.mp4"
     : isWebFoundry
@@ -307,6 +314,8 @@ export default function SeoSajanHero({ data, slug, onOpenModal, isActive = true 
     ? "/influencerbannervideo.mp4"
     : isCommercialVideo
     ? "/video-production.mp4"
+    : isEmailMarketing
+    ? "/email-marketing.mp4"
     : "/seobannerrightvideo.mp4";
 
   useEffect(() => {
